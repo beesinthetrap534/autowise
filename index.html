@@ -48,6 +48,10 @@
       <a id="top-donate-link" href="https://www.gofundme.com/f/keeping-autowise-free-for-car-buyers/cl/o?utm_campaign=man_sharesheet_dash&utm_content=amp30-treatment-3-social&utm_medium=customer&utm_source=copy_link&lang=en_US&attribution_id=sl%3A681d17ed-f90c-4f8b-974d-d1852b137aea&ts=1798069755" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-amber-300 hover:text-amber-200 underline underline-offset-2 transition">
         Donate Here &rarr;
       </a>
+      <span class="text-blue-400/70 hidden sm:inline">•</span>
+      <button type="button" id="open-share-modal-btn" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[11px] font-bold transition">
+        Share AutoWise ↗
+      </button>
     </div>
   </div>
   <!-- Header / Hero -->
@@ -61,46 +65,6 @@
           <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
             Our mission is to take the power back from big car companies and put it in buyers' hands—making car buying simpler, more transparent, and less intimidating.
           </p>
-          <!-- What AutoWise Does & How to Use It (Under Mission Statement) -->
-          <div class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-3 space-y-2.5">
-            <button type="button" id="toggle-intro-guide" class="w-full flex items-center justify-between gap-3 text-left">
-              <span class="text-xs sm:text-sm font-bold text-white">What AutoWise Does &amp; How to Use It</span>
-              <span id="toggle-intro-guide-label" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold border border-slate-600 transition">
-                Show Guide ▼
-              </span>
-            </button>
-            <div id="intro-guide-body" class="hidden space-y-2.5 pt-2 border-t border-slate-800">
-              <p class="text-xs text-slate-300 leading-relaxed">
-                AutoWise puts everything you need to buy and own a car confidently in one free place — pick the right model across <strong>75 vehicles, 22 makes, and 322 trims (1980–2026)</strong>, estimate real <strong>5-Year Costs</strong> with your state's taxes and shop rates, compare trims side by side, inspect used cars for make-specific issues, check warning lights, and spot dealer markups before you sign.
-              </p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2.5 space-y-0.5">
-                  <p class="text-[11px] font-bold text-blue-400">1. Set State, City or ZIP</p>
-                  <p class="text-[11px] text-slate-300 leading-relaxed">Pick any of the <strong>50 states + D.C.</strong> or enter your <strong>City / ZIP</strong> below to update taxes, plate fees, shop labor rates, and nearby listing links.</p>
-                </div>
-                <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2.5 space-y-0.5">
-                  <p class="text-[11px] font-bold text-blue-400">2. Find Your Match</p>
-                  <p class="text-[11px] text-slate-300 leading-relaxed">Answer 5 quick <strong>Guided Questions</strong> (any year <strong>1980–2026</strong>) for your Top 10 matches, or switch to <strong>Browse All Filters (75)</strong> to search by make, price, body style, or AWD.</p>
-                </div>
-                <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2.5 space-y-0.5">
-                  <p class="text-[11px] font-bold text-blue-400">3. Compare Trims &amp; Listings</p>
-                  <p class="text-[11px] text-slate-300 leading-relaxed">Check dimensions, <strong>Real Photos ↗</strong>, local <strong>Cars.com / Autotrader / CarMax / KBB</strong> links, and click <strong>+ Compare</strong> to pit up to 4 cars, years, or trims side by side.</p>
-                </div>
-                <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2.5 space-y-0.5">
-                  <p class="text-[11px] font-bold text-blue-400">4. Estimate 5-Year Cost</p>
-                  <p class="text-[11px] text-slate-300 leading-relaxed">Click the <strong>5-Year Cost</strong> dropdown on any card or the top button to compare financing, sales tax, plate fees, fuel, and local maintenance over 5 years.</p>
-                </div>
-                <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2.5 space-y-0.5">
-                  <p class="text-[11px] font-bold text-blue-400">5. Inspect &amp; Diagnose</p>
-                  <p class="text-[11px] text-slate-300 leading-relaxed">Tap <strong>Inspect</strong> on any car (or <strong>Inspection Checklist</strong> above) for make-specific common issues, <strong>NHTSA Recalls ↗</strong>, and printing—or <strong>Diagnose Symptom</strong> for repair costs.</p>
-                </div>
-                <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2.5 space-y-0.5">
-                  <p class="text-[11px] font-bold text-emerald-400">6. Check a Dealer Quote</p>
-                  <p class="text-[11px] text-slate-300 leading-relaxed">Open <strong>Check a Quote</strong> to enter a dealer's asking price, doc fee, and add-ons—get your true Out-the-Door total, red flags, and copy-ready pushback scripts.</p>
-                </div>
-              </div>
-            </div>
-          </div>
           <div class="flex flex-wrap gap-2 pt-1">
             <button type="button" data-jump="finder" class="jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition">
               <i data-lucide="search" class="w-4 h-4"></i>
@@ -181,6 +145,38 @@
 
     <!-- SECTION 1: VEHICLE FINDER -->
     <section id="panel-finder" class="space-y-4">
+      <!-- Tab Guide: finder -->
+      <div class="print:hidden rounded-2xl border border-blue-200 bg-blue-50/70 overflow-hidden shadow-sm">
+        <button type="button" data-tab-guide-toggle="finder" aria-expanded="false" class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-100/60 transition">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold shrink-0">?</span>
+            <span class="text-xs font-extrabold text-blue-950 truncate">How to Use Find a Car (75 Models, 22 Makes, 322 Trims)</span>
+          </div>
+          <span data-tab-guide-label="finder" class="text-[11px] font-bold text-blue-700 shrink-0">Show Guide ▼</span>
+        </button>
+        <div id="tab-guide-body-finder" class="hidden px-4 pb-4 pt-1 border-t border-blue-200/70 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">1. Choose Your State / ZIP</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Use the top location bar to pick your state or enter a 5-digit ZIP. Local selling prices, tax/plate estimates, and listing links automatically update to match.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">2. Pick Guided or All Filters</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Use Guided Questions for top-10 recommendations based on budget, driving style, and passengers, or switch to Browse All Filters to search by year (1980–2026), make, body, MPG, or drivetrain.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">3. Explore Each Car Card</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Switch trims to see updated MSRPs, check exterior L/W/H dimensions, open Real Photos, expand Previous Years (with live mileage-adjusted pricing), and view full specs/features.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">4. Compare or Shop Live</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Tap + Compare on up to 4 cars/trims to see a side-by-side price diff and edge summary. Click Cars.com, Autotrader, CarMax, or KBB to open filtered listings for that exact car.</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Use the Inspect button on any card to jump straight to that car’s make-specific used-buying checklist, or tap 5-Year Cost to estimate total ownership.</p>
+        </div>
+      </div>
+
       <!-- Quick Presets -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -371,6 +367,38 @@
 
     <!-- SECTION 2: SYMPTOM TROUBLESHOOTER -->
     <section id="panel-troubleshooter" class="hidden space-y-6">
+      <!-- Tab Guide: troubleshooter -->
+      <div class="print:hidden rounded-2xl border border-blue-200 bg-blue-50/70 overflow-hidden shadow-sm">
+        <button type="button" data-tab-guide-toggle="troubleshooter" aria-expanded="false" class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-100/60 transition">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold shrink-0">?</span>
+            <span class="text-xs font-extrabold text-blue-950 truncate">How to Use Diagnose Symptom & OBD-II Code Lookup</span>
+          </div>
+          <span data-tab-guide-label="troubleshooter" class="text-[11px] font-bold text-blue-700 shrink-0">Show Guide ▼</span>
+        </button>
+        <div id="tab-guide-body-troubleshooter" class="hidden px-4 pb-4 pt-1 border-t border-blue-200/70 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">1. Look Up a Scanner Code</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">If you have a Check Engine code (like P0420, P0300, P0171, or P0442), enter it at the top for an instant explanation, local repair cost, RepairPal link, and one-tap symptom matching.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">2. Add Multiple Symptoms</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Click a zone on the car diagram (Hood, Cabin & Dash, Under/Exhaust, or Brakes & Wheels) or search by keyword, then select every symptom your car is showing.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">3. Narrow When It Happens</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Toggle optional context chips (While Braking, Highway Speed, Idle, Accelerating, Bumps/Turning, Cold Start) to sharpen match rankings.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">4. Review Ranked Causes</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Tap any matching condition card to read why it happens, a safe quick check, what to tell your mechanic, common OBD-II code links, and repair costs scaled to your state’s shop labor rate.</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Scroll below the symptom checker to use the Mileage Service Lookup slider (5,000–150,000 mi) to see scheduled maintenance items.</p>
+        </div>
+      </div>
+
       <!-- WebMD-style Header & Progress -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -521,6 +549,38 @@
 
     <!-- SECTION 3: COST & PAYMENT CALCULATOR -->
     <section id="panel-calculator" class="hidden space-y-6">
+      <!-- Tab Guide: calculator -->
+      <div class="print:hidden rounded-2xl border border-blue-200 bg-blue-50/70 overflow-hidden shadow-sm">
+        <button type="button" data-tab-guide-toggle="calculator" aria-expanded="false" class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-100/60 transition">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold shrink-0">?</span>
+            <span class="text-xs font-extrabold text-blue-950 truncate">How to Use the 5-Year Cost Calculator</span>
+          </div>
+          <span data-tab-guide-label="calculator" class="text-[11px] font-bold text-blue-700 shrink-0">Show Guide ▼</span>
+        </button>
+        <div id="tab-guide-body-calculator" class="hidden px-4 pb-4 pt-1 border-t border-blue-200/70 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">1. Set Your State & Loan Terms</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Make sure your state is selected in the top bar so sales tax, registration, title, local/wheel tax, hybrid/EV fees, and excise tax are calculated accurately.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">2. Choose Cars & Years to Compare</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Pick one or more vehicles, model years, and trims (or add them directly from Find a Car) to compare new vs. used or model-vs-model ownership costs.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">3. Adjust Driving & Fuel Inputs</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Customize annual miles, down payment, APR, loan term, and fuel/electricity rates to reflect your real commute and financing.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">4. Compare Full 5-Year Breakdown</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Expand or collapse each vehicle card to inspect purchase price, financing interest, fuel/charging, maintenance, insurance, and state fees side by side.</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Watch for the highlighted lowest-cost card—buying a 2- to 3-year-old model often saves thousands in upfront price and depreciation even with a slightly higher used APR.</p>
+        </div>
+      </div>
+
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
@@ -654,6 +714,38 @@
 
     <!-- SECTION 4: INSPECTION & MAINTENANCE CHECKLIST -->
     <section id="panel-checklist" class="hidden space-y-6">
+      <!-- Tab Guide: checklist -->
+      <div class="print:hidden rounded-2xl border border-blue-200 bg-blue-50/70 overflow-hidden shadow-sm">
+        <button type="button" data-tab-guide-toggle="checklist" aria-expanded="false" class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-100/60 transition">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold shrink-0">?</span>
+            <span class="text-xs font-extrabold text-blue-950 truncate">How to Use the Car-Specific Inspection Checklist</span>
+          </div>
+          <span data-tab-guide-label="checklist" class="text-[11px] font-bold text-blue-700 shrink-0">Show Guide ▼</span>
+        </button>
+        <div id="tab-guide-body-checklist" class="hidden px-4 pb-4 pt-1 border-t border-blue-200/70 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">1. Select Vehicle & Year</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Pick the exact make, model, and model year you are inspecting so AutoWise loads make-specific trouble spots plus EV, hybrid, AWD, or 10+ year checks automatically.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">2. Check Open Recalls First</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Tap Check NHTSA Recalls ↗ to open the official federal recall lookup page before you spend time inspecting or test-driving the car.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">3. Walk Around & Check Off Items</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Work through exterior, engine bay, interior, and test-drive items. Your checked progress saves automatically per vehicle in your browser.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">4. Print & Bring to the Seller</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Use the Print button for a clean, ink-friendly checklist (guide bars and web buttons hide automatically when printing).</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Bring a flashlight and OBD-II scanner if possible, and treat skipped oil changes or mismatched tires as signals to negotiate—or walk away.</p>
+        </div>
+      </div>
+
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -714,6 +806,38 @@
 
     <!-- SECTION 5: OUT-THE-DOOR DEAL CHECKER -->
     <section id="panel-deal" class="hidden space-y-6">
+      <!-- Tab Guide: deal -->
+      <div class="print:hidden rounded-2xl border border-blue-200 bg-blue-50/70 overflow-hidden shadow-sm">
+        <button type="button" data-tab-guide-toggle="deal" aria-expanded="false" class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-100/60 transition">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold shrink-0">?</span>
+            <span class="text-xs font-extrabold text-blue-950 truncate">How to Use Check a Quote & Mileage Price Calculator</span>
+          </div>
+          <span data-tab-guide-label="deal" class="text-[11px] font-bold text-blue-700 shrink-0">Show Guide ▼</span>
+        </button>
+        <div id="tab-guide-body-deal" class="hidden px-4 pb-4 pt-1 border-t border-blue-200/70 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">1. Calculate a Fair Price by Mileage</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">In section 1, select the Vehicle, Year, Trim, and odometer Mileage (mi) to see the mileage-adjusted fair local price vs. average 12,000 mi/yr. Tap Apply to Quote to drop it straight into your deal.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">2. Enter the Dealer’s Numbers</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Input the quoted vehicle price, documentation fee, and trade-in value/payoff so sales tax and net trade-in equity calculate using your state’s tax rules.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">3. Flag Dealer Add-Ons</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Enter any market adjustment (ADM), VIN etching, nitrogen tires, paint protection, GPS tracker, extended warranty, GAP, or other extras listed on the buyer’s order.</p>
+            </div>
+            <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-blue-800">4. Get Your Verdict & Pushback Script</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Review the state-adjusted Out-the-Door total, red-flag verdict badge, and ready-to-read pushback scripts—then tap Copy Summary & Talking Points to bring to the dealership.</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Not sure how a real quote looks? Tap Load Sample Quote at the top right to test how AutoWise flags common dealer markups and doc fees.</p>
+        </div>
+      </div>
+
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
@@ -1607,17 +1731,7 @@
         window.open(DONATE_URL, '_blank', 'noopener,noreferrer');
       });
 
-      const introToggleBtn = document.getElementById('toggle-intro-guide');
-      const introToggleLbl = document.getElementById('toggle-intro-guide-label');
-      const introGuideBody = document.getElementById('intro-guide-body');
-      if (introToggleBtn && introGuideBody) {
-        introToggleBtn.addEventListener('click', () => {
-          const isHidden = introGuideBody.classList.toggle('hidden');
-          if (introToggleLbl) introToggleLbl.textContent = isHidden ? 'Show Guide ▼' : 'Hide Guide ▲';
-        });
-      }
-
-      renderVehicles();
+renderVehicles();
       }
       lucide.createIcons();
     }
@@ -4690,6 +4804,20 @@
         if (e.target.id === 'compare-modal') document.getElementById('compare-modal').classList.add('hidden');
       });
 
+      // Collapsible "Show Guide" toggles on every tab
+      document.addEventListener('click', (e) => {
+        const gBtn = e.target.closest('[data-tab-guide-toggle]');
+        if (!gBtn) return;
+        const key = gBtn.dataset.tabGuideToggle;
+        const body = document.getElementById(`tab-guide-body-${key}`);
+        const label = document.querySelector(`[data-tab-guide-label="${key}"]`);
+        if (!body) return;
+        const willOpen = body.classList.contains('hidden');
+        body.classList.toggle('hidden', !willOpen);
+        gBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (label) label.textContent = willOpen ? 'Hide Guide ▲' : 'Show Guide ▼';
+      });
+
       // Troubleshooter (WebMD-style multi-symptom checker)
       document.getElementById('panel-troubleshooter').addEventListener('click', (e) => {
         const zoneBtn = e.target.closest('[data-wmd-zone]');
@@ -5186,6 +5314,97 @@
         showToast('Checklist reset');
       });
     });
-  </script>
+  
+    // Share AutoWise modal wiring
+    (function setupShareModal() {
+      const SHARE_URL = 'https://beesinthetrap534.github.io/autowise/';
+      const SHARE_TITLE = 'AutoWise — Free Car Buying, Cost & Symptom Tool';
+      const SHARE_TEXT = 'Check out AutoWise — a free tool to compare 75 cars, check fair prices by mileage, spot dealer junk fees, and diagnose car symptoms & OBD-II codes:';
+
+      const openBtn = document.getElementById('open-share-modal-btn');
+      const closeBtn = document.getElementById('close-share-modal-btn');
+      const modal = document.getElementById('share-modal');
+      const urlInput = document.getElementById('share-url-input');
+      const copyBtn = document.getElementById('share-copy-btn');
+      const nativeBtn = document.getElementById('share-native-btn');
+
+      if (!modal || !openBtn) return;
+
+      const smsEl = document.getElementById('share-sms-link');
+      const emailEl = document.getElementById('share-email-link');
+      const fbEl = document.getElementById('share-fb-link');
+      const xEl = document.getElementById('share-x-link');
+      const redditEl = document.getElementById('share-reddit-link');
+
+      if (smsEl) smsEl.href = `sms:?body=${encodeURIComponent(SHARE_TEXT + ' ' + SHARE_URL)}`;
+      if (emailEl) emailEl.href = `mailto:?subject=${encodeURIComponent(SHARE_TITLE)}&body=${encodeURIComponent(SHARE_TEXT + '\n\n' + SHARE_URL)}`;
+      if (fbEl) fbEl.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SHARE_URL)}`;
+      if (xEl) xEl.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(SHARE_TEXT)}&url=${encodeURIComponent(SHARE_URL)}`;
+      if (redditEl) redditEl.href = `https://www.reddit.com/submit?url=${encodeURIComponent(SHARE_URL)}&title=${encodeURIComponent(SHARE_TITLE)}`;
+
+      if (navigator.share && nativeBtn) {
+        nativeBtn.classList.remove('hidden');
+        nativeBtn.addEventListener('click', async () => {
+          try {
+            await navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL });
+          } catch (e) {}
+        });
+      }
+
+      const openModal = () => { modal.classList.remove('hidden'); };
+      const closeModal = () => { modal.classList.add('hidden'); };
+
+      openBtn.addEventListener('click', openModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      if (copyBtn && urlInput) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(SHARE_URL);
+          } catch (e) {
+            urlInput.select();
+            document.execCommand('copy');
+          }
+          copyBtn.textContent = 'Copied!';
+          if (typeof showToast === 'function') showToast('AutoWise link copied to clipboard');
+          setTimeout(() => { copyBtn.textContent = 'Copy Link'; }, 1800);
+        });
+      }
+    })();
+</script>
+
+  <!-- Share AutoWise Modal -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Share AutoWise</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Help another car buyer compare fair prices, spot junk fees, and diagnose issues for free.</p>
+        </div>
+        <button type="button" id="close-share-modal-btn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm flex items-center justify-center transition" aria-label="Close share dialog">×</button>
+      </div>
+
+      <!-- Copy Link Box -->
+      <div class="flex items-center gap-2">
+        <input id="share-url-input" type="text" readonly value="https://beesinthetrap534.github.io/autowise/" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <button type="button" id="share-copy-btn" class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Copy Link</button>
+      </div>
+
+      <!-- Native Device Share (shown when supported) -->
+      <button type="button" id="share-native-btn" class="hidden w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Share via Device Menu…</button>
+
+      <!-- One-Tap Share Buttons -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-bold">
+        <a id="share-sms-link" href="#" class="text-center py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 transition">Text / SMS</a>
+        <a id="share-email-link" href="#" class="text-center py-2.5 px-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 transition">Email</a>
+        <a id="share-fb-link" href="#" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 px-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 transition">Facebook</a>
+        <a id="share-x-link" href="#" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-900 transition">X / Twitter</a>
+        <a id="share-reddit-link" href="#" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 px-2 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-900 transition col-span-2 sm:col-span-2">Reddit</a>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
