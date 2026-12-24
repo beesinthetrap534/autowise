@@ -110,6 +110,10 @@
               <i data-lucide="clipboard-check" class="w-4 h-4"></i>
               Inspection Checklist
             </button>
+            <button type="button" data-jump="deal" class="jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition border border-slate-700">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              Check a Quote
+            </button>
           </div>
         </div>
         <div class="lg:col-span-5">
@@ -568,6 +572,135 @@
         </div>
 
         <div id="checklist-items" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: OUT-THE-DOOR DEAL CHECKER -->
+    <section id="panel-deal" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Out-the-Door Deal Checker</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Enter a dealer's quote below to spot junk fees, verify your true Out-the-Door total using your state's taxes &amp; plate fees, and get ready-to-use pushback lines.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="deal-sample-btn" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold transition">Load Sample Quote</button>
+            <button type="button" id="deal-reset-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Clear</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Inputs -->
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Optional Reference Car -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">1. Compare Against an AutoWise Estimate (Optional)</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <select id="deal-ref-car" class="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="">Custom / Any Car</option>
+                </select>
+                <select id="deal-ref-year" class="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:text-slate-400" disabled>
+                  <option value="2026">2026</option>
+                </select>
+                <select id="deal-ref-trim" class="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:text-slate-400" disabled>
+                  <option value="0">Base Trim</option>
+                </select>
+              </div>
+              <p id="deal-ref-benchmark" class="text-[11px] text-slate-600">Pick a car above to compare the dealer\'s asking price against AutoWise\'s estimated local selling price.</p>
+            </div>
+
+            <!-- Core Price & Trade Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label for="deal-price" class="block text-xs font-semibold text-slate-700">Dealer Quoted Vehicle Price ($)</label>
+                <input id="deal-price" type="number" min="0" step="100" value="32000" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div class="space-y-1">
+                <label for="deal-doc-fee" class="block text-xs font-semibold text-slate-700">Doc / Processing Fee ($)</label>
+                <input id="deal-doc-fee" type="number" min="0" step="25" value="250" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div class="space-y-1">
+                <label for="deal-trade-val" class="block text-xs font-semibold text-slate-700">Trade-In Offer ($ optional)</label>
+                <input id="deal-trade-val" type="number" min="0" step="100" value="0" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div class="space-y-1">
+                <label for="deal-trade-owed" class="block text-xs font-semibold text-slate-700">Amount Owed on Trade ($ optional)</label>
+                <input id="deal-trade-owed" type="number" min="0" step="100" value="0" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
+
+            <!-- Dealer Add-Ons & Junk Fees -->
+            <div class="space-y-2.5 pt-1">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">2. Dealer Add-Ons &amp; Markups ($)</p>
+                <span class="text-[11px] text-slate-500">Leave at $0 if not on your quote</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                  <span class="font-semibold text-slate-800">Market Adjustment (ADM)</span>
+                  <input id="deal-addon-adm" type="number" min="0" step="50" value="0" class="deal-addon w-24 rounded border border-slate-300 bg-white px-2 py-1 text-right font-bold text-slate-900" />
+                </label>
+                <label class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                  <span class="font-semibold text-slate-800">VIN Etching</span>
+                  <input id="deal-addon-vin" type="number" min="0" step="25" value="0" class="deal-addon w-24 rounded border border-slate-300 bg-white px-2 py-1 text-right font-bold text-slate-900" />
+                </label>
+                <label class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                  <span class="font-semibold text-slate-800">Nitrogen Tires</span>
+                  <input id="deal-addon-nitro" type="number" min="0" step="25" value="0" class="deal-addon w-24 rounded border border-slate-300 bg-white px-2 py-1 text-right font-bold text-slate-900" />
+                </label>
+                <label class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                  <span class="font-semibold text-slate-800">Paint / Fabric Protection</span>
+                  <input id="deal-addon-paint" type="number" min="0" step="50" value="0" class="deal-addon w-24 rounded border border-slate-300 bg-white px-2 py-1 text-right font-bold text-slate-900" />
+                </label>
+                <label class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                  <span class="font-semibold text-slate-800">GPS / LoJack Tracker</span>
+                  <input id="deal-addon-gps" type="number" min="0" step="50" value="0" class="deal-addon w-24 rounded border border-slate-300 bg-white px-2 py-1 text-right font-bold text-slate-900" />
+                </label>
+                <label class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                  <span class="font-semibold text-slate-800">Extended Warranty</span>
+                  <input id="deal-addon-warranty" type="number" min="0" step="100" value="0" class="deal-addon w-24 rounded border border-slate-300 bg-white px-2 py-1 text-right font-bold text-slate-900" />
+                </label>
+                <label class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                  <span class="font-semibold text-slate-800">GAP Insurance</span>
+                  <input id="deal-addon-gap" type="number" min="0" step="50" value="0" class="deal-addon w-24 rounded border border-slate-300 bg-white px-2 py-1 text-right font-bold text-slate-900" />
+                </label>
+                <label class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                  <span class="font-semibold text-slate-800">Other Add-On Fee</span>
+                  <input id="deal-addon-other" type="number" min="0" step="50" value="0" class="deal-addon w-24 rounded border border-slate-300 bg-white px-2 py-1 text-right font-bold text-slate-900" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live OTD Summary -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl bg-slate-900 text-white p-5 space-y-3.5 shadow-lg">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Est. Out-the-Door Total</span>
+                <span id="deal-verdict-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Clean Deal</span>
+              </div>
+              <p id="deal-otd-total" class="text-3xl font-extrabold tracking-tight">$0</p>
+              <p id="deal-state-note" class="text-[11px] text-slate-400">Calculated using McCordsville, IN tax &amp; plate estimates.</p>
+
+              <div class="space-y-1.5 pt-3 border-t border-slate-800 text-xs">
+                <div class="flex justify-between"><span class="text-slate-300">Quoted Vehicle Price</span><strong id="deal-sum-price">$0</strong></div>
+                <div class="flex justify-between"><span class="text-slate-300">Doc / Processing Fee</span><strong id="deal-sum-doc">$0</strong></div>
+                <div class="flex justify-between"><span class="text-slate-300">Add-Ons &amp; Markups</span><strong id="deal-sum-addons" class="text-amber-300">$0</strong></div>
+                <div class="flex justify-between"><span class="text-slate-300">Est. State Sales Tax</span><strong id="deal-sum-tax">$0</strong></div>
+                <div class="flex justify-between"><span class="text-slate-300">Est. Plate, Title &amp; Reg.</span><strong id="deal-sum-reg">$0</strong></div>
+                <div id="deal-sum-trade-row" class="hidden flex justify-between pt-1 border-t border-slate-800"><span class="text-emerald-300">Net Trade-In Credit</span><strong id="deal-sum-trade" class="text-emerald-300">$0</strong></div>
+              </div>
+
+              <button type="button" id="deal-copy-btn" class="w-full px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">Copy Summary &amp; Talking Points</button>
+            </div>
+
+            <!-- Red Flags & Pushback Scripts -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Fee Check &amp; Pushback Scripts</h3>
+              <div id="deal-flags-list" class="space-y-2 text-xs text-slate-700"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -1250,13 +1383,15 @@
           ? 'jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition'
           : 'jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition border border-slate-700';
       });
-      ['finder', 'troubleshooter', 'calculator', 'checklist'].forEach(id => {
+      ['finder', 'troubleshooter', 'calculator', 'checklist', 'deal'].forEach(id => {
         const panel = document.getElementById('panel-' + id);
         if (id === tabId) panel.classList.remove('hidden');
         else panel.classList.add('hidden');
       });
       if (tabId === 'calculator') {
         renderCalculator();
+      } else if (tabId === 'deal') {
+        renderDealChecker();
       } else if (tabId === 'finder') {
         // Donation modal wiring
       let selectedDonateAmt = 10;
@@ -3272,6 +3407,167 @@
       }).join('');
     }
 
+
+    // Out-the-Door Deal Checker
+    function populateDealCars() {
+      const sel = document.getElementById('deal-ref-car');
+      if (!sel) return;
+      const cur = sel.value || '';
+      sel.innerHTML = '<option value="">Custom / Any Car</option>' +
+        VEHICLES.slice().sort((a, b) => a.name.localeCompare(b.name)).map(v =>
+          `<option value="${v.id}" ${v.id === cur ? 'selected' : ''}>${v.name.replace(/^2026\s+/, '')}</option>`
+        ).join('');
+    }
+
+    function populateDealYearAndTrim(v, prefillPrice = false) {
+      const ySel = document.getElementById('deal-ref-year');
+      const tSel = document.getElementById('deal-ref-trim');
+      if (!ySel || !tSel) return;
+      if (!v) {
+        ySel.innerHTML = '<option value="2026">2026</option>';
+        tSel.innerHTML = '<option value="0">Base Trim</option>';
+        ySel.disabled = true;
+        tSel.disabled = true;
+        return;
+      }
+      const debut = getVehicleDebutYear(v);
+      const curYr = Number(ySel.value) || 2026;
+      const yr = Math.max(debut, Math.min(2026, curYr));
+      ySel.disabled = false;
+      tSel.disabled = false;
+      let yOpts = '';
+      for (let y = 2026; y >= debut; y--) {
+        yOpts += `<option value="${y}" ${y === yr ? 'selected' : ''}>${y}</option>`;
+      }
+      ySel.innerHTML = yOpts;
+      const curT = Number(tSel.value) || 0;
+      const safeT = v.trims[curT] ? curT : 0;
+      tSel.innerHTML = v.trims.map((tr, ti) =>
+        `<option value="${ti}" ${ti === safeT ? 'selected' : ''}>${tr.name} ($${tr.msrp.toLocaleString()})</option>`
+      ).join('');
+      if (prefillPrice) {
+        const estP = getVehicleLocalSellingPrice(v, yr, safeT);
+        const priceEl = document.getElementById('deal-price');
+        if (priceEl) priceEl.value = estP;
+      }
+    }
+
+    function renderDealChecker() {
+      const priceEl = document.getElementById('deal-price');
+      if (!priceEl) return;
+      const num = (id) => Math.max(0, Number(document.getElementById(id)?.value) || 0);
+
+      const st = getSelectedState();
+      const quotedPrice = num('deal-price');
+      const docFee = num('deal-doc-fee');
+      const tradeVal = num('deal-trade-val');
+      const tradeOwed = num('deal-trade-owed');
+      const netTrade = tradeVal - tradeOwed;
+
+      const addons = [
+        { id: 'deal-addon-adm', name: 'Market Adjustment (ADM)', val: num('deal-addon-adm'), severity: 'high', script: '"I am not willing to pay a market adjustment above MSRP—other dealers nearby are selling at or below sticker."' },
+        { id: 'deal-addon-vin', name: 'VIN Etching', val: num('deal-addon-vin'), severity: 'high', script: '"Please remove the VIN etching fee. I do not want optional theft etching added to this deal."' },
+        { id: 'deal-addon-nitro', name: 'Nitrogen Tires', val: num('deal-addon-nitro'), severity: 'high', script: '"Regular air is already 78% nitrogen—I will not pay extra for nitrogen tire fill."' },
+        { id: 'deal-addon-paint', name: 'Paint / Fabric Protection', val: num('deal-addon-paint'), severity: 'high', script: '"I decline the dealer paint and fabric protection package. Please take it off the buyer\'s order."' },
+        { id: 'deal-addon-gps', name: 'GPS / LoJack Tracker', val: num('deal-addon-gps'), severity: 'high', script: '"I did not request an aftermarket GPS tracker. Please deactivate or remove that charge."' },
+        { id: 'deal-addon-warranty', name: 'Extended Warranty', val: num('deal-addon-warranty'), severity: 'med', script: '"I want to focus strictly on the vehicle purchase price first. I can always add a warranty later if I decide to."' },
+        { id: 'deal-addon-gap', name: 'GAP Insurance', val: num('deal-addon-gap'), severity: 'med', script: '"Let me check GAP pricing through my auto insurer or credit union first—it is usually much cheaper there."' },
+        { id: 'deal-addon-other', name: 'Other Add-On Fee', val: num('deal-addon-other'), severity: 'med', script: '"Can you show me a line-item breakdown of what this fee covers and whether it is legally required?"' }
+      ];
+
+      const totalAddons = addons.reduce((sum, a) => sum + a.val, 0);
+      const refCarId = document.getElementById('deal-ref-car')?.value || '';
+      const refCar = refCarId ? VEHICLES.find(x => x.id === refCarId) : null;
+      const refYr = Number(document.getElementById('deal-ref-year')?.value) || 2026;
+      const refTrimIdx = Number(document.getElementById('deal-ref-trim')?.value) || 0;
+      const benchEl = document.getElementById('deal-ref-benchmark');
+
+      let priceDiffVsEst = 0;
+      if (refCar) {
+        const estLocal = getVehicleLocalSellingPrice(refCar, refYr, refTrimIdx);
+        priceDiffVsEst = quotedPrice - estLocal;
+        if (benchEl) {
+          const trimName = (refCar.trims[refTrimIdx] || refCar.trims[0]).name;
+          if (priceDiffVsEst > 250) {
+            benchEl.innerHTML = `<span class="text-rose-700 font-bold">+$${priceDiffVsEst.toLocaleString()} above</span> AutoWise's est. ${st.short} selling price of <strong>$${estLocal.toLocaleString()}</strong> for a ${getVehicleDisplayName(refCar, refYr)} (${trimName}).`;
+          } else if (priceDiffVsEst < -250) {
+            benchEl.innerHTML = `<span class="text-emerald-700 font-bold">$${Math.abs(priceDiffVsEst).toLocaleString()} below</span> AutoWise's est. ${st.short} selling price of <strong>$${estLocal.toLocaleString()}</strong> — strong base price!`;
+          } else {
+            benchEl.innerHTML = `<span class="text-blue-700 font-bold">Right on target</span> with AutoWise's est. ${st.short} selling price of <strong>$${estLocal.toLocaleString()}</strong>.`;
+          }
+        }
+      } else if (benchEl) {
+        benchEl.textContent = 'Pick a car above to compare the dealer\'s asking price against AutoWise\'s estimated local selling price.';
+      }
+
+      // Tax (estimate with trade-in credit reducing taxable amount where positive)
+      const taxableAmount = Math.max(0, quotedPrice + totalAddons - tradeVal);
+      const salesTax = Math.round(taxableAmount * (st.salesTax || 0.06));
+      const regFee = Math.round((st.baseReg || 50) + (st.titleFee || 20) + (st.wheelTax || 0) + (refCar && refCar.isEV ? (st.evFee || 0) : (refCar && refCar.hasHybrid ? (st.hybridFee || 0) : 0)));
+      const otdTotal = Math.max(0, quotedPrice + docFee + totalAddons + salesTax + regFee - netTrade);
+
+      document.getElementById('deal-otd-total').textContent = '$' + otdTotal.toLocaleString();
+      document.getElementById('deal-state-note').textContent = `Includes est. ${st.short} sales tax (${((st.salesTax || 0.06) * 100).toFixed(2)}%) & reg. fees. Actual county/city tax may vary slightly.`;
+      document.getElementById('deal-sum-price').textContent = '$' + quotedPrice.toLocaleString();
+      document.getElementById('deal-sum-doc').textContent = '$' + docFee.toLocaleString();
+      document.getElementById('deal-sum-addons').textContent = '$' + totalAddons.toLocaleString();
+      document.getElementById('deal-sum-tax').textContent = '$' + salesTax.toLocaleString();
+      document.getElementById('deal-sum-reg').textContent = '$' + regFee.toLocaleString();
+
+      const tradeRow = document.getElementById('deal-sum-trade-row');
+      if (tradeVal > 0 || tradeOwed > 0) {
+        tradeRow.classList.remove('hidden');
+        document.getElementById('deal-sum-trade').textContent = (netTrade >= 0 ? '-$' : '+$') + Math.abs(netTrade).toLocaleString();
+      } else {
+        tradeRow.classList.add('hidden');
+      }
+
+      // Build flags & pushback lines
+      const flags = [];
+      if (refCar && priceDiffVsEst > 500) {
+        flags.push({
+          title: `Vehicle Price is $${priceDiffVsEst.toLocaleString()} Above Est. Local Price`,
+          severity: 'high',
+          script: `"Based on local market pricing around $${getVehicleLocalSellingPrice(refCar, refYr, refTrimIdx).toLocaleString()}, I'd need you to get closer to that number before moving forward."`
+        });
+      }
+      if (docFee > 450) {
+        flags.push({
+          title: `High Doc Fee ($${docFee.toLocaleString()})`,
+          severity: docFee >= 800 ? 'high' : 'med',
+          script: `"A $${docFee.toLocaleString()} doc fee is steep. If your store policy won't waive it, please take the difference off the vehicle's selling price."`
+        });
+      }
+      addons.forEach(a => {
+        if (a.val > 0) flags.push({ title: `${a.name} ($${a.val.toLocaleString()})`, severity: a.severity, script: a.script });
+      });
+
+      const badge = document.getElementById('deal-verdict-badge');
+      const highCount = flags.filter(f => f.severity === 'high').length;
+      if (highCount > 0 || totalAddons >= 1000) {
+        badge.textContent = 'Push Back — Overpriced';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30';
+      } else if (flags.length > 0) {
+        badge.textContent = 'Review Fees';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30';
+      } else {
+        badge.textContent = 'Clean Deal';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+      }
+
+      const flagsEl = document.getElementById('deal-flags-list');
+      if (flags.length === 0) {
+        flagsEl.innerHTML = '<div class="rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-emerald-900 font-medium">✓ No junk add-ons or high doc fees detected. Still ask for the itemized buyer\'s order before signing!</div>';
+      } else {
+        flagsEl.innerHTML = flags.map(f => `
+          <div class="rounded-lg border p-2.5 space-y-1 ${f.severity === 'high' ? 'bg-rose-50 border-rose-200' : 'bg-amber-50 border-amber-200'}">
+            <p class="font-bold ${f.severity === 'high' ? 'text-rose-900' : 'text-amber-950'}">${f.severity === 'high' ? '⚠ ' : '• '}${f.title}</p>
+            <p class="text-[11px] text-slate-700 italic">${f.script}</p>
+          </div>
+        `).join('');
+      }
+    }
+
     // Event Wiring
     document.addEventListener('DOMContentLoaded', () => {
       const locCodes = Object.keys(STATE_PROFILES).sort((a, b) => {
@@ -3298,6 +3594,8 @@
       } catch (e) {}
       populateChecklistCars();
       populateChecklistYears(null);
+      populateDealCars();
+      renderDealChecker();
       renderChecklist();
       lucide.createIcons();
 
@@ -3741,6 +4039,7 @@
         renderTroubleshooter();
         renderMileageAdvice();
         renderCalculator();
+        if (typeof renderDealChecker === 'function') renderDealChecker();
       };
 
       const resolveCityOrZip = async (raw) => {
@@ -3876,6 +4175,68 @@
         renderChecklist();
       });
       document.getElementById('print-checklist-btn').addEventListener('click', () => window.print());
+
+      // Deal Checker listeners
+      document.getElementById('deal-ref-car').addEventListener('change', (e) => {
+        const v = VEHICLES.find(x => x.id === e.target.value) || null;
+        populateDealYearAndTrim(v, true);
+        renderDealChecker();
+      });
+      document.getElementById('deal-ref-year').addEventListener('change', () => {
+        const v = VEHICLES.find(x => x.id === document.getElementById('deal-ref-car').value) || null;
+        if (v) {
+          const yr = Number(document.getElementById('deal-ref-year').value) || 2026;
+          const ti = Number(document.getElementById('deal-ref-trim').value) || 0;
+          document.getElementById('deal-price').value = getVehicleLocalSellingPrice(v, yr, ti);
+        }
+        renderDealChecker();
+      });
+      document.getElementById('deal-ref-trim').addEventListener('change', () => {
+        const v = VEHICLES.find(x => x.id === document.getElementById('deal-ref-car').value) || null;
+        if (v) {
+          const yr = Number(document.getElementById('deal-ref-year').value) || 2026;
+          const ti = Number(document.getElementById('deal-ref-trim').value) || 0;
+          document.getElementById('deal-price').value = getVehicleLocalSellingPrice(v, yr, ti);
+        }
+        renderDealChecker();
+      });
+      document.getElementById('panel-deal').addEventListener('input', (e) => {
+        if (e.target.tagName === 'INPUT') renderDealChecker();
+      });
+      document.getElementById('deal-sample-btn').addEventListener('click', () => {
+        document.getElementById('deal-price').value = 34500;
+        document.getElementById('deal-doc-fee').value = 899;
+        document.getElementById('deal-addon-adm').value = 1500;
+        document.getElementById('deal-addon-vin').value = 299;
+        document.getElementById('deal-addon-nitro').value = 199;
+        document.getElementById('deal-addon-paint').value = 795;
+        document.getElementById('deal-addon-gps').value = 0;
+        document.getElementById('deal-addon-warranty').value = 0;
+        document.getElementById('deal-addon-gap').value = 0;
+        document.getElementById('deal-addon-other').value = 0;
+        renderDealChecker();
+        showToast('Loaded sample dealer quote with common markups');
+      });
+      document.getElementById('deal-reset-btn').addEventListener('click', () => {
+        document.getElementById('deal-ref-car').value = '';
+        populateDealYearAndTrim(null, false);
+        ['deal-price', 'deal-doc-fee', 'deal-trade-val', 'deal-trade-owed', 'deal-addon-adm', 'deal-addon-vin', 'deal-addon-nitro', 'deal-addon-paint', 'deal-addon-gps', 'deal-addon-warranty', 'deal-addon-gap', 'deal-addon-other'].forEach(id => {
+          document.getElementById(id).value = id === 'deal-doc-fee' ? 250 : 0;
+        });
+        renderDealChecker();
+        showToast('Quote checker cleared');
+      });
+      document.getElementById('deal-copy-btn').addEventListener('click', () => {
+        const otd = document.getElementById('deal-otd-total').textContent;
+        const verdict = document.getElementById('deal-verdict-badge').textContent;
+        const flags = Array.from(document.querySelectorAll('#deal-flags-list > div')).map(d => d.innerText.replace(/\n+/g, ' — ')).join('\n');
+        const txt = `AutoWise Out-the-Door Check (${verdict})\nEst. OTD Total: ${otd}\n${flags}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast('Copied summary & pushback scripts!')).catch(() => showToast('Could not copy automatically'));
+        } else {
+          showToast('Copy ready inside the card');
+        }
+      });
       document.getElementById('reset-checklist-btn').addEventListener('click', () => {
         const key = getActiveChecklistKey();
         if (key === 'basic') {
