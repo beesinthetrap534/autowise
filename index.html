@@ -371,17 +371,137 @@
 
     <!-- SECTION 2: SYMPTOM TROUBLESHOOTER -->
     <section id="panel-troubleshooter" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left: Symptom Selector -->
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+      <!-- WebMD-style Header & Progress -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Symptom & Repair Advisor</h2>
-            <p class="text-xs sm:text-sm text-slate-600">Select what your car is doing to check urgency, likely causes, and shop costs adjusted for your area (<span id="symp-area-label" class="font-semibold text-slate-800">McCordsville, IN • $123/hr</span>).</p>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-lg font-extrabold text-slate-900">Car Symptom Checker</h2>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">Multi-Symptom Match</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Add one or more symptoms below to rank likely causes, urgency, and local repair costs (<span id="symp-area-label" class="font-semibold text-slate-800">Indiana • $123/hr</span>).</p>
           </div>
-          <div id="symptom-list" class="space-y-2"></div>
+          <div class="flex items-center gap-2 text-[11px] font-bold text-slate-500 shrink-0">
+            <span class="px-2.5 py-1 rounded-full bg-slate-900 text-white">1. Add Symptoms</span>
+            <span>→</span>
+            <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-800">2. Narrow When</span>
+            <span>→</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800">3. See Causes</span>
+          </div>
+        </div>
+        <!-- OBD-II Error Code Lookup Bar -->
+        <div class="mt-4 pt-4 border-t border-slate-100 space-y-2.5">
+          <form id="obd-lookup-form" class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <input id="obd-code-input" type="text" maxlength="8" placeholder="Have a scanner code? Enter OBD-II code (e.g. P0420, P0300, P0171, P0442)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold uppercase tracking-wide text-slate-900 placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Look Up Code</button>
+              <button type="button" id="obd-clear-btn" class="hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Clear</button>
+            </div>
+          </form>
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span class="text-slate-500 font-semibold mr-1">Common codes:</span>
+            <button type="button" data-obd-quick="P0420" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-800 font-bold text-slate-700 transition">P0420</button>
+            <button type="button" data-obd-quick="P0300" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-800 font-bold text-slate-700 transition">P0300</button>
+            <button type="button" data-obd-quick="P0171" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-800 font-bold text-slate-700 transition">P0171</button>
+            <button type="button" data-obd-quick="P0442" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-800 font-bold text-slate-700 transition">P0442</button>
+            <button type="button" data-obd-quick="P0455" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-800 font-bold text-slate-700 transition">P0455</button>
+            <button type="button" data-obd-quick="P0128" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-800 font-bold text-slate-700 transition">P0128</button>
+            <button type="button" data-obd-quick="P0700" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-800 font-bold text-slate-700 transition">P0700</button>
+            <button type="button" data-obd-quick="P0562" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-800 font-bold text-slate-700 transition">P0562</button>
+          </div>
+          <div id="obd-lookup-result" class="hidden"></div>
+        </div>
+      </div>
 
-          <!-- Mileage Service Advisor -->
-          <div class="pt-4 border-t border-slate-200 space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Search, Car Diagram, Symptom Chips, Context -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+            <!-- Symptom Search -->
+            <div class="space-y-1.5">
+              <label for="wmd-search" class="text-xs font-bold uppercase tracking-wider text-slate-600">Search or Type a Symptom</label>
+              <input id="wmd-search" type="text" placeholder="e.g. squeal, won't start, shaking, smoke, AC..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <!-- Selected Symptoms Tray -->
+            <div id="wmd-selected-wrap" class="rounded-xl bg-blue-50/70 border border-blue-200 p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-900">Your Symptoms (<span id="wmd-selected-count">0</span>)</span>
+                <button type="button" id="wmd-clear-btn" class="text-[11px] font-bold text-blue-700 hover:text-blue-900 underline hidden">Clear All</button>
+              </div>
+              <div id="wmd-selected-tray" class="flex flex-wrap gap-1.5 text-xs text-blue-800/80">
+                Tap any symptom below or click a zone on the car diagram to start.
+              </div>
+            </div>
+
+            <!-- Interactive Car Zone Diagram -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Filter by Car Area</span>
+                <button type="button" data-wmd-zone="all" class="wmd-zone-btn text-[11px] font-bold text-blue-600 hover:underline">Show All</button>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                <svg viewBox="0 0 360 128" class="w-full h-auto select-none" role="img" aria-label="Interactive car diagram">
+                  <!-- Ground line -->
+                  <line x1="16" y1="108" x2="344" y2="108" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Car body silhouette -->
+                  <path d="M40 86 L46 62 L106 54 L152 24 L242 24 L292 52 L322 60 L324 88 L296 90 L282 72 L246 72 L232 90 L128 90 L114 72 L78 72 L64 90 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>
+                  <!-- Windows -->
+                  <path d="M122 52 L156 30 L236 30 L276 52 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+                  <!-- Clickable Zone 1: Engine / Front -->
+                  <g data-wmd-zone="engine" class="wmd-zone-hotspot cursor-pointer">
+                    <rect x="38" y="52" width="76" height="40" rx="8" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 2"/>
+                    <text x="76" y="76" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">HOOD</text>
+                  </g>
+                  <!-- Clickable Zone 2: Cabin / Dash -->
+                  <g data-wmd-zone="cabin" class="wmd-zone-hotspot cursor-pointer">
+                    <rect x="130" y="26" width="124" height="36" rx="8" fill="#0f766e" fill-opacity="0.16" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4 2"/>
+                    <text x="192" y="48" text-anchor="middle" font-size="9.5" font-weight="800" fill="#115e59">CABIN &amp; DASH</text>
+                  </g>
+                  <!-- Clickable Zone 3: Exhaust / Underbody -->
+                  <g data-wmd-zone="under" class="wmd-zone-hotspot cursor-pointer">
+                    <rect x="128" y="70" width="104" height="26" rx="6" fill="#7c3aed" fill-opacity="0.16" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 2"/>
+                    <text x="180" y="86" text-anchor="middle" font-size="8.5" font-weight="800" fill="#5b21b6">UNDER / EXHAUST</text>
+                  </g>
+                  <!-- Clickable Zone 4: Wheels & Brakes (front + rear) -->
+                  <g data-wmd-zone="wheels" class="wmd-zone-hotspot cursor-pointer">
+                    <circle cx="96" cy="90" r="20" fill="#ea580c" fill-opacity="0.22" stroke="#ea580c" stroke-width="2"/>
+                    <circle cx="96" cy="90" r="8" fill="#fff" stroke="#ea580c" stroke-width="1.5"/>
+                    <circle cx="264" cy="90" r="20" fill="#ea580c" fill-opacity="0.22" stroke="#ea580c" stroke-width="2"/>
+                    <circle cx="264" cy="90" r="8" fill="#fff" stroke="#ea580c" stroke-width="1.5"/>
+                  </g>
+                  <text x="180" y="121" text-anchor="middle" font-size="9" font-weight="600" fill="#64748b">Click a zone: Hood • Cabin &amp; Dash • Under/Exhaust • Wheels &amp; Brakes</text>
+                </svg>
+              </div>
+              <div class="flex flex-wrap gap-1.5" id="wmd-zone-pills">
+                <button type="button" data-wmd-zone="all" class="wmd-zone-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition">All</button>
+                <button type="button" data-wmd-zone="engine" class="wmd-zone-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition">Hood &amp; Engine</button>
+                <button type="button" data-wmd-zone="wheels" class="wmd-zone-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition">Brakes &amp; Wheels</button>
+                <button type="button" data-wmd-zone="cabin" class="wmd-zone-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition">Cabin &amp; Dash</button>
+                <button type="button" data-wmd-zone="under" class="wmd-zone-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition">Under &amp; Exhaust</button>
+              </div>
+            </div>
+
+            <!-- Symptom Picker List -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Select Symptoms</span>
+                <span id="wmd-visible-count" class="text-[11px] text-slate-400"></span>
+              </div>
+              <div id="symptom-list" class="grid grid-cols-1 gap-1.5 max-h-72 overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Clarifying Context Chips -->
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">When Does It Happen? (Optional)</span>
+              <div id="wmd-context-chips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Mileage Service Advisor (preserved) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
             <div class="flex justify-between items-center">
               <label for="mileage-input" class="text-sm font-bold text-slate-900">Mileage Service Lookup</label>
               <span id="mileage-display" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">60,000 mi</span>
@@ -391,9 +511,10 @@
           </div>
         </div>
 
-        <!-- Right: Diagnostic Detail Card -->
-        <div class="lg:col-span-7">
-          <div id="symptom-detail" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5"></div>
+        <!-- Right: Ranked Conditions & Details -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="symptom-detail" class="space-y-4"></div>
+          <p class="text-[11px] text-slate-500 px-1">Note: This symptom checker provides general automotive guidance and estimated local labor pricing — not a substitute for an in-person inspection. If your brakes fail, the engine overheats, you smell fuel or burning smoke, or the Check Engine Light flashes, pull over safely.</p>
         </div>
       </div>
     </section>
@@ -835,11 +956,11 @@
       {
         id: 'civic',
         make: 'Honda',
-        trims: [{"name": "LX", "msrp": 25890}, {"name": "Sport", "msrp": 27890}, {"name": "Sport Hybrid", "msrp": 29395}, {"name": "Sport Touring Hybrid", "msrp": 32395}, {"name": "Si", "msrp": 32690}],
+        trims: [{"name": "LX", "msrp": 25990}, {"name": "Sport", "msrp": 27990}, {"name": "Sport Hybrid", "msrp": 29395}, {"name": "Sport Touring Hybrid", "msrp": 32395}, {"name": "Si", "msrp": 32690}],
         streetMult: 0.985,
         name: '2026 Honda Civic',
         body: 'Sedan',
-        msrp: 25890,
+        msrp: 25990,
         mpg: 36,
         mpgLabel: '36 MPG (49 MPG Hybrid)',
         powertrain: 'Gas / Hybrid',
@@ -857,11 +978,11 @@
       {
         id: 'camry',
         make: 'Toyota',
-        trims: [{"name": "LE (FWD)", "msrp": 29100}, {"name": "SE", "msrp": 33395}, {"name": "Nightshade", "msrp": 34395}, {"name": "XLE", "msrp": 36095}, {"name": "XSE", "msrp": 37295}],
+        trims: [{"name": "LE", "msrp": 30495}, {"name": "SE", "msrp": 32995}, {"name": "Nightshade", "msrp": 33995}, {"name": "XLE", "msrp": 35695}, {"name": "XSE", "msrp": 36895}],
         streetMult: 0.934,
         name: '2026 Toyota Camry',
         body: 'Sedan',
-        msrp: 29100,
+        msrp: 30495,
         mpg: 51,
         mpgLabel: '51 MPG combined (LE FWD)',
         powertrain: 'Hybrid Standard',
@@ -923,11 +1044,11 @@
       {
         id: 'rav4',
         make: 'Toyota',
-        trims: [{"name": "LE Hybrid", "msrp": 31900}, {"name": "SE Hybrid", "msrp": 36150}, {"name": "XLE Premium Hybrid", "msrp": 37550}, {"name": "Woodland Hybrid", "msrp": 41350}, {"name": "SE Plug-in Hybrid", "msrp": 42950}, {"name": "Limited Hybrid", "msrp": 44750}],
+        trims: [{"name": "LE Hybrid", "msrp": 33350}, {"name": "SE Hybrid", "msrp": 36150}, {"name": "XLE Premium Hybrid", "msrp": 37550}, {"name": "Woodland Hybrid", "msrp": 41350}, {"name": "XSE Hybrid", "msrp": 42750}, {"name": "Limited Hybrid", "msrp": 44750}],
         streetMult: 0.978,
         name: '2026 Toyota RAV4',
         body: 'SUV',
-        msrp: 31900,
+        msrp: 33350,
         mpg: 43,
         mpgLabel: '43 MPG combined (~50 mi PHEV opt.)',
         powertrain: 'Hybrid / PHEV',
@@ -1118,8 +1239,8 @@
         tradeoff: 'Second-row seats slide but cannot be removed like the Odyssey.',
         score: 92
       },
-      {"id": "durango", "make": "Dodge", "streetMult": 0.93, "name": "2026 Dodge Durango", "body": "3-Row SUV", "msrp": 38995, "mpg": 20, "mpgLabel": "20 MPG V6 (16 MPG V8)", "powertrain": "Gas (V6 / HEMI V8)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "RWD / AWD", "power": "295\u2013710 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "3-row space with V8 towing (up to 8,700 lbs)", "tradeoff": "Low fuel economy compared to hybrid 3-row rivals.", "score": 86, "trims": [{"name": "GT", "msrp": 40990}, {"name": "GT HEMI V8", "msrp": 45670}, {"name": "GT Plus", "msrp": 47590}, {"name": "R/T 392", "msrp": 51990}, {"name": "SRT Hellcat", "msrp": 81990}]},
-      {"id": "charger", "make": "Dodge", "streetMult": 0.921, "name": "2026 Dodge Charger", "body": "Coupe", "msrp": 51990, "mpg": 20, "mpgLabel": "20 MPG combined (17/26)", "powertrain": "Gas (3.0L I6 Twin-Turbo)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "AWD", "power": "420\u2013550 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Muscle-car performance with standard AWD traction", "tradeoff": "High starting price and heavier curb weight.", "score": 85, "trims": [{"name": "R/T 2-Door AWD", "msrp": 49995}, {"name": "R/T 4-Door AWD", "msrp": 51995}, {"name": "R/T Plus 2-Door AWD", "msrp": 54990}, {"name": "Scat Pack 2-Door AWD", "msrp": 54995}, {"name": "R/T Plus 4-Door AWD", "msrp": 56990}, {"name": "Scat Pack 4-Door AWD", "msrp": 56995}, {"name": "Scat Pack Plus 2-Door AWD", "msrp": 59990}, {"name": "Scat Pack Plus 4-Door AWD", "msrp": 61990}]},
+      {"id": "durango", "make": "Dodge", "streetMult": 0.93, "name": "2026 Dodge Durango", "body": "3-Row SUV", "msrp": 40990, "mpg": 20, "mpgLabel": "20 MPG V6 (16 MPG V8)", "powertrain": "Gas (V6 / HEMI V8)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "RWD / AWD", "power": "295\u2013710 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "3-row space with V8 towing (up to 8,700 lbs)", "tradeoff": "Low fuel economy compared to hybrid 3-row rivals.", "score": 86, "trims": [{"name": "GT", "msrp": 40990}, {"name": "GT HEMI V8", "msrp": 45670}, {"name": "GT Plus", "msrp": 47590}, {"name": "R/T 392", "msrp": 51990}, {"name": "SRT Hellcat", "msrp": 81990}]},
+      {"id": "charger", "make": "Dodge", "streetMult": 0.921, "name": "2026 Dodge Charger", "body": "Coupe", "msrp": 49995, "mpg": 20, "mpgLabel": "20 MPG combined (17/26)", "powertrain": "Gas (3.0L I6 Twin-Turbo)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "AWD", "power": "420\u2013550 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Muscle-car performance with standard AWD traction", "tradeoff": "High starting price and heavier curb weight.", "score": 85, "trims": [{"name": "R/T 2-Door AWD", "msrp": 49995}, {"name": "R/T 4-Door AWD", "msrp": 51995}, {"name": "R/T Plus 2-Door AWD", "msrp": 54990}, {"name": "Scat Pack 2-Door AWD", "msrp": 54995}, {"name": "R/T Plus 4-Door AWD", "msrp": 56990}, {"name": "Scat Pack 4-Door AWD", "msrp": 56995}, {"name": "Scat Pack Plus 2-Door AWD", "msrp": 59990}, {"name": "Scat Pack Plus 4-Door AWD", "msrp": 61990}]},
       {"id": "hornet", "make": "Dodge", "streetMult": 0.95, "name": "2026 Dodge Hornet", "body": "SUV", "msrp": 32995, "mpg": 24, "mpgLabel": "24 MPG combined (21/29)", "powertrain": "Gas (2.0L Turbo)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "Standard AWD", "power": "268 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Sporty compact crossover acceleration & standard AWD", "tradeoff": "Tighter rear cargo space than RAV4 or CR-V.", "score": 84, "trims": [{"name": "GT", "msrp": 32995}, {"name": "GT Plus", "msrp": 36500}, {"name": "R/T (PHEV)", "msrp": 42995}, {"name": "R/T Plus (PHEV)", "msrp": 48000}]},
       {"id": "equinox", "make": "Chevrolet", "streetMult": 0.96, "name": "2026 Chevrolet Equinox", "body": "SUV", "msrp": 28800, "mpg": 26, "mpgLabel": "26 MPG combined", "powertrain": "Gas (1.5L Turbo)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / AWD available", "power": "175 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Affordable family SUV with 11.3-in touchscreen", "tradeoff": "Modest acceleration and no standard hybrid option.", "score": 87, "trims": [{"name": "LT", "msrp": 28800}, {"name": "RS", "msrp": 33600}, {"name": "ACTIV", "msrp": 33600}]},
       {"id": "silverado", "make": "Chevrolet", "streetMult": 0.93, "name": "2026 Chevrolet Silverado 1500", "body": "Pickup", "msrp": 38345, "mpg": 19, "mpgLabel": "19 MPG combined (18/21)", "powertrain": "Gas (TurboMax / V8)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "RWD / 4WD available", "power": "310\u2013420 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Full-size truck capability & heavy towing", "tradeoff": "Wide footprint for city parking and higher fuel spend.", "score": 88, "trims": [{"name": "WT", "msrp": 38345}, {"name": "LT", "msrp": 47500}, {"name": "RST", "msrp": 52500}, {"name": "High Country", "msrp": 64500}]},
@@ -1131,13 +1252,13 @@
       {"id": "rogue", "make": "Nissan", "streetMult": 0.95, "name": "2026 Nissan Rogue", "body": "SUV", "msrp": 29090, "mpg": 32, "mpgLabel": "32 MPG combined (29/36)", "powertrain": "Gas (1.5L VC-Turbo)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / AWD available", "power": "201 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "High gas-only MPG & comfortable commuter seats", "tradeoff": "CVT transmission feels less sporty than rivals.", "score": 87, "trims": [{"name": "S", "msrp": 29090}, {"name": "SV", "msrp": 31500}, {"name": "SL", "msrp": 36500}, {"name": "Platinum", "msrp": 40500}]},
       {"id": "tiguan", "make": "Volkswagen", "streetMult": 0.952, "name": "2026 Volkswagen Tiguan", "body": "SUV", "msrp": 30805, "mpg": 29, "mpgLabel": "29 MPG combined (26/34)", "powertrain": "Gas (2.0L Turbo)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / 4MOTION AWD", "power": "201 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "European road feel & 4 yr / 50k mi warranty", "tradeoff": "No hybrid option in the U.S. lineup.", "score": 87, "trims": [{"name": "S", "msrp": 30805}, {"name": "SE", "msrp": 34500}, {"name": "SE R-Line Black", "msrp": 37500}, {"name": "SEL R-Line Turbo", "msrp": 41500}]},
       {"id": "envista", "make": "Buick", "streetMult": 0.96, "name": "2026 Buick Envista", "body": "SUV", "msrp": 24700, "mpg": 30, "mpgLabel": "30 MPG combined (28/32)", "powertrain": "Gas (1.2L Turbo)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": false, "drivetrain": "FWD only", "power": "137 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Lowest-priced sleek crossover under $25k", "tradeoff": "FWD only and modest 137-hp acceleration.", "score": 86, "trims": [{"name": "Preferred", "msrp": 24700}, {"name": "Sport Touring", "msrp": 26500}, {"name": "Avenir", "msrp": 29500}]},
-      {"id": "bmwx3", "make": "BMW", "streetMult": 0.926, "name": "2026 BMW X3", "body": "SUV", "msrp": 52650, "mpg": 29, "mpgLabel": "29 MPG combined", "powertrain": "Mild Hybrid (2.0L Turbo)", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "Standard xDrive AWD", "power": "255 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "Luxury performance SUV handling & 29 MPG", "tradeoff": "Premium fuel required and higher luxury maintenance costs.", "score": 90, "trims": [{"name": "30 xDrive", "msrp": 51300}, {"name": "M50 xDrive", "msrp": 66500}]},
+      {"id": "bmwx3", "make": "BMW", "streetMult": 0.926, "name": "2026 BMW X3", "body": "SUV", "msrp": 51300, "mpg": 29, "mpgLabel": "29 MPG combined", "powertrain": "Mild Hybrid (2.0L Turbo)", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "Standard xDrive AWD", "power": "255 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "Luxury performance SUV handling & 29 MPG", "tradeoff": "Premium fuel required and higher luxury maintenance costs.", "score": 90, "trims": [{"name": "30 xDrive", "msrp": 51300}, {"name": "M50 xDrive", "msrp": 66500}]},
       {"id": "audiq5", "make": "Audi", "streetMult": 0.922, "name": "2026 Audi Q5", "body": "SUV", "msrp": 54095, "mpg": 24, "mpgLabel": "24 MPG combined (21/29)", "powertrain": "Gas (2.0L Turbo)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "Standard quattro AWD", "power": "268 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "Refined cabin & standard quattro AWD", "tradeoff": "Trails BMW X3 and Lexus NX in fuel economy.", "score": 87, "trims": [{"name": "TFSI Premium", "msrp": 54095}, {"name": "TFSI Premium Plus", "msrp": 56995}, {"name": "TFSI Prestige", "msrp": 61995}]},
-      {"id": "mbglc", "make": "Mercedes-Benz", "streetMult": 0.926, "name": "2026 Mercedes-Benz GLC", "body": "SUV", "msrp": 53850, "mpg": 26, "mpgLabel": "26 MPG combined", "powertrain": "Mild Hybrid (2.0L Turbo)", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "4MATIC AWD", "power": "255 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "Plush luxury interior & smooth ride quality", "tradeoff": "Options add up quickly above base MSRP.", "score": 88, "trims": [{"name": "GLC 300", "msrp": 50900}, {"name": "GLC 300 4MATIC", "msrp": 52900}, {"name": "GLC 350e 4MATIC", "msrp": 61650}, {"name": "AMG GLC 43", "msrp": 68900}, {"name": "AMG GLC 63 S E PERFORMANCE", "msrp": 88100}]},
+      {"id": "mbglc", "make": "Mercedes-Benz", "streetMult": 0.926, "name": "2026 Mercedes-Benz GLC", "body": "SUV", "msrp": 50900, "mpg": 26, "mpgLabel": "26 MPG combined", "powertrain": "Mild Hybrid (2.0L Turbo)", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "4MATIC AWD", "power": "255 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "Plush luxury interior & smooth ride quality", "tradeoff": "Options add up quickly above base MSRP.", "score": 88, "trims": [{"name": "GLC 300", "msrp": 50900}, {"name": "GLC 300 4MATIC", "msrp": 52900}, {"name": "GLC 350e 4MATIC", "msrp": 61650}, {"name": "AMG GLC 43", "msrp": 68900}, {"name": "AMG GLC 63 S E PERFORMANCE", "msrp": 88100}]},
       {"id": "lexusnx", "make": "Lexus", "streetMult": 0.96, "name": "2026 Lexus NX", "body": "SUV", "msrp": 45175, "mpg": 40, "mpgLabel": "40 MPG Hybrid (24 MPG Gas)", "powertrain": "Gas / Hybrid / PHEV", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / AWD available", "power": "240\u2013304 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "Long-term luxury reliability & 40 MPG hybrid", "tradeoff": "Rear cargo space is smaller than non-luxury SUVs.", "score": 92, "trims": [{"name": "NX 250", "msrp": 45175}, {"name": "NX 350h Hybrid", "msrp": 47500}, {"name": "NX 350 F Sport", "msrp": 53395}]},
-      {"id": "cadillacxt5", "make": "Cadillac", "streetMult": 0.95, "name": "2026 Cadillac XT5", "body": "SUV", "msrp": 44800, "mpg": 24, "mpgLabel": "24 MPG combined (21/27)", "powertrain": "Gas (2.0L Turbo / V6)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / AWD available", "power": "235\u2013310 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "Comfortable American luxury ride & 3,500-lb towing", "tradeoff": "Older platform than German luxury rivals.", "score": 85, "trims": [{"name": "Luxury (FWD)", "msrp": 46595}, {"name": "Luxury (AWD)", "msrp": 48595}, {"name": "Premium Luxury (FWD)", "msrp": 55295}, {"name": "Premium Luxury (AWD)", "msrp": 57395}, {"name": "Sport (AWD)", "msrp": 64595}]},
+      {"id": "cadillacxt5", "make": "Cadillac", "streetMult": 0.95, "name": "2026 Cadillac XT5", "body": "SUV", "msrp": 46595, "mpg": 24, "mpgLabel": "24 MPG combined (21/27)", "powertrain": "Gas (2.0L Turbo / V6)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / AWD available", "power": "235\u2013310 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "Comfortable American luxury ride & 3,500-lb towing", "tradeoff": "Older platform than German luxury rivals.", "score": 85, "trims": [{"name": "Luxury (FWD)", "msrp": 46595}, {"name": "Luxury (AWD)", "msrp": 48595}, {"name": "Premium Luxury (FWD)", "msrp": 55295}, {"name": "Premium Luxury (AWD)", "msrp": 57395}, {"name": "Sport (AWD)", "msrp": 64595}]},
       {"id": "volvoxc60", "make": "Volvo", "streetMult": 0.948, "name": "2026 Volvo XC60", "body": "SUV", "msrp": 51095, "mpg": 26, "mpgLabel": "26 MPG combined (24/29)", "powertrain": "Mild Hybrid / PHEV", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "Standard AWD", "power": "247\u2013455 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "Scandinavian safety tech & serene cabin", "tradeoff": "Infotainment relies heavily on touchscreen controls.", "score": 88, "trims": [{"name": "Core", "msrp": 51095}, {"name": "Plus", "msrp": 55500}, {"name": "Ultra", "msrp": 60500}]},
-      {"id": "corolla", "make": "Toyota", "streetMult": 0.96, "name": "2026 Toyota Corolla", "body": "Sedan", "msrp": 22925, "mpg": 35, "mpgLabel": "35 MPG Gas (50 MPG Hybrid)", "powertrain": "Gas / Hybrid", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / AWD Hybrid", "power": "169 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Lowest-cost reliable compact commuter", "tradeoff": "Smaller rear legroom than Civic or Camry.", "score": 91, "trims": [{"name": "LE", "msrp": 24420}, {"name": "Hybrid LE", "msrp": 24775}, {"name": "SE", "msrp": 26860}, {"name": "XSE", "msrp": 30135}]},
+      {"id": "corolla", "make": "Toyota", "streetMult": 0.96, "name": "2026 Toyota Corolla", "body": "Sedan", "msrp": 24420, "mpg": 35, "mpgLabel": "35 MPG Gas (50 MPG Hybrid)", "powertrain": "Gas / Hybrid", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / AWD Hybrid", "power": "169 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Lowest-cost reliable compact commuter", "tradeoff": "Smaller rear legroom than Civic or Camry.", "score": 91, "trims": [{"name": "LE", "msrp": 24420}, {"name": "Hybrid LE", "msrp": 24775}, {"name": "SE", "msrp": 26860}, {"name": "XSE", "msrp": 30135}]},
       {"id": "highlander", "make": "Toyota", "streetMult": 0.97, "name": "2026 Toyota Highlander", "body": "3-Row SUV", "msrp": 45570, "mpg": 25, "mpgLabel": "25 MPG Gas (35 MPG Hybrid)", "powertrain": "Gas / Hybrid", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / AWD available", "power": "265 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Proven 3-row reliability & 35 MPG hybrid", "tradeoff": "Third row is tighter than Grand Highlander.", "score": 90, "trims": [{"name": "XLE", "msrp": 45570}, {"name": "XLE Hybrid", "msrp": 47320}, {"name": "Limited", "msrp": 49500}, {"name": "Platinum Hybrid", "msrp": 54975}]},
       {"id": "grandhighlander", "make": "Toyota", "streetMult": 0.985, "name": "2026 Toyota Grand Highlander", "body": "3-Row SUV", "msrp": 45010, "mpg": 34, "mpgLabel": "34 MPG Hybrid (24 MPG Gas)", "powertrain": "Gas / Hybrid", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / AWD available", "power": "245\u2013362 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Adult-sized 3rd row & family road trips", "tradeoff": "Waitlists and minimal dealer discounts on hybrids.", "score": 93, "trims": [{"name": "Hybrid XLE", "msrp": 45010}, {"name": "Limited", "msrp": 49500}, {"name": "Platinum", "msrp": 55500}]},
       {"id": "4runner", "make": "Toyota", "streetMult": 0.98, "name": "2026 Toyota 4Runner", "body": "SUV", "msrp": 42000, "mpg": 22, "mpgLabel": "22 MPG Gas (23 MPG Hybrid)", "powertrain": "Gas / Hybrid", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "RWD / 4WD", "power": "278\u2013326 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Body-on-frame trail durability & resale value", "tradeoff": "Firmer truck-like ride than unibody crossovers.", "score": 90, "trims": [{"name": "SR5", "msrp": 42000}, {"name": "TRD Sport", "msrp": 47500}, {"name": "TRD Off-Road", "msrp": 50000}, {"name": "i-FORCE MAX", "msrp": 53090}]},
@@ -1179,7 +1300,7 @@
       {"id": "bmwx5", "make": "BMW", "streetMult": 0.96, "name": "2026 BMW X5", "body": "SUV", "msrp": 68300, "mpg": 25, "mpgLabel": "25 MPG combined", "powertrain": "Mild Hybrid I6 / PHEV", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "RWD / xDrive AWD", "power": "375\u2013483 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "Benchmark luxury SUV performance & inline-6 power", "tradeoff": "High starting price and luxury maintenance costs.", "score": 91, "trims": [{"name": "sDrive40i", "msrp": 68300}, {"name": "xDrive40i", "msrp": 70600}, {"name": "xDrive50e PHEV", "msrp": 75200}]},
       {"id": "lyriq", "make": "Cadillac", "streetMult": 0.97, "name": "2026 Cadillac LYRIQ", "body": "SUV", "msrp": 61995, "mpg": 92, "mpgLabel": "326 mi range (92 MPGe)", "powertrain": "Full Electric (EV)", "hasHybrid": false, "hasGas": false, "isEV": true, "awd": true, "drivetrain": "RWD / AWD available", "power": "340\u2013500 hp", "warranty": "8 yr / 100k mi battery", "bestFor": "Quiet luxury EV cruising & 33-inch curved display", "tradeoff": "Higher EV registration fees in Indiana (+$242/yr).", "score": 88, "trims": [{"name": "Luxury", "msrp": 61995}, {"name": "Sport", "msrp": 62495}, {"name": "Luxury AWD", "msrp": 65495}]},
       {"id": "mbgle", "make": "Mercedes-Benz", "streetMult": 0.95, "name": "2026 Mercedes-Benz GLE", "body": "SUV", "msrp": 62250, "mpg": 24, "mpgLabel": "24 MPG combined", "powertrain": "Mild Hybrid / PHEV", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "RWD / 4MATIC AWD", "power": "255\u2013375 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "Refined luxury cabin & available 3rd-row seating", "tradeoff": "Options and packages push real-world prices above $70k.", "score": 88, "trims": [{"name": "GLE 350", "msrp": 62250}, {"name": "GLE 450 4MATIC", "msrp": 71350}, {"name": "GLE 450e PHEV", "msrp": 71350}]},
-      {"id": "volvoxc90", "make": "Volvo", "streetMult": 0.9, "name": "2026 Volvo XC90", "body": "3-Row SUV", "msrp": 61050, "mpg": 24, "mpgLabel": "24 MPG Mild Hybrid (58 MPGe PHEV)", "powertrain": "Mild Hybrid / PHEV", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "Standard AWD", "power": "247\u2013455 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "5-star safety, Scandinavian luxury & 3-row seating", "tradeoff": "Touchscreen-heavy climate/media controls.", "score": 89, "trims": [{"name": "B5 Core", "msrp": 62445}, {"name": "B5 Plus", "msrp": 66445}, {"name": "B6 Plus", "msrp": 70195}, {"name": "T8 Ultra PHEV", "msrp": 84795}]}
+      {"id": "volvoxc90", "make": "Volvo", "streetMult": 0.9, "name": "2026 Volvo XC90", "body": "3-Row SUV", "msrp": 62445, "mpg": 24, "mpgLabel": "24 MPG Mild Hybrid (58 MPGe PHEV)", "powertrain": "Mild Hybrid / PHEV", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "Standard AWD", "power": "247\u2013455 hp", "warranty": "4 yr / 50k mi basic", "bestFor": "5-star safety, Scandinavian luxury & 3-row seating", "tradeoff": "Touchscreen-heavy climate/media controls.", "score": 89, "trims": [{"name": "B5 Core", "msrp": 62445}, {"name": "B5 Plus", "msrp": 66445}, {"name": "B6 Plus", "msrp": 70195}, {"name": "T8 Ultra PHEV", "msrp": 84795}]}
     ];
 
     const MANUFACTURER_BY_MAKE = {
@@ -1392,6 +1513,11 @@
       compareYears: {},
       selectedTrims: {},
       selectedSymptomId: 'brakes',
+      wmdSelectedIds: ['squeal_brake'],
+      wmdZone: 'all',
+      wmdSearch: '',
+      wmdContexts: [],
+      wmdExpandedCondId: null,
       mileage: 60000,
       locationCity: '',
       locationZip: '',
@@ -2633,61 +2759,523 @@
     }
 
     // Symptom Troubleshooter
-    function renderTroubleshooter() {
-      const listEl = document.getElementById('symptom-list');
-      listEl.innerHTML = SYMPTOMS.map(s => {
-        const active = s.id === state.selectedSymptomId;
-        const badgeColor = s.urgency === 'critical' ? 'bg-rose-100 text-rose-800' : s.urgency === 'high' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800';
-        return `
-          <button type="button" data-symptom-id="${s.id}" class="symptom-btn w-full text-left p-3 rounded-xl border transition flex items-center justify-between gap-2 ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'}">
-            <div>
-              <p class="text-xs sm:text-sm font-bold">${s.title}</p>
-              <p class="text-[11px] ${active ? 'text-slate-300' : 'text-slate-500'}">${s.category}</p>
+    const OBD_CODES = {
+      P0420: { title: 'Catalyst System Efficiency Below Threshold (Bank 1)', severity: 'medium', symIds: ['cel_steady', 'exhaust_loud'], desc: 'The downstream O2 sensor sees the catalytic converter is not filtering exhaust efficiently. Often caused by a failing converter, exhaust leak, or upstream misfire/oil burning.', cost: [200, 1600], check: 'Inspect for exhaust leaks or sulfur smell; check if any misfire codes (P0300–P0308) are stored first.' },
+      P0430: { title: 'Catalyst System Efficiency Below Threshold (Bank 2)', severity: 'medium', symIds: ['cel_steady', 'exhaust_loud'], desc: 'Same catalytic converter efficiency warning as P0420, on cylinder bank 2 (common on V6/V8 engines).', cost: [200, 1600], check: 'Fix any misfires or leaks before replacing a converter.' },
+      P0300: { title: 'Random / Multiple Cylinder Misfire Detected', severity: 'critical', symIds: ['cel_flash', 'rough_idle'], desc: 'Multiple cylinders are failing to ignite fuel properly. If the Check Engine Light is flashing, unburned fuel can damage the catalytic converter quickly.', cost: [180, 650], check: 'Avoid hard driving if flashing. Common causes include spark plugs, ignition coils, vacuum leaks, or low fuel pressure.' },
+      P0301: { title: 'Cylinder 1 Misfire Detected', severity: 'critical', symIds: ['cel_flash', 'rough_idle'], desc: 'Cylinder #1 is misfiring. Usually caused by a bad ignition coil, spark plug, fuel injector, or wiring issue on that cylinder.', cost: [150, 450], check: 'Swap the Cylinder 1 coil with another cylinder to see if the code moves.' },
+      P0302: { title: 'Cylinder 2 Misfire Detected', severity: 'critical', symIds: ['cel_flash', 'rough_idle'], desc: 'Cylinder #2 is misfiring — commonly a worn spark plug, coil pack, or fuel injector.', cost: [150, 450], check: 'Check spark plug condition and ignition coil boot for oil or cracks.' },
+      P0303: { title: 'Cylinder 3 Misfire Detected', severity: 'critical', symIds: ['cel_flash', 'rough_idle'], desc: 'Cylinder #3 is misfiring — commonly a worn spark plug, coil pack, or fuel injector.', cost: [150, 450], check: 'Check coil pack connection and plug gap on cylinder 3.' },
+      P0304: { title: 'Cylinder 4 Misfire Detected', severity: 'critical', symIds: ['cel_flash', 'rough_idle'], desc: 'Cylinder #4 is misfiring — commonly a worn spark plug, coil pack, or fuel injector.', cost: [150, 450], check: 'Inspect cylinder 4 coil and plug first.' },
+      P0171: { title: 'System Too Lean (Bank 1)', severity: 'medium', symIds: ['cel_steady', 'rough_idle'], desc: 'Too much air or not enough fuel entering the engine. Often caused by a cracked vacuum hose, dirty Mass Airflow (MAF) sensor, or weak fuel pump.', cost: [80, 420], check: 'Look for loose intake boots or hissing vacuum lines under the hood.' },
+      P0174: { title: 'System Too Lean (Bank 2)', severity: 'medium', symIds: ['cel_steady', 'rough_idle'], desc: 'Too much air or insufficient fuel on cylinder bank 2 (V6/V8 engines). Usually paired with P0171 if there is a shared intake leak.', cost: [80, 420], check: 'Inspect intake air duct clamps and MAF sensor.' },
+      P0442: { title: 'EVAP System Leak Detected (Small Leak)', severity: 'medium', symIds: ['cel_steady'], desc: 'A tiny fuel-vapor leak in the evaporative emissions system — very frequently a loose or worn gas cap seal.', cost: [0, 260], check: 'Tighten the gas cap until it clicks (or replace the seal) and drive a few days.' },
+      P0455: { title: 'EVAP System Leak Detected (Large Leak)', severity: 'medium', symIds: ['cel_steady'], desc: 'A larger fuel-vapor leak — most commonly a missing/loose gas cap, cracked filler hose, or stuck EVAP purge valve.', cost: [0, 320], check: 'Check the gas cap seal first before paying for a smoke test.' },
+      P0456: { title: 'EVAP System Leak Detected (Very Small Leak)', severity: 'medium', symIds: ['cel_steady'], desc: 'A pinhole-sized vapor leak in the gas cap, hose, or purge/vent solenoid.', cost: [0, 260], check: 'Clean the filler neck rim and inspect the gas cap rubber O-ring.' },
+      P0128: { title: 'Coolant Thermostat Below Regulating Temperature', severity: 'medium', symIds: ['cel_steady', 'overheat'], desc: 'The engine is taking too long to warm up — usually a thermostat stuck open (which lowers MPG and cabin heat).', cost: [180, 420], check: 'Check coolant level when cool; weak cabin heat on cold mornings is a classic sign.' },
+      P0135: { title: 'O2 Sensor Heater Circuit Malfunction (Bank 1, Sensor 1)', severity: 'medium', symIds: ['cel_steady'], desc: 'The upstream oxygen sensor heater isn’t warming up properly, affecting fuel economy and emissions.', cost: [150, 380], check: 'Inspect the O2 sensor wiring harness and fuse before replacing.' },
+      P0141: { title: 'O2 Sensor Heater Circuit Malfunction (Bank 1, Sensor 2)', severity: 'medium', symIds: ['cel_steady'], desc: 'The downstream oxygen sensor heater circuit has a fault (often an open heater element or damaged wire).', cost: [150, 360], check: 'Look for frayed or melted wiring near the exhaust pipe.' },
+      P0562: { title: 'System Voltage Low', severity: 'high', symIds: ['battery_light', 'no_start_click', 'slow_crank'], desc: 'Vehicle electrical voltage dropped too low — usually a failing 12V battery, weak alternator, or corroded battery cable.', cost: [160, 850], check: 'Get a free battery & alternator load test at a local parts store.' },
+      P0700: { title: 'Transmission Control System Malfunction', severity: 'high', symIds: ['trans_slip', 'cel_steady'], desc: 'A general alert meaning the transmission computer stored a more specific fault code (often paired with another P07xx code).', cost: [150, 1400], check: 'Ask the shop to read the companion P07xx code — don’t approve major repairs off P0700 alone.' },
+      P0715: { title: 'Input / Turbine Speed Sensor Circuit', severity: 'high', symIds: ['trans_slip'], desc: 'The transmission computer lost a clean speed signal, causing harsh shifting or limp mode.', cost: [180, 480], check: 'Often fixed with a sensor or wiring repair rather than a full rebuild.' },
+      P0101: { title: 'Mass Air Flow (MAF) Sensor Range / Performance', severity: 'medium', symIds: ['cel_steady', 'rough_idle'], desc: 'The airflow reading doesn’t match expected engine load — often a dirty sensor element, torn air boot, or clogged air filter.', cost: [20, 320], check: 'Check your engine air filter and spray MAF-safe cleaner on the sensor before buying a new one.' },
+      P0217: { title: 'Engine Coolant Over Temperature Condition', severity: 'critical', symIds: ['overheat', 'fluid_leak'], desc: 'The engine exceeded safe operating temperature. Driving further risks serious head gasket or cylinder head damage.', cost: [180, 950], check: 'Pull over, turn off the engine, and NEVER remove a hot radiator cap.' },
+      U0100: { title: 'Lost Communication with ECM / PCM', severity: 'high', symIds: ['cel_steady', 'no_start_click', 'battery_light'], desc: 'Another module couldn’t talk to the main engine computer on the CAN bus — sometimes triggered by a low battery or loose ground.', cost: [120, 650], check: 'Test battery voltage first; weak batteries frequently cause false U0100 codes.' }
+    };
+
+    function getObdCodeUrl(code) {
+      const clean = String(code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      return {
+        code: clean,
+        repairPal: `https://repairpal.com/obd-ii-code-${clean.toLowerCase()}`,
+        search: `https://www.google.com/search?q=${encodeURIComponent('OBD2 code ' + clean + ' meaning causes fix')}`
+      };
+    }
+
+    function decodeObdPrefix(code) {
+      const letterMap = {
+        P: 'Powertrain (Engine, Transmission & Emissions)',
+        C: 'Chassis (ABS, Brakes, Steering & Suspension)',
+        B: 'Body (Airbags, A/C, Locks & Interior)',
+        U: 'Network / Communication (Module Wiring / CAN Bus)'
+      };
+      const sys = letterMap[code[0]] || 'Diagnostic Trouble Code';
+      const scope = code[1] === '0' ? 'Generic SAE code (same across makes)' : 'Manufacturer-specific code (check make/model details)';
+      return `${sys} • ${scope}`;
+    }
+
+    function renderObdLookup(rawCode) {
+      const outEl = document.getElementById('obd-lookup-result');
+      const clrBtn = document.getElementById('obd-clear-btn');
+      if (!outEl) return;
+      const code = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!code) {
+        outEl.classList.add('hidden');
+        outEl.innerHTML = '';
+        if (clrBtn) clrBtn.classList.add('hidden');
+        return;
+      }
+      if (clrBtn) clrBtn.classList.remove('hidden');
+      const urls = getObdCodeUrl(code);
+      const entry = OBD_CODES[code];
+      const prefixInfo = decodeObdPrefix(code);
+
+      if (entry) {
+        const costStr = adjustRepairRange(entry.cost[0], entry.cost[1]);
+        const badgeCls = entry.severity === 'critical'
+          ? 'bg-rose-100 text-rose-800 border-rose-200'
+          : entry.severity === 'high'
+            ? 'bg-amber-100 text-amber-800 border-amber-200'
+            : 'bg-blue-100 text-blue-800 border-blue-200';
+        const sevLabel = entry.severity === 'critical' ? 'Urgent / Stop if Flashing or Hot' : (entry.severity === 'high' ? 'Inspect Soon' : 'Schedule Service');
+        outEl.innerHTML = `
+          <div class="rounded-xl bg-slate-50 border border-blue-200 p-3.5 space-y-2 text-xs">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-extrabold tracking-wide">${code}</span>
+                  <strong class="text-sm text-slate-900">${entry.title}</strong>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">${prefixInfo}</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeCls}">${sevLabel}</span>
             </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${active ? 'bg-white/15 text-white' : badgeColor}">${s.urgency.toUpperCase()}</span>
-          </button>
+            <p class="text-slate-700 leading-relaxed">${entry.desc}</p>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
+              <span><strong class="text-slate-700">Est. Local Cost:</strong> <strong class="text-emerald-700">${costStr}</strong></span>
+              <span><strong class="text-slate-700">Quick Check:</strong> <span class="text-slate-600">${entry.check}</span></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <a href="${urls.repairPal}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition">Open ${code} on RepairPal ↗</a>
+              <a href="${urls.search}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-[11px] font-bold transition">Search ${code} Causes &amp; Fixes ↗</a>
+              ${entry.symIds && entry.symIds.length ? `<button type="button" data-obd-apply-syms="${entry.symIds.join(',')}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-bold transition">Match Symptoms Below</button>` : ''}
+            </div>
+          </div>
         `;
-      }).join('');
-
-      const item = SYMPTOMS.find(s => s.id === state.selectedSymptomId) || SYMPTOMS[0];
-      const urgencyStyles = item.urgency === 'critical'
-        ? 'bg-rose-50 border-rose-200 text-rose-900'
-        : item.urgency === 'high'
-          ? 'bg-amber-50 border-amber-200 text-amber-900'
-          : 'bg-blue-50 border-blue-200 text-blue-900';
-
-      document.getElementById('symptom-detail').innerHTML = `
-        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">${item.category}</span>
-            <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">${item.title}</h3>
+      } else {
+        outEl.innerHTML = `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2 text-xs">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-extrabold tracking-wide">${code}</span>
+              <span class="text-slate-700 font-semibold">${prefixInfo}</span>
+            </div>
+            <p class="text-slate-600">That specific code isn't in our quick built-in list yet, so use the direct links below for the exact definition and model-specific fixes:</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="${urls.repairPal}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition">Open ${code} on RepairPal ↗</a>
+              <a href="${urls.search}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-[11px] font-bold transition">Search ${code} Causes &amp; Fixes ↗</a>
+            </div>
           </div>
-          <span class="px-3 py-1 rounded-full text-xs font-bold border ${urgencyStyles}">${item.urgencyLabel}</span>
+        `;
+      }
+      outEl.classList.remove('hidden');
+    }
+
+    const WMD_SYMPTOMS = [
+      { id: 'squeal_brake', label: 'Squealing or grinding when braking', zone: 'wheels', keywords: 'brake squeak squeal grind pad rotor stop' },
+      { id: 'soft_brake', label: 'Spongy, soft, or sinking brake pedal', zone: 'wheels', keywords: 'brake pedal soft spongy floor fluid air' },
+      { id: 'shake_wheel', label: 'Steering wheel shakes or vibrates', zone: 'wheels', keywords: 'shake vibrate vibration steering wheel wobble' },
+      { id: 'pull_side', label: 'Car pulls to one side', zone: 'wheels', keywords: 'pull drift alignment tire brake caliper' },
+      { id: 'clunk_bump', label: 'Clunking or knocking over bumps', zone: 'wheels', keywords: 'clunk knock rattle bump suspension strut sway' },
+      { id: 'tire_noise', label: 'Humming or roaring from a wheel', zone: 'wheels', keywords: 'hum roar drone wheel bearing tire speed' },
+      { id: 'no_start_click', label: 'Clicking sound / won’t start', zone: 'engine', keywords: 'click dead wont start battery starter alternator' },
+      { id: 'slow_crank', label: 'Slow cranking on cold start', zone: 'engine', keywords: 'slow crank cold start battery weak' },
+      { id: 'cel_steady', label: 'Check engine light (steady)', zone: 'cabin', keywords: 'check engine light cel dash warning steady' },
+      { id: 'cel_flash', label: 'Check engine light (flashing)', zone: 'cabin', keywords: 'check engine light flashing blink misfire' },
+      { id: 'overheat', label: 'Temperature gauge high / steam', zone: 'engine', keywords: 'overheat hot steam coolant temp temperature' },
+      { id: 'rough_idle', label: 'Rough idle, misfire, or stalling', zone: 'engine', keywords: 'rough idle stall misfire stumble shake stop' },
+      { id: 'trans_slip', label: 'Hard shifting or slipping gears', zone: 'under', keywords: 'transmission shift slip rev flare delay jerk' },
+      { id: 'battery_light', label: 'Battery warning light while driving', zone: 'cabin', keywords: 'battery light charging alternator dim' },
+      { id: 'ac_warm', label: 'A/C blowing warm or weak air', zone: 'cabin', keywords: 'ac air conditioning warm hot fan blower' },
+      { id: 'burn_smell', label: 'Burning oil, rubber, or hot smell', zone: 'engine', keywords: 'smell burning oil rubber sweet coolant smoke' },
+      { id: 'fluid_leak', label: 'Puddle or dripping under the car', zone: 'under', keywords: 'leak puddle drip oil coolant water transmission' },
+      { id: 'exhaust_loud', label: 'Loud exhaust rumble or rotten egg smell', zone: 'under', keywords: 'exhaust loud muffler rattle sulfur rotten egg cat' }
+    ];
+
+    const WMD_CONTEXTS = [
+      { id: 'braking', label: 'While Braking' },
+      { id: 'highway', label: 'At Highway Speed' },
+      { id: 'idle', label: 'At Idle / Stopped' },
+      { id: 'accel', label: 'Accelerating' },
+      { id: 'bumps', label: 'Over Bumps / Turning' },
+      { id: 'cold', label: 'Cold Start' }
+    ];
+
+    const WMD_CONDITIONS = [
+      {
+        id: 'brake_pads',
+        title: 'Worn Brake Pads or Rotors',
+        urgency: 'high',
+        urgencyLabel: 'Inspect Soon (Grinding = Stop)',
+        symptoms: ['squeal_brake', 'pull_side', 'shake_wheel'],
+        contexts: ['braking'],
+        baseCost: [250, 650],
+        costNote: 'per axle (pads + rotors)',
+        why: 'Brake pads have built-in metal wear tabs that squeal when low. Grinding means bare metal is cutting into the rotors, and warped rotors cause pedal or wheel shaking when slowing down.',
+        diy: 'Look through the wheel spokes with a flashlight: pads thinner than about 3 mm (thickness of two nickels) need replacement.',
+        askMechanic: 'Ask for pad thickness measurements in millimeters and whether the rotors can be replaced or resurfaced.'
+      },
+      {
+        id: 'brake_hydraulic',
+        title: 'Brake Fluid Leak or Air in Lines',
+        urgency: 'critical',
+        urgencyLabel: 'Stop Driving • Tow to Shop',
+        symptoms: ['soft_brake', 'fluid_leak'],
+        contexts: ['braking'],
+        baseCost: [150, 480],
+        costNote: 'brake line/master cylinder repair + bleed',
+        why: 'A soft or sinking brake pedal points to air in the lines, failing brake hoses, a leaking caliper, or a worn master cylinder — which can sharply reduce stopping power.',
+        diy: 'Check the brake fluid reservoir level under the hood and look behind each tire for wet oily spots. Do not drive if the pedal drops to the floor.',
+        askMechanic: 'Ask them to pressure-test the brake lines, inspect calipers, and flush fresh DOT brake fluid.'
+      },
+      {
+        id: 'battery_dead',
+        codes: ['P0562', 'U0100'],
+        title: 'Weak or Dead 12V Battery',
+        urgency: 'high',
+        urgencyLabel: 'Test & Replace Soon',
+        symptoms: ['no_start_click', 'slow_crank', 'battery_light'],
+        contexts: ['cold', 'idle'],
+        baseCost: [160, 320],
+        costNote: 'battery + installation',
+        why: 'Most car batteries last 3–5 years. Cold weather drops cranking power, causing slow starts or rapid clicking when the starter can’t turn the engine.',
+        diy: 'Check the battery date sticker and look for white/green corrosion on the terminals. Most auto parts stores test batteries free.',
+        askMechanic: 'Ask for a load test printout showing Cold Cranking Amps (CCA) and verify no parasitic drain.'
+      },
+      {
+        id: 'alternator_fail',
+        codes: ['P0562'],
+        title: 'Failing Alternator / Charging System',
+        urgency: 'critical',
+        urgencyLabel: 'Inspect Immediately (May Stall)',
+        symptoms: ['battery_light', 'no_start_click', 'slow_crank'],
+        contexts: ['idle', 'highway'],
+        baseCost: [450, 950],
+        costNote: 'alternator replacement',
+        why: 'If the battery light turns on while driving, the alternator may no longer be recharging the battery. The car can shut off once battery reserve runs out.',
+        diy: 'Turn off extra electronics (A/C, heated seats, audio) and head directly to a shop or safe spot.',
+        askMechanic: 'Ask them to check charging voltage at idle and under load (healthy range is ~13.8V–14.5V).'
+      },
+      {
+        id: 'gas_cap_evap',
+        codes: ['P0442', 'P0455', 'P0456'],
+        title: 'Loose Gas Cap or Minor EVAP Leak',
+        urgency: 'medium',
+        urgencyLabel: 'Schedule Service',
+        symptoms: ['cel_steady'],
+        contexts: [],
+        baseCost: [0, 120],
+        costNote: 'new cap ($20) or smoke test',
+        why: 'A loose or cracked gas cap is the most common trigger for a steady Check Engine Light. Fuel vapors escape the tank seal and trip an emissions code.',
+        diy: 'Tighten the gas cap until it clicks firmly. It may take a few drive cycles for the light to clear on its own.',
+        askMechanic: 'Ask for the exact OBD-II fault code (e.g., P0442/P0455) before approving parts replacement.'
+      },
+      {
+        id: 'ignition_misfire',
+        codes: ['P0300', 'P0301', 'P0302', 'P0303', 'P0304'],
+        title: 'Ignition Coil / Spark Plug Misfire',
+        urgency: 'critical',
+        urgencyLabel: 'Flashing Light: Pull Over',
+        symptoms: ['cel_flash', 'rough_idle', 'cel_steady'],
+        contexts: ['accel', 'idle', 'cold'],
+        baseCost: [180, 520],
+        costNote: 'coil(s) and/or spark plugs',
+        why: 'Unburned fuel from a misfiring cylinder can overheat and ruin the catalytic converter within minutes when the Check Engine Light is flashing.',
+        diy: 'Do not keep driving hard with a flashing light. Pull over safely and arrange a tow or short, gentle drive to a nearby shop.',
+        askMechanic: 'Ask which cylinder code(s) appeared (P0301–P0308) and whether swapping coils confirmed the bad part.'
+      },
+      {
+        id: 'wheel_balance_align',
+        title: 'Wheel Balance, Alignment, or Tire Issue',
+        urgency: 'medium',
+        urgencyLabel: 'Schedule Service',
+        symptoms: ['shake_wheel', 'pull_side'],
+        contexts: ['highway'],
+        baseCost: [80, 220],
+        costNote: 'balance & 4-wheel alignment',
+        why: 'An out-of-balance tire or bent rim creates steering vibration at highway speeds (55–70 mph), while misaligned wheels or uneven tire pressure pull the car sideways.',
+        diy: 'Check all four tire pressures when cold first, and inspect tread edges for uneven wear or bulges.',
+        askMechanic: 'Ask for a before-and-after alignment printout and confirm no rims are bent.'
+      },
+      {
+        id: 'wheel_bearing',
+        title: 'Worn Wheel Bearing',
+        urgency: 'high',
+        urgencyLabel: 'Inspect Soon',
+        symptoms: ['tire_noise', 'shake_wheel'],
+        contexts: ['highway', 'bumps'],
+        baseCost: [280, 650],
+        costNote: 'per wheel hub/bearing',
+        why: 'Wheel bearings typically create a low humming or growling sound that gets louder as speed rises and often shifts pitch when gently curving left or right.',
+        diy: 'Listen safely on smooth pavement to notice which corner the hum comes from — never jack the car up on soft or sloped ground.',
+        askMechanic: 'Ask which wheel hub has play or noise when spun on the lift and whether it requires a full hub assembly.'
+      },
+      {
+        id: 'suspension_wear',
+        title: 'Worn Struts, Ball Joints, or Sway Links',
+        urgency: 'high',
+        urgencyLabel: 'Inspect Soon',
+        symptoms: ['clunk_bump', 'pull_side', 'shake_wheel'],
+        contexts: ['bumps'],
+        baseCost: [220, 950],
+        costNote: 'sway links (~$220) to struts (~$950)',
+        why: 'Clunking over potholes or speed bumps usually signals loose sway bar end links, worn bushings, ball joints, or leaking struts/shocks.',
+        diy: 'Visually check for greasy leaking shock tubes and bounce one corner once: if it rebounds more than twice, shocks may be worn.',
+        askMechanic: 'Ask which specific joint is loose and whether a wheel alignment is included afterward.'
+      },
+      {
+        id: 'cooling_overheat',
+        codes: ['P0128', 'P0217'],
+        title: 'Cooling System Leak or Thermostat Stuck',
+        urgency: 'critical',
+        urgencyLabel: 'Stop Driving Immediately',
+        symptoms: ['overheat', 'fluid_leak', 'burn_smell'],
+        contexts: ['idle', 'accel'],
+        baseCost: [180, 850],
+        costNote: 'thermostat/hose to water pump/radiator',
+        why: 'Driving an overheated engine can warp cylinder heads and cause thousands in engine damage. Low coolant, a stuck thermostat, or a failed cooling fan are common causes.',
+        diy: 'Pull over, shut off the engine, and NEVER open a hot radiator cap. Wait until fully cool before checking the overflow tank.',
+        askMechanic: 'Ask for a cooling system pressure test and check that the electric radiator fan kicks on at temperature.'
+      },
+      {
+        id: 'oil_leak',
+        title: 'Valve Cover or Oil Pan Gasket Leak',
+        urgency: 'medium',
+        urgencyLabel: 'Inspect Soon',
+        symptoms: ['burn_smell', 'fluid_leak'],
+        contexts: ['idle', 'highway'],
+        baseCost: [220, 750],
+        costNote: 'gasket replacement',
+        why: 'Oil dripping onto a hot exhaust manifold produces a distinct burnt oil smell and light wisps of smoke under the hood.',
+        diy: 'Check your engine oil dipstick level regularly while waiting for service — low oil causes severe engine wear.',
+        askMechanic: 'Ask them to identify the exact source with UV dye if needed and confirm it’s not just leftover oil from a recent change.'
+      },
+      {
+        id: 'transmission_issue',
+        codes: ['P0700', 'P0715'],
+        title: 'Low Transmission Fluid or Internal Wear',
+        urgency: 'high',
+        urgencyLabel: 'Inspect Soon',
+        symptoms: ['trans_slip', 'fluid_leak', 'burn_smell'],
+        contexts: ['accel', 'cold'],
+        baseCost: [180, 1400],
+        costNote: 'fluid service (~$180–$350) up to major repair',
+        why: 'Delayed shifts, slipping, or engine revving without accelerating can come from degraded/low fluid, worn clutch packs, or faulty shift solenoids.',
+        diy: 'If your car has a transmission dipstick, check level per your owner’s manual. Avoid towing or heavy acceleration.',
+        askMechanic: 'Ask for transmission scan codes and a fluid condition check before authorizing a rebuild.'
+      },
+      {
+        id: 'ac_system',
+        title: 'Low A/C Refrigerant or Cabin Filter/Blend Door',
+        urgency: 'medium',
+        urgencyLabel: 'Schedule Service',
+        symptoms: ['ac_warm'],
+        contexts: ['idle', 'highway'],
+        baseCost: [120, 550],
+        costNote: 'recharge/leak check to compressor/blend door',
+        why: 'Warm air from A/C vents usually points to a small refrigerant leak, failing compressor clutch, clogged cabin air filter (weak airflow), or stuck blend door actuator.',
+        diy: 'Check your cabin air filter (often behind the glove box) and confirm the A/C button is lit.',
+        askMechanic: 'Ask them to check system pressures and add leak-detection dye instead of just topping off refrigerant.'
+      },
+      {
+        id: 'exhaust_cat',
+        codes: ['P0420', 'P0430', 'P0135', 'P0141'],
+        title: 'Exhaust Leak or Failing Catalytic Converter',
+        urgency: 'medium',
+        urgencyLabel: 'Schedule Service',
+        symptoms: ['exhaust_loud', 'cel_steady', 'burn_smell'],
+        contexts: ['accel', 'cold'],
+        baseCost: [180, 1500],
+        costNote: 'pipe/gasket (~$180) to converter (~$1,500+)',
+        why: 'Rusted flanges or gaskets create a loud rumble, while a failing catalytic converter can smell like sulfur/rotten eggs and trigger a P0420 efficiency code.',
+        diy: 'Avoid idling in enclosed garages if you hear an exhaust leak, since fumes can enter the cabin.',
+        askMechanic: 'Ask whether the noise is a simple gasket/flex pipe or the catalytic converter itself, and check emissions warranty coverage.'
+      }
+    ];
+
+    function adjustRepairRange(baseLow, baseHigh) {
+      const st = getSelectedState();
+      const mult = (st.laborRate || 123) / 123;
+      // Only labor portion (~55%) scales with state labor rate
+      const effMult = 0.45 + 0.55 * mult;
+      const lo = baseLow === 0 ? 0 : Math.max(20, Math.round((baseLow * effMult) / 10) * 10);
+      const hi = Math.max(lo + 20, Math.round((baseHigh * effMult) / 10) * 10);
+      return lo === 0 ? `$0 – $${hi.toLocaleString()}` : `$${lo.toLocaleString()} – $${hi.toLocaleString()}`;
+    }
+
+    function renderTroubleshooter() {
+      const st = getSelectedState();
+      const sympLabel = document.getElementById('symp-area-label');
+      if (sympLabel) sympLabel.textContent = `${st.short} • $${st.laborRate}/hr`;
+
+      const selected = state.wmdSelectedIds || [];
+      const contexts = state.wmdContexts || [];
+      const q = (state.wmdSearch || '').trim().toLowerCase();
+      const zone = state.wmdZone || 'all';
+
+      // Zone pills highlight
+      document.querySelectorAll('#wmd-zone-pills .wmd-zone-btn').forEach(btn => {
+        const active = btn.dataset.wmdZone === zone;
+        btn.className = `wmd-zone-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${
+          active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+        }`;
+      });
+
+      // Selected tray
+      const countEl = document.getElementById('wmd-selected-count');
+      const clearBtn = document.getElementById('wmd-clear-btn');
+      const trayEl = document.getElementById('wmd-selected-tray');
+      if (countEl) countEl.textContent = String(selected.length);
+      if (clearBtn) clearBtn.classList.toggle('hidden', selected.length === 0);
+      if (trayEl) {
+        if (selected.length === 0) {
+          trayEl.innerHTML = '<span class="text-xs text-blue-800/80">Tap any symptom below or click a zone on the car diagram to start.</span>';
+        } else {
+          trayEl.innerHTML = selected.map(id => {
+            const sym = WMD_SYMPTOMS.find(x => x.id === id);
+            if (!sym) return '';
+            return `<button type="button" data-wmd-remove="${id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold transition">${sym.label} <span aria-hidden="true">×</span></button>`;
+          }).join('');
+        }
+      }
+
+      // Filtered symptom picker list
+      const filteredSyms = WMD_SYMPTOMS.filter(s => {
+        if (zone !== 'all' && s.zone !== zone) return false;
+        if (q && !(`${s.label} ${s.keywords} ${s.zone}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      const visCountEl = document.getElementById('wmd-visible-count');
+      if (visCountEl) visCountEl.textContent = `${filteredSyms.length} shown`;
+
+      const listEl = document.getElementById('symptom-list');
+      if (listEl) {
+        if (filteredSyms.length === 0) {
+          listEl.innerHTML = '<p class="text-xs text-slate-500 py-3 text-center">No symptoms match that filter. Try clearing the search or clicking "All".</p>';
+        } else {
+          const zoneLabels = { engine: 'Hood', wheels: 'Brakes/Wheels', cabin: 'Cabin/Dash', under: 'Under/Exhaust' };
+          listEl.innerHTML = filteredSyms.map(s => {
+            const active = selected.includes(s.id);
+            return `
+              <button type="button" data-wmd-toggle="${s.id}" class="wmd-sym-btn w-full text-left px-3 py-2 rounded-xl border transition flex items-center justify-between gap-2 ${active ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'}">
+                <span class="text-xs font-semibold leading-snug">${active ? '✓ ' : '+ '}${s.label}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${active ? 'bg-white/20 text-white' : 'bg-white text-slate-500 border border-slate-200'}">${zoneLabels[s.zone] || s.zone}</span>
+              </button>
+            `;
+          }).join('');
+        }
+      }
+
+      // Context chips
+      const ctxEl = document.getElementById('wmd-context-chips');
+      if (ctxEl) {
+        ctxEl.innerHTML = WMD_CONTEXTS.map(c => {
+          const active = contexts.includes(c.id);
+          return `<button type="button" data-wmd-ctx="${c.id}" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">${active ? '✓ ' : ''}${c.label}</button>`;
+        }).join('');
+      }
+
+      // Rank conditions
+      const detailEl = document.getElementById('symptom-detail');
+      if (!detailEl) return;
+
+      if (selected.length === 0) {
+        detailEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-2">
+            <p class="text-base font-bold text-slate-800">Select one or more symptoms to check likely causes</p>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Add every symptom your car is showing — like a steering shake <strong>and</strong> squealing brakes — to narrow down the strongest matches.</p>
+          </div>
+        `;
+        renderMileageAdvice();
+        return;
+      }
+
+      const ranked = WMD_CONDITIONS.map(c => {
+        const matchedSyms = c.symptoms.filter(sid => selected.includes(sid));
+        if (matchedSyms.length === 0) return null;
+        const matchedCtx = c.contexts.filter(cid => contexts.includes(cid));
+        // Score: primary weight on symptom overlap + bonus for matching context
+        const symCoverage = matchedSyms.length / Math.max(1, selected.length);
+        const condCoverage = matchedSyms.length / Math.max(1, c.symptoms.length);
+        const ctxBonus = matchedCtx.length > 0 ? Math.min(0.18, matchedCtx.length * 0.12) : 0;
+        const rawScore = (symCoverage * 0.52) + (condCoverage * 0.36) + ctxBonus;
+        const pct = Math.min(96, Math.max(25, Math.round(rawScore * 100)));
+        const strength = pct >= 70 ? 'Strong Match' : (pct >= 45 ? 'Moderate Match' : 'Fair Match');
+        const barColor = pct >= 70 ? 'bg-blue-600' : (pct >= 45 ? 'bg-amber-500' : 'bg-slate-400');
+        return { ...c, matchedSyms, matchedCtx, pct, strength, barColor };
+      }).filter(Boolean).sort((a, b) => b.pct - a.pct || (b.urgency === 'critical' ? 1 : -1));
+
+      if (ranked.length === 0) {
+        detailEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-600">No close condition match found for that combination. Try removing a filter or checking with a trusted local shop.</div>`;
+        renderMileageAdvice();
+        return;
+      }
+
+      const topId = state.wmdExpandedCondId && ranked.some(r => r.id === state.wmdExpandedCondId)
+        ? state.wmdExpandedCondId
+        : ranked[0].id;
+
+      detailEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Conditions That Match (${ranked.length})</h3>
+          <span class="text-[11px] font-semibold text-slate-500">Ranked by symptom match • Costs for ${st.short}</span>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Likely Causes</h4>
-            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-4">
-              ${item.causes.map(c => `<li>${c}</li>`).join('')}
-            </ul>
-          </div>
-          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Typical Repair Range</h4>
-            <p class="text-base sm:text-lg font-extrabold text-emerald-950">${item.cost}</p>
-            <p class="text-xs text-emerald-800">Varies by vehicle class, OEM vs. aftermarket parts, and local labor rates.</p>
-          </div>
-        </div>
-
         <div class="space-y-3">
-          <div class="rounded-xl border border-slate-200 p-4 space-y-1">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Safe Quick Check</h4>
-            <p class="text-xs sm:text-sm text-slate-700">${item.diy}</p>
-          </div>
-          <div class="rounded-xl border border-slate-200 p-4 space-y-1">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">What to Ask the Mechanic</h4>
-            <p class="text-xs sm:text-sm text-slate-700">${item.askMechanic}</p>
-          </div>
+          ${ranked.map(c => {
+            const isOpen = c.id === topId;
+            const urgencyStyles = c.urgency === 'critical'
+              ? 'bg-rose-50 border-rose-200 text-rose-800'
+              : c.urgency === 'high'
+                ? 'bg-amber-50 border-amber-200 text-amber-800'
+                : 'bg-blue-50 border-blue-200 text-blue-800';
+            const costStr = adjustRepairRange(c.baseCost[0], c.baseCost[1]);
+            const matchedLabels = c.matchedSyms.map(id => (WMD_SYMPTOMS.find(x => x.id === id) || {}).label).filter(Boolean);
+            return `
+              <div class="bg-white rounded-2xl border ${isOpen ? 'border-blue-400 ring-2 ring-blue-100' : 'border-slate-200'} shadow-sm overflow-hidden transition">
+                <button type="button" data-wmd-cond="${c.id}" class="w-full text-left p-4 sm:p-5 hover:bg-slate-50/70 transition space-y-2.5">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <p class="text-base font-extrabold text-slate-900">${c.title}</p>
+                      <p class="text-[11px] font-semibold text-slate-500 mt-0.5">${c.strength} (${c.pct}%) • Est. <strong class="text-emerald-700">${costStr}</strong> ${c.costNote}</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border shrink-0 ${urgencyStyles}">${c.urgencyLabel}</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="h-full rounded-full ${c.barColor}" style="width:${c.pct}%"></div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap gap-1">
+                      ${matchedLabels.map(lbl => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">✓ ${lbl}</span>`).join('')}
+                    </div>
+                    <span class="text-[11px] font-bold text-blue-700 shrink-0">${isOpen ? 'Hide Details ▲' : 'View Details ▼'}</span>
+                  </div>
+                </button>
+                ${isOpen ? `
+                  <div class="px-4 sm:px-5 pb-5 pt-1 border-t border-slate-100 space-y-3 bg-slate-50/50">
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed pt-2">${c.why}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div class="rounded-xl bg-white border border-slate-200 p-3.5 space-y-1">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Safe Quick Check</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">${c.diy}</p>
+                      </div>
+                      <div class="rounded-xl bg-white border border-slate-200 p-3.5 space-y-1">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-blue-700">What to Tell Your Mechanic</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">${c.askMechanic}</p>
+                      </div>
+                    </div>
+                    ${c.codes && c.codes.length ? `
+                      <div class="pt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
+                        <span class="font-bold text-slate-600 uppercase tracking-wide text-[10px] mr-1">Common OBD-II Codes:</span>
+                        ${c.codes.map(cd => {
+                          const u = getObdCodeUrl(cd);
+                          return `<a href="${u.repairPal}" target="_blank" rel="noopener noreferrer" title="View ${cd} guide on RepairPal" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white hover:bg-blue-50 border border-slate-300 hover:border-blue-400 text-slate-800 hover:text-blue-800 font-bold transition">${cd} ↗</a>`;
+                        }).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
         </div>
       `;
 
@@ -4102,12 +4690,88 @@
         if (e.target.id === 'compare-modal') document.getElementById('compare-modal').classList.add('hidden');
       });
 
-      // Troubleshooter
-      document.getElementById('symptom-list').addEventListener('click', (e) => {
-        const btn = e.target.closest('.symptom-btn');
-        if (!btn) return;
-        state.selectedSymptomId = btn.dataset.symptomId;
+      // Troubleshooter (WebMD-style multi-symptom checker)
+      document.getElementById('panel-troubleshooter').addEventListener('click', (e) => {
+        const zoneBtn = e.target.closest('[data-wmd-zone]');
+        if (zoneBtn) {
+          state.wmdZone = zoneBtn.dataset.wmdZone;
+          renderTroubleshooter();
+          return;
+        }
+        const remBtn = e.target.closest('[data-wmd-remove]');
+        if (remBtn) {
+          const id = remBtn.dataset.wmdRemove;
+          state.wmdSelectedIds = (state.wmdSelectedIds || []).filter(x => x !== id);
+          state.wmdExpandedCondId = null;
+          renderTroubleshooter();
+          return;
+        }
+        if (e.target.closest('#wmd-clear-btn')) {
+          state.wmdSelectedIds = [];
+          state.wmdContexts = [];
+          state.wmdSearch = '';
+          state.wmdExpandedCondId = null;
+          const sEl = document.getElementById('wmd-search');
+          if (sEl) sEl.value = '';
+          renderTroubleshooter();
+          return;
+        }
+        const toggleBtn = e.target.closest('[data-wmd-toggle]');
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.wmdToggle;
+          const cur = state.wmdSelectedIds || [];
+          state.wmdSelectedIds = cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id];
+          state.wmdExpandedCondId = null;
+          renderTroubleshooter();
+          return;
+        }
+        const ctxBtn = e.target.closest('[data-wmd-ctx]');
+        if (ctxBtn) {
+          const id = ctxBtn.dataset.wmdCtx;
+          const cur = state.wmdContexts || [];
+          state.wmdContexts = cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id];
+          renderTroubleshooter();
+          return;
+        }
+        const condBtn = e.target.closest('[data-wmd-cond]');
+        if (condBtn) {
+          const id = condBtn.dataset.wmdCond;
+          state.wmdExpandedCondId = (state.wmdExpandedCondId === id) ? '__none__' : id;
+          renderTroubleshooter();
+          return;
+        }
+      });
+      document.getElementById('wmd-search')?.addEventListener('input', (e) => {
+        state.wmdSearch = e.target.value;
         renderTroubleshooter();
+      });
+      document.getElementById('obd-lookup-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderObdLookup(document.getElementById('obd-code-input')?.value || '');
+      });
+      document.getElementById('obd-clear-btn')?.addEventListener('click', () => {
+        const inp = document.getElementById('obd-code-input');
+        if (inp) inp.value = '';
+        renderObdLookup('');
+      });
+      document.getElementById('panel-troubleshooter').addEventListener('click', (e) => {
+        const qBtn = e.target.closest('[data-obd-quick]');
+        if (qBtn) {
+          const code = qBtn.dataset.obdQuick;
+          const inp = document.getElementById('obd-code-input');
+          if (inp) inp.value = code;
+          renderObdLookup(code);
+          return;
+        }
+        const applyBtn = e.target.closest('[data-obd-apply-syms]');
+        if (applyBtn) {
+          const ids = applyBtn.dataset.obdApplySyms.split(',').filter(Boolean);
+          state.wmdSelectedIds = Array.from(new Set(ids));
+          state.wmdZone = 'all';
+          state.wmdExpandedCondId = null;
+          renderTroubleshooter();
+          showToast('Matched symptom list to OBD-II code');
+        }
       });
       document.getElementById('mileage-input').addEventListener('input', (e) => {
         state.mileage = Number(e.target.value);
