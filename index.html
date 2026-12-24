@@ -71,24 +71,32 @@
             </button>
             <div id="intro-guide-body" class="hidden space-y-2.5 pt-2 border-t border-slate-800">
               <p class="text-xs text-slate-300 leading-relaxed">
-                AutoWise helps you pick the right vehicle, estimate real 5-year ownership costs using your state's taxes, plate fees, and local shop labor rates, compare features year-by-year, inspect used cars, and troubleshoot repair symptoms before visiting a mechanic.
+                AutoWise puts everything you need to buy and own a car confidently in one free place — pick the right model across <strong>75 vehicles, 22 makes, and 322 trims (1980–2026)</strong>, estimate real <strong>5-Year Costs</strong> with your state's taxes and shop rates, compare trims side by side, inspect used cars for make-specific issues, check warning lights, and spot dealer markups before you sign.
               </p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                 <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2.5 space-y-0.5">
-                  <p class="text-[11px] font-bold text-blue-400">1. Set Your Location</p>
-                  <p class="text-[11px] text-slate-300 leading-relaxed">Pick your state in the <strong>Location</strong> menu below to adjust local selling prices, sales tax, plate fees, and shop hourly rates.</p>
+                  <p class="text-[11px] font-bold text-blue-400">1. Set State, City or ZIP</p>
+                  <p class="text-[11px] text-slate-300 leading-relaxed">Pick any of the <strong>50 states + D.C.</strong> or enter your <strong>City / ZIP</strong> below to update taxes, plate fees, shop labor rates, and nearby listing links.</p>
                 </div>
                 <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2.5 space-y-0.5">
-                  <p class="text-[11px] font-bold text-blue-400">2. Answer 5 Questions (or Browse)</p>
-                  <p class="text-[11px] text-slate-300 leading-relaxed">Use <strong>Guided Questions</strong> for your Top 10 matches, or switch to <strong>Browse All Filters (75)</strong> to search by make, year, and body style.</p>
+                  <p class="text-[11px] font-bold text-blue-400">2. Find Your Match</p>
+                  <p class="text-[11px] text-slate-300 leading-relaxed">Answer 5 quick <strong>Guided Questions</strong> (any year <strong>1980–2026</strong>) for your Top 10 matches, or switch to <strong>Browse All Filters (75)</strong> to search by make, price, body style, or AWD.</p>
                 </div>
                 <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2.5 space-y-0.5">
-                  <p class="text-[11px] font-bold text-blue-400">3. Compare Years, Costs &amp; Features</p>
-                  <p class="text-[11px] text-slate-300 leading-relaxed">Open <strong>Previous Years</strong> or <strong>All Features &amp; Specs</strong> on any card, click <strong>+ Compare</strong> on up to 4 cars, and use <strong>5-Year Cost</strong> to see what each car has.</p>
+                  <p class="text-[11px] font-bold text-blue-400">3. Compare Trims &amp; Listings</p>
+                  <p class="text-[11px] text-slate-300 leading-relaxed">Check dimensions, <strong>Real Photos ↗</strong>, local <strong>Cars.com / Autotrader / CarMax / KBB</strong> links, and click <strong>+ Compare</strong> to pit up to 4 cars, years, or trims side by side.</p>
                 </div>
                 <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2.5 space-y-0.5">
-                  <p class="text-[11px] font-bold text-blue-400">4. Inspect &amp; Diagnose</p>
-                  <p class="text-[11px] text-slate-300 leading-relaxed">Use the top buttons to open <strong>Inspection Checklist</strong> before buying used, or <strong>Diagnose Symptom</strong> to check warning lights and repair costs.</p>
+                  <p class="text-[11px] font-bold text-blue-400">4. Estimate 5-Year Cost</p>
+                  <p class="text-[11px] text-slate-300 leading-relaxed">Click the <strong>5-Year Cost</strong> dropdown on any card or the top button to compare financing, sales tax, plate fees, fuel, and local maintenance over 5 years.</p>
+                </div>
+                <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2.5 space-y-0.5">
+                  <p class="text-[11px] font-bold text-blue-400">5. Inspect &amp; Diagnose</p>
+                  <p class="text-[11px] text-slate-300 leading-relaxed">Tap <strong>Inspect</strong> on any car (or <strong>Inspection Checklist</strong> above) for make-specific common issues, <strong>NHTSA Recalls ↗</strong>, and printing—or <strong>Diagnose Symptom</strong> for repair costs.</p>
+                </div>
+                <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2.5 space-y-0.5">
+                  <p class="text-[11px] font-bold text-emerald-400">6. Check a Dealer Quote</p>
+                  <p class="text-[11px] text-slate-300 leading-relaxed">Open <strong>Check a Quote</strong> to enter a dealer's asking price, doc fee, and add-ons—get your true Out-the-Door total, red flags, and copy-ready pushback scripts.</p>
                 </div>
               </div>
             </div>
@@ -137,24 +145,32 @@
   <!-- Sticky Single-Line Navigation -->
   <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-wrap items-center justify-between gap-2.5 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 py-2.5">
         <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
-          <label for="nav-location-select" class="text-xs font-bold uppercase tracking-wider text-slate-500 shrink-0">Location:</label>
-          <select id="nav-location-select" aria-label="Select State" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 max-w-[175px] sm:max-w-none focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="IN" selected>McCordsville, IN</option>
+          <div class="inline-flex items-center gap-1.5 shrink-0">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
+            <label for="nav-location-select" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Location</label>
+          </div>
+          <select id="nav-location-select" aria-label="Select State" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="IN" selected>Indiana</option>
             <option value="OH">Ohio</option>
             <option value="IL">Illinois</option>
             <option value="KY">Kentucky</option>
             <option value="MI">Michigan</option>
             <option value="US">U.S. National Avg</option>
           </select>
-          <form id="nav-city-zip-form" class="flex items-center gap-1" autocomplete="off">
-            <input id="nav-city-zip" type="text" inputmode="text" placeholder="City or ZIP" aria-label="Enter City or ZIP code" class="w-28 sm:w-36 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <form id="nav-city-zip-form" class="inline-flex items-center gap-1" autocomplete="off">
+            <input id="nav-city-zip" type="text" inputmode="text" maxlength="40" placeholder="City or ZIP" aria-label="Enter City or ZIP code" class="w-28 sm:w-36 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             <button id="nav-city-zip-btn" type="submit" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shrink-0">Set</button>
           </form>
-          <span id="nav-city-pill" class="hidden inline-flex items-center gap-1 px-2 py-1 rounded-md bg-blue-50 border border-blue-200 font-semibold text-blue-800"></span>
-          <span id="nav-location-badge" class="hidden md:inline-flex items-center px-2 py-1 rounded-md bg-emerald-50 border border-emerald-200 font-semibold text-emerald-800">$123/hr shop</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button type="button" id="nav-city-pill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 border border-blue-200 font-semibold text-blue-800 transition" title="Click to clear city/ZIP">
+            <span id="nav-city-pill-text"></span>
+            <span class="text-blue-500 font-bold leading-none">&times;</span>
+          </button>
+          <span id="nav-tax-plate-badge" class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 font-semibold text-slate-800">7% tax • ~$81 plate/title</span>
+          <span id="nav-location-badge" class="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 font-semibold text-emerald-800">$123/hr shop</span>
         </div>
       </div>
     </div>
@@ -414,7 +430,7 @@
                 <div>
                   <label for="calc-state" class="block text-[11px] font-semibold text-slate-600 mb-1">Registration State</label>
                   <select id="calc-state" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900">
-                    <option value="IN" selected>Indiana (McCordsville)</option>
+                    <option value="IN" selected>Indiana</option>
                     <option value="OH">Ohio</option>
                     <option value="IL">Illinois</option>
                     <option value="KY">Kentucky</option>
@@ -495,7 +511,7 @@
             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
               <div>
                 <span class="font-bold text-slate-900" id="state-fee-title">Indiana Plate, Tax &amp; Registration:</span>
-                <span class="text-slate-600" id="state-fee-detail">$36.35 base + $15 title + $30 wheel + hybrid/EV fee + excise + 7% sales tax</span>
+                <span class="text-slate-600" id="state-fee-detail">$36.35 base reg + $15 title + $30 local/wheel + 7% sales tax</span>
               </div>
               <span id="used-savings-badge" class="shrink-0 font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800"></span>
             </div>
@@ -680,7 +696,7 @@
                 <span id="deal-verdict-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Clean Deal</span>
               </div>
               <p id="deal-otd-total" class="text-3xl font-extrabold tracking-tight">$0</p>
-              <p id="deal-state-note" class="text-[11px] text-slate-400">Calculated using McCordsville, IN tax &amp; plate estimates.</p>
+              <p id="deal-state-note" class="text-[11px] text-slate-400">Calculated using your selected state tax &amp; plate estimates.</p>
 
               <div class="space-y-1.5 pt-3 border-t border-slate-800 text-xs">
                 <div class="flex justify-between"><span class="text-slate-300">Quoted Vehicle Price</span><strong id="deal-sum-price">$0</strong></div>
@@ -1100,7 +1116,7 @@
       {"id": "trax", "make": "Chevrolet", "streetMult": 0.97, "name": "2026 Chevrolet Trax", "body": "SUV", "msrp": 21700, "mpg": 30, "mpgLabel": "30 MPG combined (28/32)", "powertrain": "Gas (1.2L Turbo)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": false, "drivetrain": "FWD only", "power": "137 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Lowest-priced roomy compact crossover", "tradeoff": "FWD only and modest 137-hp engine.", "score": 89, "trims": [{"name": "LS", "msrp": 21700}, {"name": "1RS", "msrp": 23200}, {"name": "LT", "msrp": 23200}, {"name": "2RS", "msrp": 25700}, {"name": "ACTIV", "msrp": 25700}]},
       {"id": "traverse", "make": "Chevrolet", "streetMult": 0.95, "name": "2026 Chevrolet Traverse", "body": "3-Row SUV", "msrp": 39495, "mpg": 23, "mpgLabel": "23 MPG combined", "powertrain": "Gas (2.5L Turbo)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / AWD available", "power": "328 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Huge 3-row cargo space & 17.7-in screen", "tradeoff": "4-cylinder turbo sounds gruff under hard acceleration.", "score": 88, "trims": [{"name": "LS", "msrp": 39495}, {"name": "LT", "msrp": 41995}, {"name": "Z71", "msrp": 48395}, {"name": "RS", "msrp": 56195}]},
       {"id": "tahoe", "make": "Chevrolet", "streetMult": 0.96, "name": "2026 Chevrolet Tahoe", "body": "3-Row SUV", "msrp": 59000, "mpg": 17, "mpgLabel": "17 MPG V8 (24 MPG Diesel)", "powertrain": "Gas V8 / Duramax Diesel", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "2WD / 4WD available", "power": "355\u2013420 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Full-size V8 family hauling & 8,400-lb towing", "tradeoff": "High purchase price and V8 fuel consumption.", "score": 89, "trims": [{"name": "LS", "msrp": 59000}, {"name": "LT", "msrp": 62000}, {"name": "RST", "msrp": 67000}, {"name": "Z71", "msrp": 69000}, {"name": "High Country", "msrp": 79000}]},
-      {"id": "corvette", "make": "Chevrolet", "streetMult": 0.97, "name": "2026 Chevrolet Corvette", "body": "Coupe", "msrp": 68300, "mpg": 19, "mpgLabel": "19 MPG combined (16/25)", "powertrain": "Gas (6.2L V8)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": false, "drivetrain": "RWD (Mid-Engine)", "power": "490\u2013670 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Mid-engine supercar performance at sports-car pricing", "tradeoff": "Two-seat cabin and seasonal tire needs in Indiana winters.", "score": 93, "trims": [{"name": "Stingray 1LT", "msrp": 68300}, {"name": "Stingray 2LT", "msrp": 75400}, {"name": "Z06 1LZ", "msrp": 112700}]},
+      {"id": "corvette", "make": "Chevrolet", "streetMult": 0.97, "name": "2026 Chevrolet Corvette", "body": "Coupe", "msrp": 68300, "mpg": 19, "mpgLabel": "19 MPG combined (16/25)", "powertrain": "Gas (6.2L V8)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": false, "drivetrain": "RWD (Mid-Engine)", "power": "490\u2013670 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Mid-engine supercar performance at sports-car pricing", "tradeoff": "Two-seat cabin and seasonal tire needs in snowy winters.", "score": 93, "trims": [{"name": "Stingray 1LT", "msrp": 68300}, {"name": "Stingray 2LT", "msrp": 75400}, {"name": "Z06 1LZ", "msrp": 112700}]},
       {"id": "terrain", "make": "GMC", "streetMult": 0.95, "name": "2026 GMC Terrain", "body": "SUV", "msrp": 30000, "mpg": 26, "mpgLabel": "26 MPG combined", "powertrain": "Gas (1.5L Turbo)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / AWD available", "power": "175 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Upscale compact SUV styling & large portrait screen", "tradeoff": "Modest 175-hp acceleration and no hybrid option.", "score": 85, "trims": [{"name": "Elevation", "msrp": 30000}, {"name": "AT4", "msrp": 38000}, {"name": "Denali", "msrp": 41000}]},
       {"id": "acadia", "make": "GMC", "streetMult": 0.92, "name": "2026 GMC Acadia", "body": "3-Row SUV", "msrp": 43700, "mpg": 22, "mpgLabel": "22 MPG combined", "powertrain": "Gas (2.5L Turbo)", "hasHybrid": false, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "FWD / AWD available", "power": "328 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Roomy 3-row cabin & Denali luxury features", "tradeoff": "Higher starting MSRP than Chevy Traverse.", "score": 87, "trims": [{"name": "Elevation", "msrp": 43700}, {"name": "AT4", "msrp": 52300}, {"name": "Denali", "msrp": 55700}, {"name": "Denali Ultimate", "msrp": 62900}]},
       {"id": "wrangler", "make": "Jeep", "streetMult": 0.928, "name": "2026 Jeep Wrangler", "body": "SUV", "msrp": 40530, "mpg": 21, "mpgLabel": "21 MPG combined", "powertrain": "Gas / 4xe PHEV", "hasHybrid": true, "hasGas": true, "isEV": false, "awd": true, "drivetrain": "Standard 4WD", "power": "270\u2013375 hp", "warranty": "3 yr / 36k mi basic", "bestFor": "Iconic open-air 4x4 trail capability", "tradeoff": "Firm ride and louder cabin at highway speeds.", "score": 86, "trims": [{"name": "Sport", "msrp": 40530}, {"name": "Sport S", "msrp": 44180}, {"name": "Willys", "msrp": 48250}, {"name": "Rubicon", "msrp": 50310}, {"name": "Rubicon X", "msrp": 63260}]},
@@ -1260,7 +1276,7 @@
     };
 
     const STATE_PROFILES = {
-      IN: { marketMult: 0.992, name: 'Indiana (McCordsville)', short: 'McCordsville, IN', laborRate: 123, salesTax: 0.07, baseReg: 36.35, titleFee: 15, wheelTax: 30, hybridFee: 81, evFee: 242, exciseRate: 0.0125 },
+      IN: { marketMult: 0.992, name: 'Indiana', short: 'Indiana', laborRate: 123, salesTax: 0.07, baseReg: 36.35, titleFee: 15, wheelTax: 30, hybridFee: 81, evFee: 242, exciseRate: 0.0125 },
       AL: { marketMult: 0.985, name: 'Alabama', short: 'Alabama', laborRate: 118, salesTax: 0.02, baseReg: 23, titleFee: 18, wheelTax: 0, hybridFee: 100, evFee: 200, exciseRate: 0.004 },
       AK: { marketMult: 1.03, name: 'Alaska', short: 'Alaska', laborRate: 142, salesTax: 0.0, baseReg: 100, titleFee: 15, wheelTax: 0, hybridFee: 0, evFee: 0, exciseRate: 0.0 },
       AZ: { marketMult: 1.0, name: 'Arizona', short: 'Arizona', laborRate: 132, salesTax: 0.056, baseReg: 32, titleFee: 4, wheelTax: 0, hybridFee: 0, evFee: 0, exciseRate: 0.011 },
@@ -2221,7 +2237,7 @@
                 <div class="${isExpanded ? '' : 'hidden'} mt-2 rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5 text-xs">
                   <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">${stObj.short} • ${milesVal.toLocaleString()} mi/yr • ${termVal} mo @ ${aprVal}%</p>
                   <div class="flex justify-between"><span class="text-slate-600">Est. Selling Price</span><strong class="text-slate-900">$${est.price.toLocaleString()}</strong></div>
-                  <div class="flex justify-between"><span class="text-slate-600">State Sales Tax</span><strong class="text-slate-900">$${est.salesTax.toLocaleString()}</strong></div>
+                  <div class="flex justify-between"><span class="text-slate-600">${stObj.name} Sales Tax (${((stObj.salesTax || 0) * 100).toFixed(2).replace(/\.?0+$/, '')}%)</span><strong class="text-slate-900">$${est.salesTax.toLocaleString()}</strong></div>
                   <div class="flex justify-between"><span class="text-slate-600">Yr-1 Plate &amp; Reg. (5-Yr)</span><strong class="text-slate-900">$${est.yr1Reg.toLocaleString()} ($${est.fiveYrReg.toLocaleString()})</strong></div>
                   <div class="flex justify-between"><span class="text-slate-600">Loan Interest</span><strong class="text-slate-900">$${Math.round(est.interest).toLocaleString()}</strong></div>
                   <div class="flex justify-between"><span class="text-slate-600">5-Yr Fuel / Energy</span><strong class="text-emerald-700">$${est.fiveYrFuel.toLocaleString()}</strong></div>
@@ -3067,9 +3083,14 @@
       cardsEl.innerHTML = items.map((it, idx) => buildUniformCardHtml(it, items.length > 1 && it.total5Yr === minTotal, idx)).join('');
 
       const firstItem = items[0];
+      const feeParts = [`$${st.baseReg} base reg`, `$${st.titleFee} title`];
+      if (st.wheelTax > 0) feeParts.push(`$${st.wheelTax} local/wheel`);
+      if (firstItem && firstItem.surcharge > 0) feeParts.push(`$${firstItem.surcharge} EV/Hybrid fee`);
+      if (firstItem && firstItem.yr1Excise > 0) feeParts.push(`~$${firstItem.yr1Excise} excise/yr`);
+      const cleanTax = (st.salesTax * 100).toFixed(2).replace(/\.?0+$/, '');
+      feeParts.push(`${cleanTax}% sales tax`);
       document.getElementById('state-fee-title').textContent = `${st.name} Plate, Tax & Registration:`;
-      document.getElementById('state-fee-detail').textContent =
-        `$${st.baseReg} base + $${st.titleFee} title + $${st.wheelTax} local + $${firstItem.surcharge} EV/Hybrid + ~$${firstItem.yr1Excise} excise + ${(st.salesTax * 100).toFixed(2)}% sales tax`;
+      document.getElementById('state-fee-detail').textContent = feeParts.join(' + ');
 
       const badge = document.getElementById('used-savings-badge');
       if (items.length > 1) {
@@ -3507,7 +3528,8 @@
       const otdTotal = Math.max(0, quotedPrice + docFee + totalAddons + salesTax + regFee - netTrade);
 
       document.getElementById('deal-otd-total').textContent = '$' + otdTotal.toLocaleString();
-      document.getElementById('deal-state-note').textContent = `Includes est. ${st.short} sales tax (${((st.salesTax || 0.06) * 100).toFixed(2)}%) & reg. fees. Actual county/city tax may vary slightly.`;
+      const dealTaxPct = ((st.salesTax || 0) * 100).toFixed(2).replace(/\.?0+$/, '');
+      document.getElementById('deal-state-note').textContent = `${st.name}: ${dealTaxPct}% sales tax • $${st.baseReg} base reg + $${st.titleFee} title${st.wheelTax ? ` + $${st.wheelTax} local` : ''} (city/county add-on taxes may vary).`;
       document.getElementById('deal-sum-price').textContent = '$' + quotedPrice.toLocaleString();
       document.getElementById('deal-sum-doc').textContent = '$' + docFee.toLocaleString();
       document.getElementById('deal-sum-addons').textContent = '$' + totalAddons.toLocaleString();
@@ -3571,8 +3593,6 @@
     // Event Wiring
     document.addEventListener('DOMContentLoaded', () => {
       const locCodes = Object.keys(STATE_PROFILES).sort((a, b) => {
-        if (a === 'IN') return -1;
-        if (b === 'IN') return 1;
         if (a === 'US') return 1;
         if (b === 'US') return -1;
         return STATE_PROFILES[a].name.localeCompare(STATE_PROFILES[b].name);
@@ -3582,6 +3602,8 @@
       const calcStEl = document.getElementById('calc-state');
       if (navLocEl) navLocEl.innerHTML = locOptsHtml;
       if (calcStEl) calcStEl.innerHTML = locOptsHtml;
+      if (navLocEl) navLocEl.value = 'IN';
+      if (calcStEl) calcStEl.value = 'IN';
       populateMakeFilter();
       populateCalcDropdownSearch();
       populateYearSelects();
@@ -4003,11 +4025,20 @@
         const navLoc = document.getElementById('nav-location-select');
         if (!pill || !navLoc) return;
         const stCode = navLoc.value || 'IN';
+        const stObj = STATE_PROFILES[stCode] || STATE_PROFILES.IN;
+        const taxPct = (stObj.salesTax * 100);
+        const taxStr = Number.isInteger(taxPct) ? `${taxPct}%` : `${taxPct.toFixed(2).replace(/\.?0+$/, '')}%`;
+        const plateTotal = Math.round((stObj.baseReg || 0) + (stObj.titleFee || 0) + (stObj.wheelTax || 0));
+        const taxBadge = document.getElementById('nav-tax-plate-badge');
+        if (taxBadge) taxBadge.textContent = `${taxStr} tax • ~$${plateTotal} plate/title`;
+        const shopBadge = document.getElementById('nav-location-badge');
+        if (shopBadge) shopBadge.textContent = `$${stObj.laborRate}/hr shop`;
         const parts = [];
         if (state.locationCity) parts.push(state.locationCity);
         if (state.locationZip) parts.push(state.locationZip);
         if (parts.length > 0) {
-          pill.textContent = state.locationCity
+          const pillTextEl = document.getElementById('nav-city-pill-text') || pill;
+          pillTextEl.textContent = state.locationCity
             ? `${state.locationCity}, ${stCode}${state.locationZip ? ` • ${state.locationZip}` : ''}`
             : `ZIP ${state.locationZip} (${stCode})`;
           pill.classList.remove('hidden');
@@ -4042,6 +4073,31 @@
         if (typeof renderDealChecker === 'function') renderDealChecker();
       };
 
+      const zipToStateCode = (zip) => {
+        const p3 = parseInt((zip || '').slice(0, 3), 10);
+        if (isNaN(p3)) return '';
+        const ranges = [
+          [10, 27, 'MA'], [28, 29, 'RI'], [30, 38, 'NH'], [39, 49, 'ME'],
+          [50, 59, 'VT'], [60, 69, 'CT'], [70, 89, 'NJ'], [100, 149, 'NY'],
+          [150, 196, 'PA'], [197, 199, 'DE'], [200, 200, 'DC'], [201, 201, 'VA'],
+          [202, 205, 'DC'], [206, 219, 'MD'], [220, 246, 'VA'], [247, 268, 'WV'],
+          [270, 289, 'NC'], [290, 299, 'SC'], [300, 319, 'GA'], [320, 349, 'FL'],
+          [350, 369, 'AL'], [370, 385, 'TN'], [386, 397, 'MS'], [398, 399, 'GA'],
+          [400, 427, 'KY'], [430, 459, 'OH'], [460, 479, 'IN'], [480, 499, 'MI'],
+          [500, 528, 'IA'], [530, 549, 'WI'], [550, 567, 'MN'], [570, 577, 'SD'],
+          [580, 588, 'ND'], [590, 599, 'MT'], [600, 629, 'IL'], [630, 658, 'MO'],
+          [660, 679, 'KS'], [680, 693, 'NE'], [700, 714, 'LA'], [716, 729, 'AR'],
+          [730, 749, 'OK'], [750, 799, 'TX'], [800, 816, 'CO'], [820, 831, 'WY'],
+          [832, 838, 'ID'], [840, 847, 'UT'], [850, 865, 'AZ'], [870, 884, 'NM'],
+          [885, 885, 'TX'], [889, 898, 'NV'], [900, 961, 'CA'], [967, 968, 'HI'],
+          [970, 979, 'OR'], [980, 994, 'WA'], [995, 999, 'AK']
+        ];
+        for (const [lo, hi, st] of ranges) {
+          if (p3 >= lo && p3 <= hi) return st;
+        }
+        return '';
+      };
+
       const resolveCityOrZip = async (raw) => {
         const val = (raw || '').trim();
         const btn = document.getElementById('nav-city-zip-btn');
@@ -4053,8 +4109,17 @@
           showToast('Cleared city/ZIP filter');
           return;
         }
-        // 5-digit U.S. ZIP code lookup
+        // 5-digit U.S. ZIP code lookup (instant offline state switch + online city name upgrade)
         if (/^\d{5}$/.test(val)) {
+          const fallbackSt = zipToStateCode(val);
+          state.locationCity = '';
+          state.locationZip = val;
+          if (fallbackSt && STATE_PROFILES[fallbackSt]) {
+            syncLocation(fallbackSt, true);
+          } else {
+            updateLocationPill();
+            renderVehicles();
+          }
           if (btn) { btn.disabled = true; btn.textContent = '...'; }
           try {
             const resp = await fetch(`https://api.zippopotam.us/us/${val}`);
@@ -4063,7 +4128,7 @@
             const place = data && data.places && data.places[0];
             if (!place) throw new Error('No place data');
             const city = place['place name'] || '';
-            const stCode = place['state abbreviation'] || '';
+            const stCode = place['state abbreviation'] || fallbackSt;
             state.locationCity = city;
             state.locationZip = val;
             if (stCode && STATE_PROFILES[stCode]) {
@@ -4075,10 +4140,11 @@
               showToast(`ZIP ${val} applied to listing links`);
             }
           } catch (err) {
-            state.locationZip = val;
-            updateLocationPill();
-            renderVehicles();
-            showToast(`ZIP ${val} saved for listing links (couldn't look up city name)`);
+            if (fallbackSt && STATE_PROFILES[fallbackSt]) {
+              showToast(`Location set to ${STATE_PROFILES[fallbackSt].short} (${val})`);
+            } else {
+              showToast(`ZIP ${val} saved for listing links`);
+            }
           } finally {
             if (btn) { btn.disabled = false; btn.textContent = 'Set'; }
           }
@@ -4129,11 +4195,26 @@
       document.getElementById('nav-location-select').addEventListener('change', (e) => syncLocation(e.target.value, false));
       document.getElementById('calc-state').addEventListener('change', (e) => syncLocation(e.target.value, false));
       const czForm = document.getElementById('nav-city-zip-form');
+      const czInputEl = document.getElementById('nav-city-zip');
       if (czForm) {
         czForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          const czInput = document.getElementById('nav-city-zip');
-          resolveCityOrZip(czInput ? czInput.value : '');
+          resolveCityOrZip(czInputEl ? czInputEl.value : '');
+        });
+      }
+      if (czInputEl) {
+        czInputEl.addEventListener('input', () => {
+          const v = (czInputEl.value || '').trim();
+          if (/^\d{5}$/.test(v) && v !== state.locationZip) {
+            resolveCityOrZip(v);
+          }
+        });
+      }
+      const czPillBtn = document.getElementById('nav-city-pill');
+      if (czPillBtn) {
+        czPillBtn.addEventListener('click', () => {
+          if (czInputEl) czInputEl.value = '';
+          resolveCityOrZip('');
         });
       }
       ['calc-route'].forEach(id => {
