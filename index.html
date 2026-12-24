@@ -608,21 +608,58 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <!-- Left: Inputs -->
           <div class="lg:col-span-7 space-y-4">
-            <!-- Optional Reference Car -->
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">1. Compare Against an AutoWise Estimate (Optional)</p>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <select id="deal-ref-car" class="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  <option value="">Custom / Any Car</option>
-                </select>
-                <select id="deal-ref-year" class="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:text-slate-400" disabled>
-                  <option value="2026">2026</option>
-                </select>
-                <select id="deal-ref-trim" class="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:text-slate-400" disabled>
-                  <option value="0">Base Trim</option>
-                </select>
+            <!-- Optional Reference Car + Mileage Price Calculator -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-700">1. Car Estimate &amp; Mileage Price Calculator</p>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">Uses 12,000 mi/yr avg</span>
               </div>
-              <p id="deal-ref-benchmark" class="text-[11px] text-slate-600">Pick a car above to compare the dealer\'s asking price against AutoWise\'s estimated local selling price.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <label class="block space-y-1">
+                  <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Vehicle</span>
+                  <select id="deal-ref-car" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">Custom / Any Car</option>
+                  </select>
+                </label>
+                <label class="block space-y-1">
+                  <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Year</span>
+                  <select id="deal-ref-year" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:text-slate-400" disabled>
+                    <option value="2026">2026</option>
+                  </select>
+                </label>
+                <label class="block space-y-1">
+                  <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Trim</span>
+                  <select id="deal-ref-trim" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:text-slate-400" disabled>
+                    <option value="0">Base Trim</option>
+                  </select>
+                </label>
+                <label class="block space-y-1">
+                  <span class="text-[10px] font-bold text-blue-700 uppercase tracking-wide">Mileage (mi)</span>
+                  <input id="deal-ref-mileage" type="number" min="0" step="500" placeholder="e.g. 48000" title="Enter odometer mileage to calculate the fair price" class="w-full rounded-lg border border-blue-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:border-slate-300 disabled:text-slate-400" disabled />
+                </label>
+              </div>
+              <div id="deal-mileage-calc-box" class="hidden rounded-lg bg-white border border-blue-200 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-1.5 text-[11px] flex-1">
+                  <div>
+                    <span class="text-slate-500 block">Base Local Price</span>
+                    <strong id="dmc-base" class="text-slate-800">$0</strong>
+                  </div>
+                  <div>
+                    <span class="text-slate-500 block">Year Avg. Miles</span>
+                    <strong id="dmc-expected" class="text-slate-800">0 mi</strong>
+                  </div>
+                  <div>
+                    <span class="text-slate-500 block">Mileage Adj.</span>
+                    <strong id="dmc-adj" class="text-slate-800">$0</strong>
+                  </div>
+                  <div>
+                    <span class="text-blue-700 font-bold block">Est. Fair Price</span>
+                    <strong id="dmc-fair" class="text-blue-900 text-sm">$0</strong>
+                  </div>
+                </div>
+                <button type="button" id="deal-apply-mileage-btn" class="shrink-0 px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm">Apply to Quote</button>
+              </div>
+              <p id="deal-ref-benchmark" class="text-[11px] text-slate-600">Pick a car and enter its mileage above to calculate a fair local price and compare it against the dealer's quote.</p>
             </div>
 
             <!-- Core Price & Trade Inputs -->
@@ -1368,6 +1405,7 @@
       expandedCalcIds: {},
       expandedPrevYears: {},
       cardPrevYear: {},
+      cardPrevMileage: {},
       expandedFeaturesIds: {},
       compareDiffOnly: false,
       activeCompareEntries: null
@@ -1632,6 +1670,29 @@
       const baseYearPrice = trimMsrp * getYearPriceMult(year);
       const streetAdj = year === 2026 ? (v.streetMult || 0.96) : 0.95;
       return Math.round((baseYearPrice * streetAdj * (st.marketMult || 1.0)) / 100) * 100;
+    }
+
+    function calcMileageAdjustment(basePrice, year, mileageInput) {
+      const yr = Number(year) || 2026;
+      const expectedMiles = Math.max(0, 2026 - yr) * 12000;
+      const rawStr = mileageInput === null || mileageInput === undefined ? '' : String(mileageInput).trim().replace(/,/g, '');
+      if (rawStr === '') {
+        return { adjustedPrice: Math.round(basePrice), adjustment: 0, expectedMiles, mileage: null, deltaMiles: 0, hasMileage: false };
+      }
+      const miles = Math.max(0, Number(rawStr));
+      if (!Number.isFinite(miles)) {
+        return { adjustedPrice: Math.round(basePrice), adjustment: 0, expectedMiles, mileage: null, deltaMiles: 0, hasMileage: false };
+      }
+      const deltaMiles = miles - expectedMiles;
+      // Scale $/mile to the car's price tier (~0.45% of baseline value per 1,000 mi)
+      const ratePerMile = (basePrice * 0.0045) / 1000;
+      let rawAdj = -deltaMiles * ratePerMile;
+      const maxBonus = Math.round(basePrice * 0.12);
+      const minPrice = Math.min(Math.round(basePrice), Math.max(1500, Math.round(basePrice * 0.35)));
+      rawAdj = Math.min(maxBonus, rawAdj);
+      const adjustedPrice = Math.max(minPrice, Math.round((basePrice + rawAdj) / 50) * 50);
+      const adjustment = adjustedPrice - Math.round(basePrice);
+      return { adjustedPrice, adjustment, expectedMiles, mileage: Math.round(miles), deltaMiles: Math.round(deltaMiles), hasMileage: true };
     }
 
     function getVehicleDisplayName(v, year) {
@@ -2150,7 +2211,10 @@
         const isPrevOpen = !!state.expandedPrevYears[v.id];
         let prevPopdownHtml = '';
         if (hasPrevYears) {
-          const prevPrice = getVehicleLocalSellingPrice(v, selPrevYr);
+          const basePrevPrice = getVehicleLocalSellingPrice(v, selPrevYr);
+          const savedPrevMiles = state.cardPrevMileage[v.id] ?? '';
+          const prevMInfo = calcMileageAdjustment(basePrevPrice, selPrevYr, savedPrevMiles);
+          const prevPrice = prevMInfo.adjustedPrice;
           const prevSavings = Math.max(0, vPrice - prevPrice);
           const prevEst = computeVehicleCostItem({
             title: getVehicleDisplayName(v, selPrevYr),
@@ -2183,7 +2247,12 @@
                     ${prevYearOpts}
                   </select>
                 </div>
-                <div class="flex justify-between"><span class="text-slate-600">${selPrevYr} Est. ${stObj.short} Price</span><strong class="text-emerald-700">$${prevPrice.toLocaleString()} ${prevSavings > 0 ? `<span class="text-[10px] font-semibold text-emerald-700">(Save ~$${prevSavings.toLocaleString()})</span>` : ''}</strong></div>
+                <div class="flex items-center justify-between gap-2">
+                  <label class="text-[11px] font-bold text-amber-950 shrink-0">Mileage (opt.):</label>
+                  <input type="number" min="0" step="500" data-prev-mileage-input="${v.id}" value="${savedPrevMiles}" placeholder="Avg ~${prevMInfo.expectedMiles.toLocaleString()} mi" class="prev-mileage-input w-36 rounded-lg border border-amber-300 bg-white px-2 py-1 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                </div>
+                <div class="flex justify-between gap-2"><span class="text-slate-600">${selPrevYr} Est. ${stObj.short} Price</span><strong data-prev-price-out="${v.id}" class="text-emerald-700 text-right">$${prevPrice.toLocaleString()} ${prevSavings > 0 ? `<span class="text-[10px] font-semibold text-emerald-700">(Save ~$${prevSavings.toLocaleString()})</span>` : ''}</strong></div>
+                <p data-prev-mileage-note="${v.id}" class="text-[10px] text-amber-900/80 leading-snug ${prevMInfo.hasMileage ? '' : 'hidden'}">${prevMInfo.hasMileage ? (prevMInfo.adjustment === 0 ? `Matches avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.` : `${prevMInfo.adjustment > 0 ? '+' : '-'}$${Math.abs(prevMInfo.adjustment).toLocaleString()} vs. avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.`) : ''}</p>
                 <div class="flex justify-between"><span class="text-slate-600">Est. Payment (7.5% APR)</span><strong class="text-slate-900">$${Math.round(prevEst.monthly).toLocaleString()}/mo • $${prevEst.total5Yr.toLocaleString()} (5-yr)</strong></div>
                 <div class="flex justify-between"><span class="text-slate-600">Avg. Routine Maint.</span><strong class="text-slate-900">~$${Math.round(prevEst.maint / 5).toLocaleString()}/yr ($${prevEst.maint.toLocaleString()} / 5 yr)</strong></div>
                 ${(() => {
@@ -3485,6 +3554,8 @@
         tSel.innerHTML = '<option value="0">Base Trim</option>';
         ySel.disabled = true;
         tSel.disabled = true;
+        const mEl = document.getElementById('deal-ref-mileage');
+        if (mEl) { mEl.value = ''; mEl.disabled = true; }
         return;
       }
       const debut = getVehicleDebutYear(v);
@@ -3502,10 +3573,13 @@
       tSel.innerHTML = v.trims.map((tr, ti) =>
         `<option value="${ti}" ${ti === safeT ? 'selected' : ''}>${tr.name} ($${tr.msrp.toLocaleString()})</option>`
       ).join('');
+      const mEl = document.getElementById('deal-ref-mileage');
+      if (mEl) mEl.disabled = false;
       if (prefillPrice) {
-        const estP = getVehicleLocalSellingPrice(v, yr, safeT);
+        const baseEstP = getVehicleLocalSellingPrice(v, yr, safeT);
+        const mAdj = calcMileageAdjustment(baseEstP, yr, mEl ? mEl.value : '');
         const priceEl = document.getElementById('deal-price');
-        if (priceEl) priceEl.value = estP;
+        if (priceEl) priceEl.value = mAdj.adjustedPrice;
       }
     }
 
@@ -3540,21 +3614,57 @@
       const benchEl = document.getElementById('deal-ref-benchmark');
 
       let priceDiffVsEst = 0;
+      let estLocalForScript = 0;
+      let estMileageNote = '';
+      const dmcBox = document.getElementById('deal-mileage-calc-box');
       if (refCar) {
-        const estLocal = getVehicleLocalSellingPrice(refCar, refYr, refTrimIdx);
+        const baseEstLocal = getVehicleLocalSellingPrice(refCar, refYr, refTrimIdx);
+        const refMileageRaw = document.getElementById('deal-ref-mileage')?.value || '';
+        const mInfo = calcMileageAdjustment(baseEstLocal, refYr, refMileageRaw);
+        const estLocal = mInfo.adjustedPrice;
+        estLocalForScript = estLocal;
         priceDiffVsEst = quotedPrice - estLocal;
+        if (dmcBox) {
+          dmcBox.classList.remove('hidden');
+          dmcBox.dataset.fairPrice = String(estLocal);
+          const bEl = document.getElementById('dmc-base');
+          const eEl = document.getElementById('dmc-expected');
+          const aEl = document.getElementById('dmc-adj');
+          const fEl = document.getElementById('dmc-fair');
+          if (bEl) bEl.textContent = `$${Math.round(baseEstLocal).toLocaleString()}`;
+          if (eEl) eEl.textContent = `${mInfo.expectedMiles.toLocaleString()} mi`;
+          if (aEl) {
+            if (!mInfo.hasMileage || mInfo.adjustment === 0) {
+              aEl.textContent = '$0';
+              aEl.className = 'text-slate-700';
+            } else if (mInfo.adjustment > 0) {
+              aEl.textContent = `+$${mInfo.adjustment.toLocaleString()}`;
+              aEl.className = 'text-emerald-700';
+            } else {
+              aEl.textContent = `-$${Math.abs(mInfo.adjustment).toLocaleString()}`;
+              aEl.className = 'text-rose-700';
+            }
+          }
+          if (fEl) fEl.textContent = `$${estLocal.toLocaleString()}`;
+        }
+        if (mInfo.hasMileage) {
+          const sign = mInfo.adjustment > 0 ? '+' : (mInfo.adjustment < 0 ? '-' : '');
+          const adjLabel = mInfo.adjustment === 0 ? 'avg. for year' : `${sign}$${Math.abs(mInfo.adjustment).toLocaleString()} for ${mInfo.mileage.toLocaleString()} mi vs. ${mInfo.expectedMiles.toLocaleString()} mi avg`;
+          estMileageNote = ` <span class="text-slate-500">(${adjLabel})</span>`;
+        }
         if (benchEl) {
           const trimName = (refCar.trims[refTrimIdx] || refCar.trims[0]).name;
           if (priceDiffVsEst > 250) {
-            benchEl.innerHTML = `<span class="text-rose-700 font-bold">+$${priceDiffVsEst.toLocaleString()} above</span> AutoWise's est. ${st.short} selling price of <strong>$${estLocal.toLocaleString()}</strong> for a ${getVehicleDisplayName(refCar, refYr)} (${trimName}).`;
+            benchEl.innerHTML = `<span class="text-rose-700 font-bold">+$${priceDiffVsEst.toLocaleString()} above</span> AutoWise's est. ${st.short} selling price of <strong>$${estLocal.toLocaleString()}</strong> for a ${getVehicleDisplayName(refCar, refYr)} (${trimName})${estMileageNote}.`;
           } else if (priceDiffVsEst < -250) {
-            benchEl.innerHTML = `<span class="text-emerald-700 font-bold">$${Math.abs(priceDiffVsEst).toLocaleString()} below</span> AutoWise's est. ${st.short} selling price of <strong>$${estLocal.toLocaleString()}</strong> — strong base price!`;
+            benchEl.innerHTML = `<span class="text-emerald-700 font-bold">$${Math.abs(priceDiffVsEst).toLocaleString()} below</span> AutoWise's est. ${st.short} selling price of <strong>$${estLocal.toLocaleString()}</strong>${estMileageNote} — strong base price!`;
           } else {
-            benchEl.innerHTML = `<span class="text-blue-700 font-bold">Right on target</span> with AutoWise's est. ${st.short} selling price of <strong>$${estLocal.toLocaleString()}</strong>.`;
+            benchEl.innerHTML = `<span class="text-blue-700 font-bold">Right on target</span> with AutoWise's est. ${st.short} selling price of <strong>$${estLocal.toLocaleString()}</strong>${estMileageNote}.`;
           }
         }
-      } else if (benchEl) {
-        benchEl.textContent = 'Pick a car above to compare the dealer\'s asking price against AutoWise\'s estimated local selling price.';
+      } else {
+        if (dmcBox) dmcBox.classList.add('hidden');
+        if (benchEl) benchEl.textContent = "Pick a car and enter its mileage above to calculate a fair local price and compare it against the dealer's quote.";
       }
 
       // Tax (estimate with trade-in credit reducing taxable amount where positive)
@@ -3586,7 +3696,7 @@
         flags.push({
           title: `Vehicle Price is $${priceDiffVsEst.toLocaleString()} Above Est. Local Price`,
           severity: 'high',
-          script: `"Based on local market pricing around $${getVehicleLocalSellingPrice(refCar, refYr, refTrimIdx).toLocaleString()}, I'd need you to get closer to that number before moving forward."`
+          script: `"Based on local market pricing around $${(estLocalForScript || getVehicleLocalSellingPrice(refCar, refYr, refTrimIdx)).toLocaleString()}, I'd need you to get closer to that number before moving forward."`
         });
       }
       if (docFee > 450) {
@@ -3735,7 +3845,7 @@
           if (state.activeTab === 'calculator') renderCalculator();
           return;
         }
-        if (e.target.closest('.trim-select') || e.target.closest('.prev-year-select')) return;
+        if (e.target.closest('.trim-select') || e.target.closest('.prev-year-select') || e.target.closest('.prev-mileage-input')) return;
         const featToggle = e.target.closest('.feat-toggle');
         if (featToggle) {
           const id = featToggle.dataset.featToggle;
@@ -3869,6 +3979,40 @@
           renderVehicles();
           return;
         }
+      });
+
+      document.getElementById('vehicle-grid').addEventListener('input', (e) => {
+        const mInp = e.target.closest('.prev-mileage-input');
+        if (!mInp) return;
+        const vid = mInp.dataset.prevMileageInput;
+        state.cardPrevMileage[vid] = mInp.value;
+        const v = VEHICLES.find(x => x.id === vid);
+        if (!v) return;
+        const selPrevYr = state.cardPrevYear[vid] || Math.min(2025, Math.max(getVehicleDebutYear(v), state.filters.year < 2026 ? state.filters.year : 2023));
+        const yr = state.filters.year || 2026;
+        const vPrice = getVehicleLocalSellingPrice(v, yr);
+        const basePrevPrice = getVehicleLocalSellingPrice(v, selPrevYr);
+        const mInfo = calcMileageAdjustment(basePrevPrice, selPrevYr, mInp.value);
+        const prevSavings = Math.max(0, vPrice - mInfo.adjustedPrice);
+        const priceOut = document.querySelector(`[data-prev-price-out="${vid}"]`);
+        if (priceOut) {
+          priceOut.innerHTML = `$${mInfo.adjustedPrice.toLocaleString()} ${prevSavings > 0 ? `<span class="text-[10px] font-semibold text-emerald-700">(Save ~$${prevSavings.toLocaleString()})</span>` : ''}`;
+        }
+        const noteOut = document.querySelector(`[data-prev-mileage-note="${vid}"]`);
+        if (noteOut) {
+          if (mInfo.hasMileage) {
+            noteOut.classList.remove('hidden');
+            noteOut.textContent = mInfo.adjustment === 0
+              ? `Matches avg. ~${mInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.`
+              : `${mInfo.adjustment > 0 ? '+' : '-'}$${Math.abs(mInfo.adjustment).toLocaleString()} vs. avg. ~${mInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.`;
+          } else {
+            noteOut.classList.add('hidden');
+            noteOut.textContent = '';
+          }
+        }
+      });
+
+      document.getElementById('vehicle-grid').addEventListener('change', (e) => {
         const sel = e.target.closest('.trim-select');
         if (!sel) return;
         state.selectedTrims[sel.dataset.trimSelect] = Number(sel.value);
@@ -4304,7 +4448,7 @@
         if (v) {
           const yr = Number(document.getElementById('deal-ref-year').value) || 2026;
           const ti = Number(document.getElementById('deal-ref-trim').value) || 0;
-          document.getElementById('deal-price').value = getVehicleLocalSellingPrice(v, yr, ti);
+          document.getElementById('deal-price').value = calcMileageAdjustment(getVehicleLocalSellingPrice(v, yr, ti), yr, document.getElementById('deal-ref-mileage')?.value || '').adjustedPrice;
         }
         renderDealChecker();
       });
@@ -4313,7 +4457,7 @@
         if (v) {
           const yr = Number(document.getElementById('deal-ref-year').value) || 2026;
           const ti = Number(document.getElementById('deal-ref-trim').value) || 0;
-          document.getElementById('deal-price').value = getVehicleLocalSellingPrice(v, yr, ti);
+          document.getElementById('deal-price').value = calcMileageAdjustment(getVehicleLocalSellingPrice(v, yr, ti), yr, document.getElementById('deal-ref-mileage')?.value || '').adjustedPrice;
         }
         renderDealChecker();
       });
@@ -4334,8 +4478,19 @@
         renderDealChecker();
         showToast('Loaded sample dealer quote with common markups');
       });
+      document.getElementById('deal-apply-mileage-btn')?.addEventListener('click', () => {
+        const box = document.getElementById('deal-mileage-calc-box');
+        const fair = Number(box?.dataset?.fairPrice) || 0;
+        if (fair > 0) {
+          document.getElementById('deal-price').value = fair;
+          renderDealChecker();
+          showToast(`Applied mileage-adjusted fair price ($${fair.toLocaleString()}) to quote`);
+        }
+      });
       document.getElementById('deal-reset-btn').addEventListener('click', () => {
         document.getElementById('deal-ref-car').value = '';
+        const dm = document.getElementById('deal-ref-mileage');
+        if (dm) dm.value = '';
         populateDealYearAndTrim(null, false);
         ['deal-price', 'deal-doc-fee', 'deal-trade-val', 'deal-trade-owed', 'deal-addon-adm', 'deal-addon-vin', 'deal-addon-nitro', 'deal-addon-paint', 'deal-addon-gps', 'deal-addon-warranty', 'deal-addon-gap', 'deal-addon-other'].forEach(id => {
           document.getElementById(id).value = id === 'deal-doc-fee' ? 250 : 0;
