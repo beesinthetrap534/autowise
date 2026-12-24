@@ -1663,15 +1663,51 @@
       'Volvo': 'https://www.volvocars.com/us/'
     };
 
+    function getVehicleSlugParts(v) {
+      const makeSlug = v.make.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      // Strip leading year and make from v.name to isolate the model name
+      let rawModel = String(v.name || '').replace(/^\d{4}\s+/, '');
+      if (rawModel.toLowerCase().startsWith(v.make.toLowerCase() + ' ')) {
+        rawModel = rawModel.slice(v.make.length + 1);
+      }
+      // Trim trim-level suffixes on catalog entries so listing pages show the full model lineup
+      rawModel = rawModel.replace(/\s+EcoBoost$/i, '').trim();
+
+      const hyphenModel = rawModel.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
+      const underscoreModel = rawModel.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_-]+/g, '').replace(/^[_-]+|[_-]+$/g, '');
+
+      // Site-specific slug overrides for models whose URL names differ from display names
+      const CARS_OVERRIDES = {
+        mbglc: 'glc_class',
+        mbgle: 'gle_class'
+      };
+      const AT_OVERRIDES = {
+        mbglc: 'glc-class',
+        mbgle: 'gle-class'
+      };
+      const CARMAX_OVERRIDES = {
+        f150: 'f150',
+        mbglc: 'glc-class',
+        mbgle: 'gle-class'
+      };
+
+      return {
+        makeSlug,
+        carsModel: CARS_OVERRIDES[v.id] || underscoreModel,
+        atModel: AT_OVERRIDES[v.id] || hyphenModel,
+        carmaxModel: CARMAX_OVERRIDES[v.id] || hyphenModel
+      };
+    }
+
     function getVehicleLinks(v, year) {
-      const fullName = getVehicleDisplayName(v, year);
-      const q = encodeURIComponent(fullName);
+      const { makeSlug, carsModel, atModel, carmaxModel } = getVehicleSlugParts(v);
+      const yr = Number(year) || 2026;
       const zip = /^\d{5}$/.test((state.locationZip || '').trim()) ? state.locationZip.trim() : '';
       return {
-        listingsUrl: `https://www.cars.com/shopping/results/?keyword=${q}${zip ? `&zip=${zip}` : ''}`,
-        autotraderUrl: `https://www.autotrader.com/cars-for-sale/all-cars?keyword=${q}${zip ? `&zip=${zip}&searchRadius=50` : ''}`,
-        carmaxUrl: `https://www.carmax.com/cars?search=${q}${zip ? `&zip=${zip}` : ''}`,
-        kbbUrl: `https://www.kbb.com/cars-for-sale/all?keyword=${q}${zip ? `&zip=${zip}&searchRadius=50` : ''}`,
+        listingsUrl: `https://www.cars.com/shopping/${makeSlug}-${carsModel}-${yr}/${zip ? `?zip=${zip}&maximum_distance=50` : ''}`,
+        autotraderUrl: `https://www.autotrader.com/cars-for-sale/all-cars/${yr}/${makeSlug}/${atModel}${zip ? `?zip=${zip}&searchRadius=50` : ''}`,
+        carmaxUrl: `https://www.carmax.com/cars/${makeSlug}/${carmaxModel}${zip ? `?zip=${zip}` : ''}`,
+        kbbUrl: `https://www.kbb.com/cars-for-sale/all/${yr}/${makeSlug}/${atModel}${zip ? `?zip=${zip}&searchRadius=50` : ''}`,
         officialUrl: MAKE_OFFICIAL_URLS[v.make] || `https://www.google.com/search?q=${encodeURIComponent(v.make + ' official website')}`,
         zip
       };
