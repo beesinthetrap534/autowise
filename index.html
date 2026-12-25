@@ -421,7 +421,7 @@
         <div class="mt-4 pt-4 border-t border-slate-100 space-y-2.5">
           <form id="obd-lookup-form" class="flex flex-col sm:flex-row gap-2">
             <div class="relative flex-1">
-              <input id="obd-code-input" type="text" maxlength="8" placeholder="Have a scanner code? Enter OBD-II code (e.g. P0420, P0300, P0171, P0442)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold uppercase tracking-wide text-slate-900 placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input id="obd-code-input" type="text" maxlength="8" placeholder="Have a check-engine code? Enter it here (e.g. P0420, P0300, P0171, P0442)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold uppercase tracking-wide text-slate-900 placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Look Up Code</button>
@@ -631,6 +631,25 @@
               <p id="route-effect-note" class="text-[11px] text-slate-500">Mixed Suburban uses baseline combined EPA MPG.</p>
             </div>
 
+            <!-- Financing APR -->
+            <div class="bg-white rounded-lg p-3 border border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">2. Loan Interest Rate (APR %)</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700">60 mo • $5k down</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="calc-new-apr" class="block text-[11px] font-semibold text-slate-600 mb-1">New Car APR (%)</label>
+                  <input id="calc-new-apr" type="number" min="0" max="30" step="0.1" value="6.0" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+                <div>
+                  <label for="calc-used-apr" class="block text-[11px] font-semibold text-slate-600 mb-1">Used Car APR (%)</label>
+                  <input id="calc-used-apr" type="number" min="0" max="30" step="0.1" value="7.5" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500">Updates monthly payments and 5-year totals here and on all vehicle cards.</p>
+            </div>
+
           </div>
 
           <!-- KPIs + Uniform Breakdown + Chart -->
@@ -695,6 +714,14 @@
                 <span class="text-slate-600" id="state-fee-detail">$36.35 base reg + $15 title + $30 local/wheel + 7% sales tax</span>
               </div>
               <span id="used-savings-badge" class="shrink-0 font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800"></span>
+            </div>
+            <div id="state-price-extremes-bar" class="hidden rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span><span class="text-emerald-700 font-bold">Lowest State (Total w/ Tax &amp; Plates):</span> <strong id="spe-low" class="text-slate-900"></strong></span>
+                <span><span class="text-rose-700 font-bold">Highest State (Total w/ Tax &amp; Plates):</span> <strong id="spe-high" class="text-slate-900"></strong></span>
+                <span class="text-slate-500 font-semibold text-[11px]" id="spe-spread"></span>
+              </div>
+              <span class="text-[10px] text-slate-500">Est. includes local market price + tax + yr-1 fees</span>
             </div>
 
             <!-- Chart -->
@@ -1656,6 +1683,8 @@
       expandedPrevYears: {},
       cardPrevYear: {},
       cardPrevMileage: {},
+      newApr: 6.0,
+      usedApr: 7.5,
       expandedFeaturesIds: {},
       compareDiffOnly: false,
       activeCompareEntries: null
@@ -1933,6 +1962,29 @@ renderVehicles();
       const adjustedPrice = Math.max(minPrice, Math.round((basePrice + rawAdj) / 50) * 50);
       const adjustment = adjustedPrice - Math.round(basePrice);
       return { adjustedPrice, adjustment, expectedMiles, mileage: Math.round(miles), deltaMiles: Math.round(deltaMiles), hasMileage: true };
+    }
+
+    function getStatePriceExtremes(v, year, trimIdx) {
+      const yr = Number(year) || 2026;
+      const trimObj = (typeof trimIdx === 'number' && v.trims && v.trims[trimIdx]) ? v.trims[trimIdx] : getActiveTrim(v);
+      const trimMsrp = trimObj.msrp;
+      const baseYearPrice = trimMsrp * getYearPriceMult(yr);
+      const streetAdj = yr === 2026 ? (v.streetMult || 0.96) : 0.95;
+      const pType = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
+      let low = null;
+      let high = null;
+      Object.keys(STATE_PROFILES).forEach(code => {
+        if (code === 'US') return;
+        const st = STATE_PROFILES[code];
+        const sellingPrice = Math.round((baseYearPrice * streetAdj * (st.marketMult || 1)) / 50) * 50;
+        const salesTax = Math.round(sellingPrice * (st.salesTax || 0));
+        const fees = calcStateFees(code, sellingPrice, pType, yr);
+        const otd = sellingPrice + salesTax + Math.round(fees.yr1Reg || 0);
+        const entry = { code, name: st.name, sellingPrice, otd };
+        if (!low || otd < low.otd) low = entry;
+        if (!high || otd > high.otd) high = entry;
+      });
+      return { low, high, spread: (high && low) ? (high.otd - low.otd) : 0 };
     }
 
     function getVehicleDisplayName(v, year) {
@@ -2413,7 +2465,9 @@ renderVehicles();
       const stCode = document.getElementById('calc-state') ? document.getElementById('calc-state').value : 'IN';
       const stObj = STATE_PROFILES[stCode] || STATE_PROFILES.IN;
       const downVal = 5000;
-      const aprVal = yr >= 2026 ? 6.0 : 7.5;
+      const newAprVal = Number.isFinite(Number(state.newApr)) ? Math.max(0, Math.min(30, Number(state.newApr))) : 6.0;
+      const usedAprVal = Number.isFinite(Number(state.usedApr)) ? Math.max(0, Math.min(30, Number(state.usedApr))) : 7.5;
+      const aprVal = yr >= 2026 ? newAprVal : usedAprVal;
       const termVal = 60;
       const milesVal = 12000;
       const gasVal = 3.25;
@@ -2461,7 +2515,7 @@ renderVehicles();
             badge: `${selPrevYr} Used`,
             price: prevPrice,
             year: selPrevYr,
-            apr: 7.5,
+            apr: usedAprVal,
             down: downVal,
             term: termVal,
             miles: milesVal,
@@ -2493,7 +2547,7 @@ renderVehicles();
                 </div>
                 <div class="flex justify-between gap-2"><span class="text-slate-600">${selPrevYr} Est. ${stObj.short} Price</span><strong data-prev-price-out="${v.id}" class="text-emerald-700 text-right">$${prevPrice.toLocaleString()} ${prevSavings > 0 ? `<span class="text-[10px] font-semibold text-emerald-700">(Save ~$${prevSavings.toLocaleString()})</span>` : ''}</strong></div>
                 <p data-prev-mileage-note="${v.id}" class="text-[10px] text-amber-900/80 leading-snug ${prevMInfo.hasMileage ? '' : 'hidden'}">${prevMInfo.hasMileage ? (prevMInfo.adjustment === 0 ? `Matches avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.` : `${prevMInfo.adjustment > 0 ? '+' : '-'}$${Math.abs(prevMInfo.adjustment).toLocaleString()} vs. avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.`) : ''}</p>
-                <div class="flex justify-between"><span class="text-slate-600">Est. Payment (7.5% APR)</span><strong class="text-slate-900">$${Math.round(prevEst.monthly).toLocaleString()}/mo • $${prevEst.total5Yr.toLocaleString()} (5-yr)</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Est. Payment (${usedAprVal.toFixed(1).replace(/\.0$/, '')}% APR)</span><strong class="text-slate-900">$${Math.round(prevEst.monthly).toLocaleString()}/mo • $${prevEst.total5Yr.toLocaleString()} (5-yr)</strong></div>
                 <div class="flex justify-between"><span class="text-slate-600">Avg. Routine Maint.</span><strong class="text-slate-900">~$${Math.round(prevEst.maint / 5).toLocaleString()}/yr ($${prevEst.maint.toLocaleString()} / 5 yr)</strong></div>
                 ${(() => {
                   const pf = getVehicleFeatures(v, selPrevYr);
@@ -2580,14 +2634,32 @@ renderVehicles();
                   <span class="text-blue-600">${isExpanded ? 'Hide ▲' : 'Details ▼'}</span>
                 </button>
                 <div class="${isExpanded ? '' : 'hidden'} mt-2 rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5 text-xs">
-                  <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">${stObj.short} • ${milesVal.toLocaleString()} mi/yr • ${termVal} mo @ ${aprVal}%</p>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">${stObj.short} • ${milesVal.toLocaleString()} mi/yr • ${termVal} mo @ ${aprVal}% APR</p>
+
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-blue-800 pt-0.5">What You Might Pay to Buy It</p>
                   <div class="flex justify-between"><span class="text-slate-600">Est. Selling Price</span><strong class="text-slate-900">$${est.price.toLocaleString()}</strong></div>
+                  <div class="flex justify-between"><span class="text-slate-700 font-semibold">Total w/ Tax &amp; Plates (OTD)</span><strong class="text-blue-700">$${(est.price + est.salesTax + est.yr1Reg).toLocaleString()}</strong></div>
                   <div class="flex justify-between"><span class="text-slate-600">${stObj.name} Sales Tax (${((stObj.salesTax || 0) * 100).toFixed(2).replace(/\.?0+$/, '')}%)</span><strong class="text-slate-900">$${est.salesTax.toLocaleString()}</strong></div>
-                  <div class="flex justify-between"><span class="text-slate-600">Yr-1 Plate &amp; Reg. (5-Yr)</span><strong class="text-slate-900">$${est.yr1Reg.toLocaleString()} ($${est.fiveYrReg.toLocaleString()})</strong></div>
+                  <div class="flex justify-between"><span class="text-slate-600">Plates &amp; Reg. (Yr 1 / 5 yrs)</span><strong class="text-slate-900">$${est.yr1Reg.toLocaleString()} ($${est.fiveYrReg.toLocaleString()})</strong></div>
+
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-700 pt-2 mt-1 border-t border-slate-200/80">What You Might Pay Over 5 Years</p>
                   <div class="flex justify-between"><span class="text-slate-600">Loan Interest</span><strong class="text-slate-900">$${Math.round(est.interest).toLocaleString()}</strong></div>
-                  <div class="flex justify-between"><span class="text-slate-600">5-Yr Fuel / Energy</span><strong class="text-emerald-700">$${est.fiveYrFuel.toLocaleString()}</strong></div>
-                  <div class="flex justify-between"><span class="text-slate-600">Avg. Routine Maint. ($${stObj.laborRate}/hr)</span><strong class="text-slate-900">$${Math.round(est.maint / 5).toLocaleString()}/yr ($${est.maint.toLocaleString()} / 5 yr)</strong></div>
-                  <div class="flex justify-between pt-1.5 border-t border-slate-200 font-bold text-slate-900"><span>5-Year Total Cost</span><span>$${est.total5Yr.toLocaleString()}</span></div>
+                  <div class="flex justify-between"><span class="text-slate-600">5-Yr Gas / Charging</span><strong class="text-emerald-700">$${est.fiveYrFuel.toLocaleString()}</strong></div>
+                  <div class="flex justify-between"><span class="text-slate-600">Est. Upkeep ($${stObj.laborRate}/hr shop)</span><strong class="text-slate-900">$${Math.round(est.maint / 5).toLocaleString()}/yr ($${est.maint.toLocaleString()} / 5 yr)</strong></div>
+
+                  <div class="flex justify-between pt-1.5 mt-1 border-t border-slate-200 font-bold text-slate-900"><span>5-Year Total Cost</span><span>$${est.total5Yr.toLocaleString()}</span></div>
+
+                  ${(() => {
+                    const ext = getStatePriceExtremes(v, yr, activeTrimIdx);
+                    if (!ext.low || !ext.high) return '';
+                    return `
+                      <div class="mt-1.5 pt-1.5 border-t border-slate-200/80 space-y-0.5 text-[10px]">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">How Your State Compares</p>
+                        <div class="flex justify-between gap-2"><span class="text-emerald-700 font-semibold">Lowest State (Total w/ Tax &amp; Plates)</span><strong class="text-emerald-800">${ext.low.name} ($${ext.low.otd.toLocaleString()})</strong></div>
+                        <div class="flex justify-between gap-2"><span class="text-rose-700 font-semibold">Highest State (Total w/ Tax &amp; Plates)</span><strong class="text-rose-800">${ext.high.name} ($${ext.high.otd.toLocaleString()})</strong></div>
+                      </div>
+                    `;
+                  })()}
                 </div>
               </div>
               ${prevPopdownHtml}
@@ -3768,8 +3840,12 @@ renderVehicles();
       const usedYear = 2023;
       const usedPrice = getVehicleLocalSellingPrice(activeCar, usedYear);
       const down = 5000;
-      const newApr = 6.0;
-      const usedApr = 7.5;
+      const newAprInput = document.getElementById('calc-new-apr');
+      const usedAprInput = document.getElementById('calc-used-apr');
+      const newApr = newAprInput ? Math.max(0, Math.min(30, Number(newAprInput.value) || 0)) : (Number(state.newApr) || 6.0);
+      const usedApr = usedAprInput ? Math.max(0, Math.min(30, Number(usedAprInput.value) || 0)) : (Number(state.usedApr) || 7.5);
+      state.newApr = newApr;
+      state.usedApr = usedApr;
       const term = 60;
       const miles = 12000;
       const baseMpg = activeCar.mpg;
@@ -3794,6 +3870,23 @@ renderVehicles();
       }
       document.getElementById('route-effect-note').textContent = routeNote;
 
+      // Update Lowest vs. Highest State (est. OTD) bar for the primary vehicle
+      const speBar = document.getElementById('state-price-extremes-bar');
+      if (speBar && activeCar) {
+        const refYr = (state.compareIds.length > 0 && state.compareYears[activeCar.id]) ? state.compareYears[activeCar.id] : 2026;
+        const ext = getStatePriceExtremes(activeCar, refYr);
+        if (ext.low && ext.high) {
+          speBar.classList.remove('hidden');
+          const lEl = document.getElementById('spe-low');
+          const hEl = document.getElementById('spe-high');
+          const sEl = document.getElementById('spe-spread');
+          if (lEl) lEl.textContent = `${ext.low.name} ($${ext.low.otd.toLocaleString()})`;
+          if (hEl) hEl.textContent = `${ext.high.name} ($${ext.high.otd.toLocaleString()})`;
+          if (sEl) sEl.textContent = `(~$${ext.spread.toLocaleString()} spread • ${refYr} ${getModelLabel(activeCar)})`;
+        } else {
+          speBar.classList.add('hidden');
+        }
+      }
       renderCalcCompareChips();
       renderCalcSearchResults();
       updateCalcDropdownTrimsAndPreview();
@@ -4298,7 +4391,7 @@ renderVehicles();
       const netTrade = tradeVal - tradeOwed;
 
       const addons = [
-        { id: 'deal-addon-adm', name: 'Market Adjustment (ADM)', val: num('deal-addon-adm'), severity: 'high', script: '"I am not willing to pay a market adjustment above MSRP—other dealers nearby are selling at or below sticker."' },
+        { id: 'deal-addon-adm', name: 'Dealer Markup Above Sticker (ADM)', val: num('deal-addon-adm'), severity: 'high', script: '"I am not willing to pay a market adjustment above MSRP—other dealers nearby are selling at or below sticker."' },
         { id: 'deal-addon-vin', name: 'VIN Etching', val: num('deal-addon-vin'), severity: 'high', script: '"Please remove the VIN etching fee. I do not want optional theft etching added to this deal."' },
         { id: 'deal-addon-nitro', name: 'Nitrogen Tires', val: num('deal-addon-nitro'), severity: 'high', script: '"Regular air is already 78% nitrogen—I will not pay extra for nitrogen tire fill."' },
         { id: 'deal-addon-paint', name: 'Paint / Fabric Protection', val: num('deal-addon-paint'), severity: 'high', script: '"I decline the dealer paint and fabric protection package. Please take it off the buyer\'s order."' },
@@ -4351,7 +4444,7 @@ renderVehicles();
         }
         if (mInfo.hasMileage) {
           const sign = mInfo.adjustment > 0 ? '+' : (mInfo.adjustment < 0 ? '-' : '');
-          const adjLabel = mInfo.adjustment === 0 ? 'avg. for year' : `${sign}$${Math.abs(mInfo.adjustment).toLocaleString()} for ${mInfo.mileage.toLocaleString()} mi vs. ${mInfo.expectedMiles.toLocaleString()} mi avg`;
+          const adjLabel = mInfo.adjustment === 0 ? 'matches typical mileage for this year' : `${Math.abs(mInfo.deltaMiles).toLocaleString()} mi ${mInfo.deltaMiles > 0 ? 'above' : 'below'} avg (${mInfo.expectedMiles.toLocaleString()} mi), so a fair price is about $${Math.abs(mInfo.adjustment).toLocaleString()} ${mInfo.adjustment > 0 ? 'higher' : 'lower'}`;
           estMileageNote = ` <span class="text-slate-500">(${adjLabel})</span>`;
         }
         if (benchEl) {
@@ -5374,6 +5467,32 @@ renderVehicles();
         });
       }
     })();
+
+      // Load saved APR preferences & wire live updates
+      (function setupAprControls() {
+        const nEl = document.getElementById('calc-new-apr');
+        const uEl = document.getElementById('calc-used-apr');
+        try {
+          const sn = localStorage.getItem('autowise_new_apr');
+          const su = localStorage.getItem('autowise_used_apr');
+          if (sn !== null && Number.isFinite(Number(sn))) state.newApr = Math.max(0, Math.min(30, Number(sn)));
+          if (su !== null && Number.isFinite(Number(su))) state.usedApr = Math.max(0, Math.min(30, Number(su)));
+        } catch (e) {}
+        if (nEl) nEl.value = state.newApr;
+        if (uEl) uEl.value = state.usedApr;
+        const onAprChange = () => {
+          if (nEl) state.newApr = Math.max(0, Math.min(30, Number(nEl.value) || 0));
+          if (uEl) state.usedApr = Math.max(0, Math.min(30, Number(uEl.value) || 0));
+          try {
+            localStorage.setItem('autowise_new_apr', String(state.newApr));
+            localStorage.setItem('autowise_used_apr', String(state.usedApr));
+          } catch (e) {}
+          renderCalculator();
+          renderVehicles();
+        };
+        if (nEl) nEl.addEventListener('input', onAprChange);
+        if (uEl) uEl.addEventListener('input', onAprChange);
+      })();
 </script>
 
   <!-- Share AutoWise Modal -->
