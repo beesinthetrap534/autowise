@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beesinthetrap534.github.io/autowise/sitemap.xml

@@ -3,7 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoWise — Car Advice & Decision Studio</title>
+  <title>AutoWise — Free Car Buying, Cost, Mileage Price &amp; Symptom Checker</title>
+  <meta name="description" content="Free car-buying tool with no ads or login. Compare 75 cars across all 50 U.S. states, calculate fair prices by mileage, spot dealer junk fees, inspect used cars, and diagnose symptoms &amp; check-engine codes." />
+  <link rel="canonical" href="https://beesinthetrap534.github.io/autowise/" />
+  <meta name="robots" content="index, follow" />
+  <!-- Paste your Google Search Console verification meta tag right below this line -->
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://beesinthetrap534.github.io/autowise/" />
+  <meta property="og:title" content="AutoWise — Free Car Buying, Cost &amp; Symptom Checker" />
+  <meta property="og:description" content="Compare 75 cars with real tax &amp; plate rates for all 50 states, check fair prices by mileage, spot dealer markups, and diagnose car symptoms &amp; check-engine codes." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AutoWise — Free Car Buying, Cost &amp; Symptom Checker" />
+  <meta name="twitter:description" content="Free tool to compare cars, calculate 5-year costs &amp; APR, estimate fair price by mileage, spot dealer fees, and diagnose check-engine codes." />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AutoWise",
+    "url": "https://beesinthetrap534.github.io/autowise/",
+    "applicationCategory": "AutomotiveApplication",
+    "operatingSystem": "Web",
+    "description": "Free car-buying assistant featuring 75 vehicles across 22 makes, 50-state tax and plate calculations, mileage-based price estimation, dealer quote checker, used-car inspection checklists, and a multi-symptom & check-engine code diagnostic tool.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -150,30 +181,30 @@
         <button type="button" data-tab-guide-toggle="finder" aria-expanded="false" class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-100/60 transition">
           <div class="flex items-center gap-2 min-w-0">
             <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold shrink-0">?</span>
-            <span class="text-xs font-extrabold text-blue-950 truncate">How to Use Find a Car (75 Models, 22 Makes, 322 Trims)</span>
+            <span class="text-xs font-extrabold text-blue-950 truncate">How to Use Find a Car (75 Models • 22 Makes • 322 Trims)</span>
           </div>
           <span data-tab-guide-label="finder" class="text-[11px] font-bold text-blue-700 shrink-0">Show Guide ▼</span>
         </button>
         <div id="tab-guide-body-finder" class="hidden px-4 pb-4 pt-1 border-t border-blue-200/70 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">1. Choose Your State / ZIP</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Use the top location bar to pick your state or enter a 5-digit ZIP. Local selling prices, tax/plate estimates, and listing links automatically update to match.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">1. Set Your State or 5-Digit ZIP</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Use the sticky top bar to pick your state or type a 5-digit ZIP code. Local selling prices, sales tax, plate/registration estimates, shop hourly rates, and listing links update everywhere automatically.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">2. Pick Guided or All Filters</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Use Guided Questions for top-10 recommendations based on budget, driving style, and passengers, or switch to Browse All Filters to search by year (1980–2026), make, body, MPG, or drivetrain.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">2. Guided Questions vs. All Filters</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Use Guided Questions for a quick top-10 match based on your budget, passengers, and driving style. Switch to Browse All Filters to narrow by model year (1980–2026), make, body style, drivetrain, MPG, or max price.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">3. Explore Each Car Card</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Switch trims to see updated MSRPs, check exterior L/W/H dimensions, open Real Photos, expand Previous Years (with live mileage-adjusted pricing), and view full specs/features.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">3. Read the 3-Bucket Cost Dropdown</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Pick a trim, check exterior L/W/H dimensions, open Real Photos, or expand Previous Years (with a live mileage-price box). Tap 5-Year Cost to view What You Might Pay to Buy It (including Total w/ Tax & Plates / OTD), What You Might Pay Over 5 Years (using your APR from the 5-Year Cost tab), and How Your State Compares (lowest vs. highest state).</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">4. Compare or Shop Live</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Tap + Compare on up to 4 cars/trims to see a side-by-side price diff and edge summary. Click Cars.com, Autotrader, CarMax, or KBB to open filtered listings for that exact car.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">4. Compare Side by Side & Shop Live</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Tap + Compare on up to 4 cars or trims to see price differences and feature edges in one table. Use Cars.com, Autotrader, CarMax, or KBB links to jump straight to filtered listings for that exact car (CarMax skips the year so you see real used stock).</p>
             </div>
           </div>
-          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Use the Inspect button on any card to jump straight to that car’s make-specific used-buying checklist, or tap 5-Year Cost to estimate total ownership.</p>
+          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Tap Inspect on any card to open that brand’s used-car checklist, or use the top Share AutoWise button to send this page to a friend.</p>
         </div>
       </div>
 
@@ -372,30 +403,30 @@
         <button type="button" data-tab-guide-toggle="troubleshooter" aria-expanded="false" class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-100/60 transition">
           <div class="flex items-center gap-2 min-w-0">
             <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold shrink-0">?</span>
-            <span class="text-xs font-extrabold text-blue-950 truncate">How to Use Diagnose Symptom & OBD-II Code Lookup</span>
+            <span class="text-xs font-extrabold text-blue-950 truncate">How to Use Diagnose Symptom & Check-Engine Codes</span>
           </div>
           <span data-tab-guide-label="troubleshooter" class="text-[11px] font-bold text-blue-700 shrink-0">Show Guide ▼</span>
         </button>
         <div id="tab-guide-body-troubleshooter" class="hidden px-4 pb-4 pt-1 border-t border-blue-200/70 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">1. Look Up a Scanner Code</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">If you have a Check Engine code (like P0420, P0300, P0171, or P0442), enter it at the top for an instant explanation, local repair cost, RepairPal link, and one-tap symptom matching.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">1. Look Up Any Check-Engine Code</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Have a scanner code like P0420, P0300, P0171, P0442, or P0700? Type it in the top bar (or tap a common-code chip) for plain-English meaning, urgency, estimated local repair cost, a direct RepairPal link, and a one-tap Match Symptoms Below button. Unlisted codes still decode their system prefix and link straight to guides.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">2. Add Multiple Symptoms</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Click a zone on the car diagram (Hood, Cabin & Dash, Under/Exhaust, or Brakes & Wheels) or search by keyword, then select every symptom your car is showing.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">2. Select Every Symptom You Notice</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Click a zone on the car diagram (Hood & Engine, Cabin & Dash, Under & Exhaust, or Brakes & Wheels) or search by keyword. Add one or more symptoms to build your Your Symptoms tray—just like a symptom checker.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">3. Narrow When It Happens</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Toggle optional context chips (While Braking, Highway Speed, Idle, Accelerating, Bumps/Turning, Cold Start) to sharpen match rankings.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">3. Narrow Down When It Happens</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Tap optional timing chips—While Braking, At Highway Speed, At Idle / Stopped, Accelerating, Over Bumps / Turning, or Cold Start—to push the most accurate matches to the top.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">4. Review Ranked Causes</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Tap any matching condition card to read why it happens, a safe quick check, what to tell your mechanic, common OBD-II code links, and repair costs scaled to your state’s shop labor rate.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">4. Review Ranked Causes & Local Costs</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Expand any matching condition to see match strength (%), safety urgency, why it happens, a safe quick check, what to tell your mechanic, clickable RepairPal code pills, and repair ranges adjusted to your state’s shop labor rate.</p>
             </div>
           </div>
-          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Scroll below the symptom checker to use the Mileage Service Lookup slider (5,000–150,000 mi) to see scheduled maintenance items.</p>
+          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Scroll below the checker to drag the Mileage Service Lookup slider (5,000–150,000 mi) to see routine maintenance due at any mileage. If brakes fail, the engine overheats, or the check-engine light flashes, pull over safely.</p>
         </div>
       </div>
 
@@ -561,23 +592,23 @@
         <div id="tab-guide-body-calculator" class="hidden px-4 pb-4 pt-1 border-t border-blue-200/70 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">1. Set Your State & Loan Terms</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Make sure your state is selected in the top bar so sales tax, registration, title, local/wheel tax, hybrid/EV fees, and excise tax are calculated accurately.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">1. Set State, Route & Local Fees</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Pick your Registration State and Primary Route (Mixed, City, or Highway) so gas/charging use, shop labor rate, sales tax, base plates, title, local/wheel tax, excise tax, and EV/hybrid fees reflect your area.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">2. Choose Cars & Years to Compare</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Pick one or more vehicles, model years, and trims (or add them directly from Find a Car) to compare new vs. used or model-vs-model ownership costs.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">2. Adjust Your Loan Interest Rate (APR %)</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Use section 2 to set your own New Car APR (%) and Used Car APR (%) from 0% to 30% (defaults: 6.0% new / 7.5% used, 60 months, $5,000 down). Your APR saves automatically and syncs to every vehicle card and Previous Years pop-down.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">3. Adjust Driving & Fuel Inputs</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Customize annual miles, down payment, APR, loan term, and fuel/electricity rates to reflect your real commute and financing.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">3. Compare New vs. Used or Up to 4 Cars</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Use the 2026 Model picker with New vs. Used toggled ON to see depreciation savings—or add up to 4 cars/years/trims side by side to compare total 5-year ownership costs fairly.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">4. Compare Full 5-Year Breakdown</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Expand or collapse each vehicle card to inspect purchase price, financing interest, fuel/charging, maintenance, insurance, and state fees side by side.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">4. Check Lowest vs. Highest State</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Read the state comparison bar right under your state fee breakdown to see the lowest-cost and highest-cost state (Total w/ Tax & Plates / OTD) for the active car and year, plus total spread.</p>
             </div>
           </div>
-          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Watch for the highlighted lowest-cost card—buying a 2- to 3-year-old model often saves thousands in upfront price and depreciation even with a slightly higher used APR.</p>
+          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Watch for the green-outlined lowest-cost card—buying a 2- to 3-year-old model often saves thousands even when used-car APR is slightly higher. Remember that sales tax and plates are usually charged where you register the car, not where you buy it.</p>
         </div>
       </div>
 
@@ -746,30 +777,30 @@
         <button type="button" data-tab-guide-toggle="checklist" aria-expanded="false" class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-100/60 transition">
           <div class="flex items-center gap-2 min-w-0">
             <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold shrink-0">?</span>
-            <span class="text-xs font-extrabold text-blue-950 truncate">How to Use the Car-Specific Inspection Checklist</span>
+            <span class="text-xs font-extrabold text-blue-950 truncate">How to Use the Used-Car Inspection Checklist</span>
           </div>
           <span data-tab-guide-label="checklist" class="text-[11px] font-bold text-blue-700 shrink-0">Show Guide ▼</span>
         </button>
         <div id="tab-guide-body-checklist" class="hidden px-4 pb-4 pt-1 border-t border-blue-200/70 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">1. Select Vehicle & Year</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Pick the exact make, model, and model year you are inspecting so AutoWise loads make-specific trouble spots plus EV, hybrid, AWD, or 10+ year checks automatically.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">1. Pick the Exact Vehicle & Year</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Select the make, model, and model year you’re going to see. AutoWise automatically adds 3 make-specific common trouble spots plus extra checks for EVs, hybrids, AWD systems, or vehicles 10+ years old.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">2. Check Open Recalls First</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Tap Check NHTSA Recalls ↗ to open the official federal recall lookup page before you spend time inspecting or test-driving the car.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">2. Run the Recall Check First</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Click Check NHTSA Recalls ↗ to verify whether any open federal safety recalls exist before you spend time traveling to inspect or test-drive the car.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">3. Walk Around & Check Off Items</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Work through exterior, engine bay, interior, and test-drive items. Your checked progress saves automatically per vehicle in your browser.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">3. Check Off Items as You Go</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Inspect the exterior, under the hood, cabin electronics, and road test step by step. Every checkbox saves automatically per car in your browser so you don’t lose progress while walking around the lot.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">4. Print & Bring to the Seller</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Use the Print button for a clean, ink-friendly checklist (guide bars and web buttons hide automatically when printing).</p>
+              <p class="text-[11px] font-extrabold text-blue-800">4. Print a Clean Sheet for the Lot</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Hit Print for a clean, paper-friendly checklist—all web navigation and guide bars hide automatically when printing so you only print what you need.</p>
             </div>
           </div>
-          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Bring a flashlight and OBD-II scanner if possible, and treat skipped oil changes or mismatched tires as signals to negotiate—or walk away.</p>
+          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Always inspect a car in daylight on dry pavement, bring a flashlight, and treat missing maintenance records, mismatched tires, or warning lights as reasons to negotiate—or walk away.</p>
         </div>
       </div>
 
@@ -845,23 +876,23 @@
         <div id="tab-guide-body-deal" class="hidden px-4 pb-4 pt-1 border-t border-blue-200/70 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">1. Calculate a Fair Price by Mileage</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">In section 1, select the Vehicle, Year, Trim, and odometer Mileage (mi) to see the mileage-adjusted fair local price vs. average 12,000 mi/yr. Tap Apply to Quote to drop it straight into your deal.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">1. Estimate a Fair Price by Mileage</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">In section 1, choose Vehicle, Year, Trim, and odometer Mileage (mi). AutoWise compares it against typical mileage (12,000 mi/yr), explains the price difference in plain English, and lets you click Apply to Quote to copy that fair price right into your deal.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">2. Enter the Dealer’s Numbers</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Input the quoted vehicle price, documentation fee, and trade-in value/payoff so sales tax and net trade-in equity calculate using your state’s tax rules.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">2. Enter the Dealer’s Core Numbers</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Fill in the quoted vehicle price, doc fee, and any trade-in value/payoff. Taxes, net trade equity, and your Total w/ Tax & Plates (Out-the-Door) update live using your selected state’s exact rules.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
-              <p class="text-[11px] font-extrabold text-blue-800">3. Flag Dealer Add-Ons</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Enter any market adjustment (ADM), VIN etching, nitrogen tires, paint protection, GPS tracker, extended warranty, GAP, or other extras listed on the buyer’s order.</p>
+              <p class="text-[11px] font-extrabold text-blue-800">3. Type In Dealer Add-Ons & Markups</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Enter any Dealer Markup Above Sticker (ADM), VIN etching, nitrogen tires, paint/fabric protection, GPS tracker, extended warranty, GAP insurance, or other extras printed on the buyer’s order.</p>
             </div>
             <div class="rounded-xl bg-white border border-blue-100 p-3 space-y-1">
               <p class="text-[11px] font-extrabold text-blue-800">4. Get Your Verdict & Pushback Script</p>
-              <p class="text-[11px] text-slate-600 leading-relaxed">Review the state-adjusted Out-the-Door total, red-flag verdict badge, and ready-to-read pushback scripts—then tap Copy Summary & Talking Points to bring to the dealership.</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Check the verdict badge for red flags, read word-for-word pushback lines for each questionable fee, then click Copy Summary & Talking Points to bring with you or text/email back to the dealership.</p>
             </div>
           </div>
-          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Not sure how a real quote looks? Tap Load Sample Quote at the top right to test how AutoWise flags common dealer markups and doc fees.</p>
+          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg border border-blue-100 px-3 py-2"><strong>Pro tip:</strong> Want to see it in action first? Click Load Sample Quote at the top right to see how AutoWise catches common markups, inflated doc fees, and optional add-ons.</p>
         </div>
       </div>
 
