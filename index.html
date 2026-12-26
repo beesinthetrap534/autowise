@@ -1726,6 +1726,7 @@
       expandedPrevYears: {},
       cardPrevYear: {},
       cardPrevMileage: {},
+      cardMileage: {},
       compareMileage: {},
       usedMileage: '',
       newApr: 6.0,
@@ -2535,9 +2536,13 @@ renderVehicles();
         const activeTrim = getActiveTrim(v);
         const activeTrimIdx = state.selectedTrims[v.id] || 0;
         const baseCardPrice = getVehicleLocalSellingPrice(v, yr);
-        const cardMInfo = yr < 2026 ? calcMileageAdjustment(baseCardPrice, yr, state.filters.mileage) : null;
+        const cardMiOverride = (state.cardMileage && state.cardMileage[v.id] !== undefined && state.cardMileage[v.id] !== '') ? state.cardMileage[v.id] : '';
+        const cardMiEffective = cardMiOverride !== '' ? cardMiOverride : (state.filters.mileage || '');
+        const cardMInfo = yr < 2026 ? calcMileageAdjustment(baseCardPrice, yr, cardMiEffective) : null;
         const vPrice = cardMInfo ? cardMInfo.adjustedPrice : baseCardPrice;
-        const cardMiLine = cardMInfo ? `<p class="text-[11px] font-bold text-amber-700 leading-tight">${cardMInfo.hasMileage ? `${cardMInfo.mileage.toLocaleString()} mi` : `Avg ~${cardMInfo.expectedMiles.toLocaleString()} mi`}</p>` : '';
+        const cardMiLine = cardMInfo
+          ? `<div class="flex items-center justify-end gap-1 mt-0.5"><input type="number" min="0" step="1000" data-card-mileage-input="${v.id}" value="${escapeHtml(cardMiEffective)}" placeholder="Avg ~${cardMInfo.expectedMiles.toLocaleString()}" title="Type mileage to adjust this car's price" class="card-mileage-input w-20 text-right rounded border border-amber-300 bg-amber-50/50 px-1.5 py-0.5 text-[11px] font-bold text-amber-800 placeholder:text-amber-700/70 focus:outline-none focus:ring-1 focus:ring-amber-400" /><span class="text-[10px] font-bold text-amber-700">mi</span></div>`
+          : '';
         const vType = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
         const trimOptionsHtml = (v.trims || []).map((t, i) => `<option value="${i}" ${i === activeTrimIdx ? 'selected' : ''}>${t.name} — $${t.msrp.toLocaleString()}</option>`).join('');
         const trimPillsHtml = (v.trims || []).map((t, i) => `<button type="button" data-trim-car="${v.id}" data-trim-idx="${i}" class="trim-pill px-2 py-0.5 rounded-md text-[11px] font-semibold border transition ${i === activeTrimIdx ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">${t.name}: $${t.msrp.toLocaleString()}</button>`).join('');
@@ -2653,7 +2658,7 @@ renderVehicles();
                 </div>
                 <div class="text-right shrink-0">
                   <p class="text-[11px] text-slate-500">MSRP (${activeTrim.name}) <span class="line-through">$${activeTrim.msrp.toLocaleString()}</span></p>
-                  <p class="text-base font-extrabold text-emerald-700">$${vPrice.toLocaleString()}</p>
+                  <p data-card-price-out="${v.id}" class="text-base font-extrabold text-emerald-700">$${vPrice.toLocaleString()}</p>
                   ${cardMiLine}
                   <p class="text-[10px] font-semibold text-slate-500">Est. ${stObj.short} Sell</p>
                 </div>
@@ -4745,7 +4750,7 @@ renderVehicles();
           if (state.activeTab === 'calculator') renderCalculator();
           return;
         }
-        if (e.target.closest('.trim-select') || e.target.closest('.prev-year-select') || e.target.closest('.prev-mileage-input')) return;
+        if (e.target.closest('.trim-select') || e.target.closest('.prev-year-select') || e.target.closest('.prev-mileage-input') || e.target.closest('.card-mileage-input')) return;
         const featToggle = e.target.closest('.feat-toggle');
         if (featToggle) {
           const id = featToggle.dataset.featToggle;
@@ -4886,6 +4891,25 @@ renderVehicles();
       });
 
       document.getElementById('vehicle-grid').addEventListener('input', (e) => {
+        const cInp = e.target.closest('.card-mileage-input');
+        if (cInp) {
+          const vid = cInp.dataset.cardMileageInput;
+          if (!state.cardMileage) state.cardMileage = {};
+          state.cardMileage[vid] = cInp.value;
+          const v = VEHICLES.find(x => x.id === vid);
+          if (!v) return;
+          const yr = state.filters.year || 2026;
+          if (yr >= 2026) return;
+          const effMi = cInp.value !== '' ? cInp.value : (state.filters.mileage || '');
+          const mInfo = calcMileageAdjustment(getVehicleLocalSellingPrice(v, yr), yr, effMi);
+          const pOut = document.querySelector(`[data-card-price-out="${vid}"]`);
+          if (pOut) pOut.textContent = `$${mInfo.adjustedPrice.toLocaleString()}`;
+          if (state.compareIds.includes(vid)) {
+            if (!state.compareMileage) state.compareMileage = {};
+            state.compareMileage[vid] = effMi;
+          }
+          return;
+        }
         const mInp = e.target.closest('.prev-mileage-input');
         if (!mInp) return;
         const vid = mInp.dataset.prevMileageInput;
