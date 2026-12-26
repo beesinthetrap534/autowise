@@ -517,8 +517,8 @@
                   <path d="M122 52 L156 30 L236 30 L276 52 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
                   <!-- Clickable Zone 1: Engine / Front -->
                   <g data-wmd-zone="engine" class="wmd-zone-hotspot cursor-pointer">
-                    <rect x="38" y="48" width="66" height="22" rx="7" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 2"/>
-                    <text x="71" y="62.5" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">HOOD</text>
+                    <rect x="38" y="46" width="66" height="22" rx="7" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 2"/>
+                    <text x="71" y="60.5" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">HOOD</text>
                   </g>
                   <!-- Clickable Zone 2: Cabin / Dash -->
                   <g data-wmd-zone="cabin" class="wmd-zone-hotspot cursor-pointer">
@@ -684,7 +684,7 @@
                   <input id="calc-used-apr" type="number" min="0" max="30" step="0.1" value="7.5" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 </div>
               </div>
-              <div class="pt-2 border-t border-slate-100">
+              <div id="calc-used-mileage-wrap" class="pt-2 border-t border-slate-100">
                 <label for="calc-used-mileage" class="block text-[11px] font-semibold text-slate-600 mb-1">Used Car Mileage (mi) — 2023 Baseline</label>
                 <input id="calc-used-mileage" type="number" min="0" step="1000" placeholder="Avg ~36,000 mi" class="w-full rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
                 <p class="text-[11px] text-slate-500 mt-1">Leave blank for average miles (12k/yr). Used-car prices, tax, loan interest, and 5-year totals update automatically.</p>
@@ -714,7 +714,7 @@
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 items-end">
                   <div>
-                    <label for="calc-dd-manufacturer" class="block text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-1 whitespace-nowrap">1. Manufacturer</label>
+                    <label for="calc-dd-manufacturer" class="block text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-1 whitespace-nowrap">1. Group</label>
                     <select id="calc-dd-manufacturer" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium text-slate-800"></select>
                   </div>
                   <div>
@@ -2541,7 +2541,7 @@ renderVehicles();
         const cardMInfo = yr < 2026 ? calcMileageAdjustment(baseCardPrice, yr, cardMiEffective) : null;
         const vPrice = cardMInfo ? cardMInfo.adjustedPrice : baseCardPrice;
         const cardMiLine = cardMInfo
-          ? `<div class="flex items-center justify-end gap-1 mt-0.5"><input type="number" min="0" step="1000" data-card-mileage-input="${v.id}" value="${escapeHtml(cardMiEffective)}" placeholder="Avg ~${cardMInfo.expectedMiles.toLocaleString()}" title="Type mileage to adjust this car's price" class="card-mileage-input w-20 text-right rounded border border-amber-300 bg-amber-50/50 px-1.5 py-0.5 text-[11px] font-bold text-amber-800 placeholder:text-amber-700/70 focus:outline-none focus:ring-1 focus:ring-amber-400" /><span class="text-[10px] font-bold text-amber-700">mi</span></div>`
+          ? `<div class="flex items-center justify-end gap-1 mt-0.5"><input type="number" min="0" step="1000" data-card-mileage-input="${v.id}" value="${escapeHtml(cardMiEffective)}" placeholder="Avg ~${cardMInfo.expectedMiles.toLocaleString()}" title="Type mileage to adjust this car's price" class="card-mileage-input w-24 text-right rounded border border-amber-300 bg-amber-50/50 px-1.5 py-0.5 text-[11px] font-bold text-amber-800 placeholder:text-amber-700/70 focus:outline-none focus:ring-1 focus:ring-amber-400" /><span class="text-[10px] font-bold text-amber-700">mi</span></div>`
           : '';
         const vType = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
         const trimOptionsHtml = (v.trims || []).map((t, i) => `<option value="${i}" ${i === activeTrimIdx ? 'selected' : ''}>${t.name} — $${t.msrp.toLocaleString()}</option>`).join('');
@@ -2569,7 +2569,7 @@ renderVehicles();
         let prevPopdownHtml = '';
         if (hasPrevYears) {
           const basePrevPrice = getVehicleLocalSellingPrice(v, selPrevYr);
-          const savedPrevMiles = state.cardPrevMileage[v.id] ?? '';
+          const savedPrevMiles = (state.cardMileage && state.cardMileage[v.id] !== undefined && state.cardMileage[v.id] !== '') ? state.cardMileage[v.id] : ((state.filters && state.filters.mileage) || state.cardPrevMileage[v.id] || '');
           const prevMInfo = calcMileageAdjustment(basePrevPrice, selPrevYr, savedPrevMiles);
           const prevPrice = prevMInfo.adjustedPrice;
           const prevSavings = Math.max(0, vPrice - prevPrice);
@@ -2603,10 +2603,6 @@ renderVehicles();
                   <select data-prev-year-select="${v.id}" class="prev-year-select rounded-lg border border-amber-300 bg-white px-2 py-1 text-xs font-semibold text-slate-800">
                     ${prevYearOpts}
                   </select>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <label class="text-[11px] font-bold text-amber-950 shrink-0">Mileage (opt.):</label>
-                  <input type="number" min="0" step="500" data-prev-mileage-input="${v.id}" value="${escapeHtml(savedPrevMiles)}" placeholder="Avg ~${prevMInfo.expectedMiles.toLocaleString()} mi" class="prev-mileage-input w-36 rounded-lg border border-amber-300 bg-white px-2 py-1 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
                 </div>
                 <div class="flex justify-between gap-2"><span class="text-slate-600">${selPrevYr} Est. ${stObj.short} Price</span><strong data-prev-price-out="${v.id}" class="text-emerald-700 text-right">$${prevPrice.toLocaleString()} ${prevSavings > 0 ? `<span class="text-[10px] font-semibold text-emerald-700">(Save ~$${prevSavings.toLocaleString()})</span>` : ''}</strong></div>
                 <p data-prev-mileage-note="${v.id}" class="text-[10px] text-amber-900/80 leading-snug ${prevMInfo.hasMileage ? '' : 'hidden'}">${prevMInfo.hasMileage ? (prevMInfo.adjustment === 0 ? `Matches avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.` : `${prevMInfo.adjustment > 0 ? '+' : '-'}$${Math.abs(prevMInfo.adjustment).toLocaleString()} vs. avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.`) : ''}</p>
@@ -2665,9 +2661,9 @@ renderVehicles();
               </div>
 
               <!-- Trims & Pricing -->
-              <div class="flex items-center justify-between gap-2 py-1.5 border-y border-slate-100">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Trim (${v.trims.length})</span>
-                <select data-trim-select="${v.id}" class="trim-select rounded-lg border border-slate-200 bg-slate-50 hover:bg-white px-2.5 py-1 text-xs font-semibold text-slate-900 max-w-[210px] focus:outline-none focus:ring-2 focus:ring-blue-500 transition">${trimOptionsHtml}</select>
+              <div class="py-1.5 border-y border-slate-100 space-y-1.5">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Trim (${v.trims.length})</span>
+                <div class="flex flex-wrap gap-1">${trimPillsHtml}</div>
               </div>
 
               <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 rounded-xl p-3 border border-slate-100">
@@ -3910,6 +3906,8 @@ renderVehicles();
       const presetId = document.getElementById('calc-preset-car').value;
       const activeCar = VEHICLES.find(x => x.id === presetId) || VEHICLES[0];
       const newPrice = getVehicleLocalSellingPrice(activeCar, 2026);
+      const usedMiWrapEl = document.getElementById('calc-used-mileage-wrap');
+      if (usedMiWrapEl) usedMiWrapEl.classList.toggle('hidden', state.compareIds.length >= 2);
       const usedYear = 2023;
       const usedMiEl = document.getElementById('calc-used-mileage');
       const usedMiRaw = usedMiEl ? usedMiEl.value : (state.usedMileage || '');
