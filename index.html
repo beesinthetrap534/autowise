@@ -7,6 +7,8 @@
   <meta name="description" content="Free car-buying tool with no ads or login. Compare 75 cars across all 50 U.S. states, calculate fair prices by mileage, spot dealer junk fees, inspect used cars, and diagnose symptoms &amp; check-engine codes." />
   <link rel="canonical" href="https://beesinthetrap534.github.io/autowise/" />
   <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Paste your Google Search Console verification meta tag right below this line -->
 
   <!-- Open Graph / Social Share Preview -->
@@ -2018,6 +2020,15 @@ renderVehicles();
       return { low, high, spread: (high && low) ? (high.otd - low.otd) : 0 };
     }
 
+    function escapeHtml(val) {
+      return String(val === null || val === undefined ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function getVehicleDisplayName(v, year) {
       return v.name.replace(/^2026\s+/, `${year} `);
     }
@@ -2574,7 +2585,7 @@ renderVehicles();
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <label class="text-[11px] font-bold text-amber-950 shrink-0">Mileage (opt.):</label>
-                  <input type="number" min="0" step="500" data-prev-mileage-input="${v.id}" value="${savedPrevMiles}" placeholder="Avg ~${prevMInfo.expectedMiles.toLocaleString()} mi" class="prev-mileage-input w-36 rounded-lg border border-amber-300 bg-white px-2 py-1 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                  <input type="number" min="0" step="500" data-prev-mileage-input="${v.id}" value="${escapeHtml(savedPrevMiles)}" placeholder="Avg ~${prevMInfo.expectedMiles.toLocaleString()} mi" class="prev-mileage-input w-36 rounded-lg border border-amber-300 bg-white px-2 py-1 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
                 </div>
                 <div class="flex justify-between gap-2"><span class="text-slate-600">${selPrevYr} Est. ${stObj.short} Price</span><strong data-prev-price-out="${v.id}" class="text-emerald-700 text-right">$${prevPrice.toLocaleString()} ${prevSavings > 0 ? `<span class="text-[10px] font-semibold text-emerald-700">(Save ~$${prevSavings.toLocaleString()})</span>` : ''}</strong></div>
                 <p data-prev-mileage-note="${v.id}" class="text-[10px] text-amber-900/80 leading-snug ${prevMInfo.hasMileage ? '' : 'hidden'}">${prevMInfo.hasMileage ? (prevMInfo.adjustment === 0 ? `Matches avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.` : `${prevMInfo.adjustment > 0 ? '+' : '-'}$${Math.abs(prevMInfo.adjustment).toLocaleString()} vs. avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.`) : ''}</p>
@@ -2730,7 +2741,7 @@ renderVehicles();
 
             <div class="rounded-xl bg-blue-50/60 border border-blue-100 p-2.5 space-y-1.5">
               <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-blue-900">
-                <span>${yr} Listings${vLinks.zip ? ` near ${vLinks.zip}` : (state.locationCity ? ` • ${state.locationCity}` : '')} &amp; Official</span>
+                <span>${yr} Listings${vLinks.zip ? ` near ${vLinks.zip}` : (state.locationCity ? ` • ${escapeHtml(state.locationCity)}` : '')} &amp; Official</span>
                 <a href="${vLinks.officialUrl}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-blue-700 underline underline-offset-2">${v.make} Official ↗</a>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px] font-semibold">
@@ -5525,6 +5536,21 @@ renderVehicles();
         if (uEl) uEl.addEventListener('input', onAprChange);
       })();
 </script>
+
+    <footer id="autowise-seo-guides-footer" class="print:hidden max-w-6xl mx-auto px-4 sm:px-6 pb-8 pt-2">
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="text-xs text-slate-600">
+        <strong class="text-slate-900">Free AutoWise Guides:</strong> Plain-English help for everyday car buyers &amp; owners.
+      </div>
+      <nav class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+        <a href="https://beesinthetrap534.github.io/autowise/dealer-fee-checker.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Dealer Fee Checker</a>
+        <a href="https://beesinthetrap534.github.io/autowise/mileage-price-calculator.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Mileage Price Guide</a>
+        <a href="https://beesinthetrap534.github.io/autowise/car-symptom-checker.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Symptom Checker</a>
+        <a href="https://beesinthetrap534.github.io/autowise/check-engine-codes.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Check-Engine Codes</a>
+        <a href="https://beesinthetrap534.github.io/autowise/used-car-inspection-checklist.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Inspection Checklist</a>
+      </nav>
+    </div>
+  </footer>
 
   <!-- Share AutoWise Modal -->
   <div id="share-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
