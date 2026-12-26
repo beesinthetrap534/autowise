@@ -680,7 +680,12 @@
                   <input id="calc-used-apr" type="number" min="0" max="30" step="0.1" value="7.5" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 </div>
               </div>
-              <p class="text-[11px] text-slate-500">Updates monthly payments and 5-year totals here and on all vehicle cards.</p>
+              <div class="pt-2 border-t border-slate-100">
+                <label for="calc-used-mileage" class="block text-[11px] font-semibold text-slate-600 mb-1">Used Car Mileage (mi) — 2023 Baseline</label>
+                <input id="calc-used-mileage" type="number" min="0" step="1000" placeholder="Avg ~36,000 mi" class="w-full rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                <p class="text-[11px] text-slate-500 mt-1">Leave blank for average miles (12k/yr). Used-car prices, tax, loan interest, and 5-year totals update automatically.</p>
+              </div>
+              <p class="text-[11px] text-slate-500">APR updates monthly payments and 5-year totals here and on all vehicle cards.</p>
             </div>
 
           </div>
@@ -1716,6 +1721,8 @@
       expandedPrevYears: {},
       cardPrevYear: {},
       cardPrevMileage: {},
+      compareMileage: {},
+      usedMileage: '',
       newApr: 6.0,
       usedApr: 7.5,
       expandedFeaturesIds: {},
@@ -3862,17 +3869,23 @@ renderVehicles();
         for (let y = 2026; y >= 1980; y--) {
           opts += `<option value="${y}" ${y === yr ? 'selected' : ''}>${y}</option>`;
         }
+        const expMi = Math.max(0, 2026 - yr) * 12000;
+        const savedMi = (state.compareMileage && state.compareMileage[id] !== undefined && state.compareMileage[id] !== '') ? state.compareMileage[id] : (state.cardPrevMileage && state.cardPrevMileage[id] ? state.cardPrevMileage[id] : '');
+        const miHtml = yr < 2026
+          ? `<input type="number" min="0" step="1000" data-chip-mileage="${id}" value="${escapeHtml(savedMi)}" placeholder="${Math.round(expMi/1000)}k mi avg" title="Enter mileage to adjust this ${yr} used price" class="chip-mileage-input w-24 rounded border border-amber-300 bg-amber-50/40 px-1.5 py-0.5 text-[11px] font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-amber-400" />`
+          : '';
         return `
-          <div class="inline-flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs shadow-sm">
+          <div class="inline-flex flex-wrap items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs shadow-sm">
             <span class="font-bold text-slate-900">${v.name.replace('2026 ', '')}</span>
             <select data-chip-year="${id}" class="chip-year-select rounded border border-slate-200 bg-slate-50 px-1 py-0.5 text-[11px] font-semibold text-slate-700">${opts}</select>
+            ${miHtml}
             <button type="button" data-chip-remove="${id}" class="chip-remove-btn text-slate-400 hover:text-rose-600 font-bold px-1" aria-label="Remove ${v.name}">&times;</button>
           </div>
         `;
       }).join('');
     }
 
-    function renderCalculator() {
+    function renderCalculator(skipChips) {
       const stCode = document.getElementById('calc-state').value;
       const st = STATE_PROFILES[stCode] || STATE_PROFILES.IN;
       const route = document.getElementById('calc-route').value;
@@ -3880,7 +3893,12 @@ renderVehicles();
       const activeCar = VEHICLES.find(x => x.id === presetId) || VEHICLES[0];
       const newPrice = getVehicleLocalSellingPrice(activeCar, 2026);
       const usedYear = 2023;
-      const usedPrice = getVehicleLocalSellingPrice(activeCar, usedYear);
+      const usedMiEl = document.getElementById('calc-used-mileage');
+      const usedMiRaw = usedMiEl ? usedMiEl.value : (state.usedMileage || '');
+      const baseUsedPrice = getVehicleLocalSellingPrice(activeCar, usedYear);
+      const usedMInfo = calcMileageAdjustment(baseUsedPrice, usedYear, usedMiRaw);
+      const usedPrice = usedMInfo.adjustedPrice;
+      const usedMiLabel = usedMInfo.hasCustom ? `${Math.round(usedMInfo.actualMiles / 1000)}k mi` : `Avg ${Math.round(usedMInfo.expectedMiles / 1000)}k mi`;
       const down = 5000;
       const newAprInput = document.getElementById('calc-new-apr');
       const usedAprInput = document.getElementById('calc-used-apr');
@@ -3929,7 +3947,7 @@ renderVehicles();
           speBar.classList.add('hidden');
         }
       }
-      renderCalcCompareChips();
+      if (!skipChips) renderCalcCompareChips();
       renderCalcSearchResults();
       updateCalcDropdownTrimsAndPreview();
 
@@ -3939,12 +3957,16 @@ renderVehicles();
           const v = VEHICLES.find(x => x.id === id);
           if (!v) return null;
           const yr = state.compareYears[id] || state.filters.year || 2026;
-          const vp = getVehicleLocalSellingPrice(v, yr);
+          const baseVp = getVehicleLocalSellingPrice(v, yr);
+          const rawMi = (state.compareMileage && state.compareMileage[id] !== undefined && state.compareMileage[id] !== '') ? state.compareMileage[id] : (state.cardPrevMileage && state.cardPrevMileage[id] ? state.cardPrevMileage[id] : '');
+          const mInfo = yr < 2026 ? calcMileageAdjustment(baseVp, yr, rawMi) : null;
+          const vp = mInfo ? mInfo.adjustedPrice : baseVp;
+          const badgeMi = mInfo ? (mInfo.hasCustom ? ` • ${Math.round(mInfo.actualMiles / 1000)}k mi` : ` • Avg ${Math.round(mInfo.expectedMiles / 1000)}k mi`) : '';
           const vType = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
           const vApr = yr >= 2026 ? newApr : usedApr;
           return computeVehicleCostItem({
             title: getVehicleDisplayName(v, yr),
-            badge: yr >= 2026 ? '2026 New' : `${yr} Used`,
+            badge: yr >= 2026 ? '2026 New' : `${yr} Used${badgeMi}`,
             price: vp,
             year: yr,
             apr: vApr,
@@ -3963,10 +3985,13 @@ renderVehicles();
           const v = VEHICLES.find(x => x.id === state.compareIds[0]);
           if (v) {
             const vType = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
+            const nuBaseP = getVehicleLocalSellingPrice(v, usedYear);
+            const nuMInfo = calcMileageAdjustment(nuBaseP, usedYear, usedMiRaw);
+            const nuBadgeMi = nuMInfo.hasCustom ? ` • ${Math.round(nuMInfo.actualMiles / 1000)}k mi` : ` • Avg ${Math.round(nuMInfo.expectedMiles / 1000)}k mi`;
             items.push(computeVehicleCostItem({
               title: getVehicleDisplayName(v, usedYear),
-              badge: `${usedYear} Used`,
-              price: getVehicleLocalSellingPrice(v, usedYear),
+              badge: `${usedYear} Used${nuBadgeMi}`,
+              price: nuMInfo.adjustedPrice,
               year: usedYear,
               apr: usedApr,
               down,
@@ -4001,7 +4026,7 @@ renderVehicles();
         if (state.compareNewVsUsed) {
           items.push(computeVehicleCostItem({
             title: `${usedYear} ${baseName}`,
-            badge: `${usedYear} Used`,
+            badge: `${usedYear} Used • ${usedMiLabel}`,
             price: usedPrice,
             year: usedYear,
             apr: usedApr,
@@ -4716,6 +4741,8 @@ renderVehicles();
             state.compareIds.push(id);
           }
           state.compareYears[id] = py;
+          if (!state.compareMileage) state.compareMileage = {};
+          if (state.cardPrevMileage && state.cardPrevMileage[id] !== undefined) state.compareMileage[id] = state.cardPrevMileage[id];
           renderVehicles();
           updateCompareBar();
           if (state.activeTab === 'calculator') renderCalculator();
@@ -4733,6 +4760,8 @@ renderVehicles();
               state.compareIds.push(v.id);
             }
             state.compareYears[v.id] = py;
+            if (!state.compareMileage) state.compareMileage = {};
+            if (state.cardPrevMileage && state.cardPrevMileage[v.id] !== undefined) state.compareMileage[v.id] = state.cardPrevMileage[v.id];
             document.getElementById('calc-preset-car').value = v.id;
             renderVehicles();
             updateCompareBar();
@@ -5115,6 +5144,22 @@ renderVehicles();
         state.compareYears[id] = Number(e.target.value);
         renderCalculator();
       });
+      document.getElementById('calc-vehicle-chips').addEventListener('input', (e) => {
+        const miEl = e.target.closest('.chip-mileage-input');
+        if (!miEl) return;
+        const id = miEl.dataset.chipMileage;
+        if (!state.compareMileage) state.compareMileage = {};
+        state.compareMileage[id] = miEl.value;
+        renderCalculator(true);
+      });
+      const calcUsedMiEl = document.getElementById('calc-used-mileage');
+      if (calcUsedMiEl) {
+        if (state.usedMileage) calcUsedMiEl.value = state.usedMileage;
+        calcUsedMiEl.addEventListener('input', () => {
+          state.usedMileage = calcUsedMiEl.value;
+          renderCalculator(true);
+        });
+      }
       document.getElementById('calc-vehicle-chips').addEventListener('click', (e) => {
         const btn = e.target.closest('.chip-remove-btn');
         if (!btn) return;
