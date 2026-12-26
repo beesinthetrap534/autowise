@@ -310,6 +310,10 @@
             <select id="filter-year" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
           </div>
           <div class="space-y-1">
+            <label for="filter-mileage" class="block text-xs font-semibold text-slate-700">Mileage <span class="font-normal text-slate-500">(used)</span></label>
+            <input id="filter-mileage" type="number" min="0" step="1000" disabled placeholder="New (0 mi)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:bg-slate-100 disabled:text-slate-400 disabled:border-slate-200" />
+          </div>
+          <div class="space-y-1">
             <label for="filter-budget" class="block text-xs font-semibold text-slate-700">Price Range</label>
             <select id="filter-budget" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="all" selected>All Prices</option>
@@ -1692,6 +1696,7 @@
         search: '',
         make: 'All',
         year: 2026,
+        mileage: '',
         budget: 'all',
         body: 'All',
         powertrain: 'All',
@@ -2352,7 +2357,8 @@ renderVehicles();
         if (q && !(v.name.toLowerCase().includes(q) || v.make.toLowerCase().includes(q) || v.body.toLowerCase().includes(q) || v.powertrain.toLowerCase().includes(q))) return false;
         if (state.filters.budget !== 'all') {
           const [minB, maxB] = state.filters.budget.split('-').map(Number);
-          const p = getVehicleLocalSellingPrice(v, yr);
+          const baseP = getVehicleLocalSellingPrice(v, yr);
+          const p = yr < 2026 ? calcMileageAdjustment(baseP, yr, state.filters.mileage).adjustedPrice : baseP;
           if (p < minB || p > maxB) return false;
         }
         if (state.filters.body !== 'All' && v.body !== state.filters.body) return false;
@@ -2364,7 +2370,7 @@ renderVehicles();
       });
 
       if (state.filters.sort === 'price-asc') {
-        list.sort((a, b) => getVehicleLocalSellingPrice(a, yr) - getVehicleLocalSellingPrice(b, yr));
+        list.sort((a, b) => (yr < 2026 ? calcMileageAdjustment(getVehicleLocalSellingPrice(a, yr), yr, state.filters.mileage).adjustedPrice : getVehicleLocalSellingPrice(a, yr)) - (yr < 2026 ? calcMileageAdjustment(getVehicleLocalSellingPrice(b, yr), yr, state.filters.mileage).adjustedPrice : getVehicleLocalSellingPrice(b, yr)));
       } else if (state.filters.sort === 'mpg-desc') {
         list.sort((a, b) => b.mpg - a.mpg);
       } else {
@@ -2528,7 +2534,10 @@ renderVehicles();
         const vLinks = getVehicleLinks(v, yr);
         const activeTrim = getActiveTrim(v);
         const activeTrimIdx = state.selectedTrims[v.id] || 0;
-        const vPrice = getVehicleLocalSellingPrice(v, yr);
+        const baseCardPrice = getVehicleLocalSellingPrice(v, yr);
+        const cardMInfo = yr < 2026 ? calcMileageAdjustment(baseCardPrice, yr, state.filters.mileage) : null;
+        const vPrice = cardMInfo ? cardMInfo.adjustedPrice : baseCardPrice;
+        const cardMiLabel = cardMInfo ? (cardMInfo.hasMileage ? ` • ${Math.round(cardMInfo.mileage / 1000)}k mi` : ` • Avg ${Math.round(cardMInfo.expectedMiles / 1000)}k mi`) : '';
         const vType = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
         const trimOptionsHtml = (v.trims || []).map((t, i) => `<option value="${i}" ${i === activeTrimIdx ? 'selected' : ''}>${t.name} — $${t.msrp.toLocaleString()}</option>`).join('');
         const trimPillsHtml = (v.trims || []).map((t, i) => `<button type="button" data-trim-car="${v.id}" data-trim-idx="${i}" class="trim-pill px-2 py-0.5 rounded-md text-[11px] font-semibold border transition ${i === activeTrimIdx ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">${t.name}: $${t.msrp.toLocaleString()}</button>`).join('');
@@ -2596,7 +2605,7 @@ renderVehicles();
                 </div>
                 <div class="flex justify-between gap-2"><span class="text-slate-600">${selPrevYr} Est. ${stObj.short} Price</span><strong data-prev-price-out="${v.id}" class="text-emerald-700 text-right">$${prevPrice.toLocaleString()} ${prevSavings > 0 ? `<span class="text-[10px] font-semibold text-emerald-700">(Save ~$${prevSavings.toLocaleString()})</span>` : ''}</strong></div>
                 <p data-prev-mileage-note="${v.id}" class="text-[10px] text-amber-900/80 leading-snug ${prevMInfo.hasMileage ? '' : 'hidden'}">${prevMInfo.hasMileage ? (prevMInfo.adjustment === 0 ? `Matches avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.` : `${prevMInfo.adjustment > 0 ? '+' : '-'}$${Math.abs(prevMInfo.adjustment).toLocaleString()} vs. avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.`) : ''}</p>
-                <div class="flex justify-between"><span class="text-slate-600">Est. Payment (${usedAprVal.toFixed(1).replace(/\.0$/, '')}% APR)</span><strong class="text-slate-900">$${Math.round(prevEst.monthly).toLocaleString()}/mo • $${prevEst.total5Yr.toLocaleString()} (5-yr)</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Est. Payment (${usedAprVal.toFixed(1).replace(/\.0$/, '')}% APR)</span><strong data-prev-payment-out="${v.id}" class="text-slate-900">$${Math.round(prevEst.monthly).toLocaleString()}/mo • $${prevEst.total5Yr.toLocaleString()} (5-yr)</strong></div>
                 <div class="flex justify-between"><span class="text-slate-600">Avg. Routine Maint.</span><strong class="text-slate-900">~$${Math.round(prevEst.maint / 5).toLocaleString()}/yr ($${prevEst.maint.toLocaleString()} / 5 yr)</strong></div>
                 ${(() => {
                   const pf = getVehicleFeatures(v, selPrevYr);
@@ -2645,7 +2654,7 @@ renderVehicles();
                 <div class="text-right shrink-0">
                   <p class="text-[11px] text-slate-500">MSRP (${activeTrim.name}) <span class="line-through">$${activeTrim.msrp.toLocaleString()}</span></p>
                   <p class="text-base font-extrabold text-emerald-700">$${vPrice.toLocaleString()}</p>
-                  <p class="text-[10px] font-semibold text-slate-500">Est. ${stObj.short} Sell</p>
+                  <p class="text-[10px] font-semibold text-slate-500">Est. ${stObj.short} Sell${cardMiLabel}</p>
                 </div>
               </div>
 
@@ -2789,6 +2798,9 @@ renderVehicles();
       document.getElementById('filter-search').value = '';
       document.getElementById('filter-make').value = 'All';
       document.getElementById('filter-year').value = state.filters.year;
+      const fmReset = document.getElementById('filter-mileage');
+      if (fmReset) fmReset.value = state.filters.mileage || '';
+      if (typeof syncFilterMileageInput === 'function') syncFilterMileageInput();
       document.getElementById('filter-budget').value = state.filters.budget;
       document.getElementById('filter-body').value = state.filters.body;
       document.getElementById('filter-powertrain').value = state.filters.powertrain;
@@ -3898,7 +3910,7 @@ renderVehicles();
       const baseUsedPrice = getVehicleLocalSellingPrice(activeCar, usedYear);
       const usedMInfo = calcMileageAdjustment(baseUsedPrice, usedYear, usedMiRaw);
       const usedPrice = usedMInfo.adjustedPrice;
-      const usedMiLabel = usedMInfo.hasCustom ? `${Math.round(usedMInfo.actualMiles / 1000)}k mi` : `Avg ${Math.round(usedMInfo.expectedMiles / 1000)}k mi`;
+      const usedMiLabel = usedMInfo.hasMileage ? `${Math.round(usedMInfo.mileage / 1000)}k mi` : `Avg ${Math.round(usedMInfo.expectedMiles / 1000)}k mi`;
       const down = 5000;
       const newAprInput = document.getElementById('calc-new-apr');
       const usedAprInput = document.getElementById('calc-used-apr');
@@ -3961,7 +3973,7 @@ renderVehicles();
           const rawMi = (state.compareMileage && state.compareMileage[id] !== undefined && state.compareMileage[id] !== '') ? state.compareMileage[id] : (state.cardPrevMileage && state.cardPrevMileage[id] ? state.cardPrevMileage[id] : '');
           const mInfo = yr < 2026 ? calcMileageAdjustment(baseVp, yr, rawMi) : null;
           const vp = mInfo ? mInfo.adjustedPrice : baseVp;
-          const badgeMi = mInfo ? (mInfo.hasCustom ? ` • ${Math.round(mInfo.actualMiles / 1000)}k mi` : ` • Avg ${Math.round(mInfo.expectedMiles / 1000)}k mi`) : '';
+          const badgeMi = mInfo ? (mInfo.hasMileage ? ` • ${Math.round(mInfo.mileage / 1000)}k mi` : ` • Avg ${Math.round(mInfo.expectedMiles / 1000)}k mi`) : '';
           const vType = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
           const vApr = yr >= 2026 ? newApr : usedApr;
           return computeVehicleCostItem({
@@ -3987,7 +3999,7 @@ renderVehicles();
             const vType = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
             const nuBaseP = getVehicleLocalSellingPrice(v, usedYear);
             const nuMInfo = calcMileageAdjustment(nuBaseP, usedYear, usedMiRaw);
-            const nuBadgeMi = nuMInfo.hasCustom ? ` • ${Math.round(nuMInfo.actualMiles / 1000)}k mi` : ` • Avg ${Math.round(nuMInfo.expectedMiles / 1000)}k mi`;
+            const nuBadgeMi = nuMInfo.hasMileage ? ` • ${Math.round(nuMInfo.mileage / 1000)}k mi` : ` • Avg ${Math.round(nuMInfo.expectedMiles / 1000)}k mi`;
             items.push(computeVehicleCostItem({
               title: getVehicleDisplayName(v, usedYear),
               badge: `${usedYear} Used${nuBadgeMi}`,
@@ -4644,10 +4656,35 @@ renderVehicles();
         state.filters.make = e.target.value;
         renderVehicles();
       });
+      function syncFilterMileageInput() {
+        const fmEl = document.getElementById('filter-mileage');
+        if (!fmEl) return;
+        const yr = Number(state.filters.year) || 2026;
+        if (yr >= 2026) {
+          fmEl.disabled = true;
+          fmEl.placeholder = 'New (0 mi)';
+          fmEl.classList.remove('border-amber-300', 'bg-amber-50/40');
+        } else {
+          const avgMi = Math.max(0, 2026 - yr) * 12000;
+          fmEl.disabled = false;
+          fmEl.placeholder = `Avg ~${avgMi.toLocaleString()} mi`;
+          fmEl.classList.add('border-amber-300', 'bg-amber-50/40');
+        }
+      }
       document.getElementById('filter-year').addEventListener('change', (e) => {
         state.filters.year = Number(e.target.value);
+        syncFilterMileageInput();
         renderVehicles();
       });
+      const filterMileageEl = document.getElementById('filter-mileage');
+      if (filterMileageEl) {
+        if (state.filters.mileage) filterMileageEl.value = state.filters.mileage;
+        syncFilterMileageInput();
+        filterMileageEl.addEventListener('input', (e) => {
+          state.filters.mileage = e.target.value;
+          renderVehicles();
+        });
+      }
       document.getElementById('filter-budget').addEventListener('change', (e) => {
         state.filters.budget = e.target.value;
         renderVehicles();
@@ -4863,6 +4900,30 @@ renderVehicles();
         const priceOut = document.querySelector(`[data-prev-price-out="${vid}"]`);
         if (priceOut) {
           priceOut.innerHTML = `$${mInfo.adjustedPrice.toLocaleString()} ${prevSavings > 0 ? `<span class="text-[10px] font-semibold text-emerald-700">(Save ~$${prevSavings.toLocaleString()})</span>` : ''}`;
+        }
+        const payOut = document.querySelector(`[data-prev-payment-out="${vid}"]`);
+        if (payOut) {
+          const stNow = getSelectedState();
+          const stCodeNow = (document.getElementById('calc-state') && document.getElementById('calc-state').value) || stNow.code || 'IN';
+          const gasNow = stNow.gas || 3.45;
+          const vTypeNow = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
+          const usedAprNow = Number(state.usedApr) || 7.5;
+          const estNow = computeVehicleCostItem({
+            title: getVehicleDisplayName(v, selPrevYr),
+            badge: `${selPrevYr} Used`,
+            price: mInfo.adjustedPrice,
+            year: selPrevYr,
+            apr: usedAprNow,
+            down: 5000,
+            term: 60,
+            miles: 12000,
+            baseMpg: v.mpg,
+            gas: gasNow,
+            pType: vTypeNow,
+            stCode: stCodeNow,
+            specs: v
+          });
+          payOut.textContent = `$${Math.round(estNow.monthly).toLocaleString()}/mo • $${estNow.total5Yr.toLocaleString()} (5-yr)`;
         }
         const noteOut = document.querySelector(`[data-prev-mileage-note="${vid}"]`);
         if (noteOut) {
