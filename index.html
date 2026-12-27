@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutoWise v4.8 (2026-12-27) -->
+<!-- AutoWise v4.9 (2026-12-27) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
   <meta name="description" content="Free car-buying tool with no ads or login. Compare 92 cars across all 50 U.S. states, calculate fair prices by mileage, spot dealer junk fees, inspect used cars, and diagnose symptoms &amp; check-engine codes." />
   <link rel="canonical" href="https://beesinthetrap534.github.io/autowise/" />
   <meta name="robots" content="index, follow" />
-  <meta name="app-version" content="v4.8 (2026-12-27)" />
+  <meta name="app-version" content="v4.9 (2026-12-27)" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Paste your Google Search Console verification meta tag right below this line -->
@@ -3011,6 +3011,7 @@ renderVehicles();
                   <p data-card-price-out="${v.id}" class="text-base font-extrabold text-emerald-700">$${vPrice.toLocaleString()}</p>
                   ${cardMiLine}
                   <p class="text-[10px] font-semibold text-slate-500">Est. ${stObj.short} Sell</p>
+                  <p class="text-[10px] font-bold text-slate-700 mt-0.5">Est. OTD <span data-card-otd-out="${v.id}">$${(vPrice + Math.round(vPrice * (stObj.salesTax || 0)) + Math.round((calcStateFees(stCode, vPrice, vType, yr).yr1Reg) || 0)).toLocaleString()}</span></p>
                 </div>
               </div>
 
@@ -5334,6 +5335,15 @@ renderVehicles();
           const mInfo = calcMileageAdjustment(getVehicleLocalSellingPrice(v, yr), yr, effMi);
           const pOut = document.querySelector(`[data-card-price-out="${vid}"]`);
           if (pOut) pOut.textContent = `$${mInfo.adjustedPrice.toLocaleString()}`;
+          const otdOut = document.querySelector(`[data-card-otd-out="${vid}"]`);
+          if (otdOut) {
+            const _stCodeOtd = (document.getElementById('calc-state') && document.getElementById('calc-state').value) || 'IN';
+            const _stOtd = STATE_PROFILES[_stCodeOtd] || STATE_PROFILES.IN;
+            const _vtOtd = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
+            const _feesOtd = calcStateFees(_stCodeOtd, mInfo.adjustedPrice, _vtOtd, yr);
+            const _otdVal = mInfo.adjustedPrice + Math.round(mInfo.adjustedPrice * (_stOtd.salesTax || 0)) + Math.round(_feesOtd.yr1Reg || 0);
+            otdOut.textContent = `$${_otdVal.toLocaleString()}`;
+          }
           if (state.compareIds.includes(vid)) {
             if (!state.compareMileage) state.compareMileage = {};
             state.compareMileage[vid] = effMi;
@@ -6350,7 +6360,7 @@ renderVehicles();
         <a href="https://beesinthetrap534.github.io/autowise/common-obd2-codes-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Top 20 Codes</a>
         <a href="https://beesinthetrap534.github.io/autowise/buy-car-out-of-state-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Out-of-State Guide</a>
       </nav>
-      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v4.8 (2026-12-27)</span>
+      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v4.9 (2026-12-27)</span>
     </div>
   </footer>
 
