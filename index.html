@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutoWise v4.7 (2026-12-27) -->
+<!-- AutoWise v4.8 (2026-12-27) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
   <meta name="description" content="Free car-buying tool with no ads or login. Compare 92 cars across all 50 U.S. states, calculate fair prices by mileage, spot dealer junk fees, inspect used cars, and diagnose symptoms &amp; check-engine codes." />
   <link rel="canonical" href="https://beesinthetrap534.github.io/autowise/" />
   <meta name="robots" content="index, follow" />
-  <meta name="app-version" content="v4.7 (2026-12-27)" />
+  <meta name="app-version" content="v4.8 (2026-12-27)" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Paste your Google Search Console verification meta tag right below this line -->
@@ -457,6 +457,7 @@
 
       <!-- Vehicle Grid -->
       <div id="vehicle-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start"></div>
+      <div id="browse-load-more" class="hidden pt-2 flex flex-wrap items-center justify-center gap-2"></div>
     </section>
 
     <!-- SECTION 2: SYMPTOM TROUBLESHOOTER -->
@@ -1798,6 +1799,7 @@
     const state = {
       activeTab: 'finder',
       finderMode: 'quiz',
+      browseLimit: 12,
       selectedFeatures: [],
       featureYear: 2027,
       quiz: {
@@ -2846,7 +2848,36 @@ renderVehicles();
       const milesVal = 12000;
       const gasVal = 3.25;
 
-      grid.innerHTML = list.map((v, idx) => {
+      const isBrowse = !isQuiz && !isFeatures;
+      const browseLimit = Math.max(12, Number(state.browseLimit) || 12);
+      const visibleList = isBrowse ? list.slice(0, browseLimit) : list;
+      if (isBrowse && countEl) {
+        countEl.textContent = `Showing ${visibleList.length} of ${list.length} (${yr} ${yr === 2027 ? 'New' : 'Est. Used'})`;
+      }
+      const loadMoreEl = document.getElementById('browse-load-more');
+      if (loadMoreEl) {
+        const remaining = list.length - visibleList.length;
+        if (isBrowse && remaining > 0) {
+          loadMoreEl.classList.remove('hidden');
+          loadMoreEl.innerHTML = `
+            <button type="button" id="browse-show-more-btn" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+              Show ${Math.min(12, remaining)} More (${remaining} left)
+            </button>
+            <button type="button" id="browse-show-all-btn" class="px-4 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold transition">
+              Show All (${list.length})
+            </button>
+          `;
+          const smBtn = document.getElementById('browse-show-more-btn');
+          const saBtn = document.getElementById('browse-show-all-btn');
+          if (smBtn) smBtn.addEventListener('click', () => { state.browseLimit = browseLimit + 12; renderVehicles(); });
+          if (saBtn) saBtn.addEventListener('click', () => { state.browseLimit = list.length; renderVehicles(); });
+        } else {
+          loadMoreEl.classList.add('hidden');
+          loadMoreEl.innerHTML = '';
+        }
+      }
+
+      grid.innerHTML = visibleList.map((v, idx) => {
         const matchInfo = isQuiz ? quizMatches[idx] : null;
         const featInfo = isFeatures ? featureMatches[idx] : null;
         const isCompared = state.compareIds.includes(v.id);
@@ -5014,11 +5045,15 @@ renderVehicles();
       });
 
       // Filters
+      let _filterSearchTimer = null;
       document.getElementById('filter-search').addEventListener('input', (e) => {
         state.filters.search = e.target.value;
-        renderVehicles();
+        state.browseLimit = 12;
+        if (_filterSearchTimer) clearTimeout(_filterSearchTimer);
+        _filterSearchTimer = setTimeout(() => renderVehicles(), 150);
       });
       document.getElementById('filter-make').addEventListener('change', (e) => {
+        state.browseLimit = 12;
         state.filters.make = e.target.value;
         renderVehicles();
       });
@@ -5038,6 +5073,7 @@ renderVehicles();
         }
       }
       document.getElementById('filter-year').addEventListener('change', (e) => {
+        state.browseLimit = 12;
         state.filters.year = Number(e.target.value);
         syncFilterMileageInput();
         renderVehicles();
@@ -5052,22 +5088,27 @@ renderVehicles();
         });
       }
       document.getElementById('filter-budget').addEventListener('change', (e) => {
+        state.browseLimit = 12;
         state.filters.budget = e.target.value;
         renderVehicles();
       });
       document.getElementById('filter-body').addEventListener('change', (e) => {
+        state.browseLimit = 12;
         state.filters.body = e.target.value;
         renderVehicles();
       });
       document.getElementById('filter-powertrain').addEventListener('change', (e) => {
+        state.browseLimit = 12;
         state.filters.powertrain = e.target.value;
         renderVehicles();
       });
       document.getElementById('filter-sort').addEventListener('change', (e) => {
+        state.browseLimit = 12;
         state.filters.sort = e.target.value;
         renderVehicles();
       });
       document.getElementById('filter-awd').addEventListener('change', (e) => {
+        state.browseLimit = 12;
         state.filters.awd = e.target.checked;
         renderVehicles();
       });
@@ -6309,7 +6350,7 @@ renderVehicles();
         <a href="https://beesinthetrap534.github.io/autowise/common-obd2-codes-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Top 20 Codes</a>
         <a href="https://beesinthetrap534.github.io/autowise/buy-car-out-of-state-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Out-of-State Guide</a>
       </nav>
-      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v4.7 (2026-12-27)</span>
+      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v4.8 (2026-12-27)</span>
     </div>
   </footer>
 
