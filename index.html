@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutoWise v4.4 (2026-12-27) -->
+<!-- AutoWise v4.5 (2026-12-27) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
   <meta name="description" content="Free car-buying tool with no ads or login. Compare 92 cars across all 50 U.S. states, calculate fair prices by mileage, spot dealer junk fees, inspect used cars, and diagnose symptoms &amp; check-engine codes." />
   <link rel="canonical" href="https://beesinthetrap534.github.io/autowise/" />
   <meta name="robots" content="index, follow" />
-  <meta name="app-version" content="v4.4 (2026-12-27)" />
+  <meta name="app-version" content="v4.5 (2026-12-27)" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Paste your Google Search Console verification meta tag right below this line -->
@@ -2828,6 +2828,9 @@ renderVehicles();
         const isCompared = state.compareIds.includes(v.id);
         const isExpanded = !!state.expandedFinderIds[v.id];
         const vLinks = getVehicleLinks(v, yr);
+        const _oosHomeEl = document.getElementById('calc-state');
+        const _oosHomeCode = (_oosHomeEl && _oosHomeEl.value && STATE_PROFILES[_oosHomeEl.value]) ? _oosHomeEl.value : 'IN';
+        const _oosProfile = STATE_PROFILES[_oosHomeCode] || STATE_PROFILES.IN;
         const activeTrim = getActiveTrim(v);
         const activeTrimIdx = state.selectedTrims[v.id] || 0;
         const baseCardPrice = getVehicleLocalSellingPrice(v, yr);
@@ -3068,6 +3071,10 @@ renderVehicles();
                 <a href="${vLinks.carmaxUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 py-1.5 rounded-lg bg-white hover:bg-blue-600 hover:text-white text-blue-700 border border-blue-200 transition">CarMax ↗</a>
                 <a href="${vLinks.kbbUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 py-1.5 rounded-lg bg-white hover:bg-blue-600 hover:text-white text-blue-700 border border-blue-200 transition">KBB ↗</a>
               </div>
+              <a href="buy-car-out-of-state-guide.html?home=${encodeURIComponent(_oosHomeCode)}&homeOtd=${Math.round(vPrice * (1 + (_oosProfile.salesTax || 0)) + (_oosProfile.titleFee || 0) + (_oosProfile.baseReg || 0))}&car=${encodeURIComponent(getVehicleDisplayName(v, yr))}" class="mt-2 w-full inline-flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-[11px] font-bold transition">
+                <span>${(_oosProfile.marketMult > 1.0 || _oosProfile.salesTax >= 0.065) ? 'Tip: Check buying out of state' : 'Compare out-of-state cost'}</span>
+                <span class="text-amber-700">Calculator &rarr;</span>
+              </a>
             </div>
 
             <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
@@ -6275,8 +6282,9 @@ renderVehicles();
         <a href="https://beesinthetrap534.github.io/autowise/used-car-inspection-checklist.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Inspection Checklist</a>
         <a href="https://beesinthetrap534.github.io/autowise/state-car-tax-fees.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">State Tax &amp; Fees</a>
         <a href="https://beesinthetrap534.github.io/autowise/common-obd2-codes-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Top 20 Codes</a>
+        <a href="https://beesinthetrap534.github.io/autowise/buy-car-out-of-state-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Out-of-State Guide</a>
       </nav>
-      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v4.4 (2026-12-27)</span>
+      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v4.5 (2026-12-27)</span>
     </div>
   </footer>
 
