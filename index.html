@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutoWise v4.5 (2026-12-27) -->
+<!-- AutoWise v4.6 (2026-12-27) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
   <meta name="description" content="Free car-buying tool with no ads or login. Compare 92 cars across all 50 U.S. states, calculate fair prices by mileage, spot dealer junk fees, inspect used cars, and diagnose symptoms &amp; check-engine codes." />
   <link rel="canonical" href="https://beesinthetrap534.github.io/autowise/" />
   <meta name="robots" content="index, follow" />
-  <meta name="app-version" content="v4.5 (2026-12-27)" />
+  <meta name="app-version" content="v4.6 (2026-12-27)" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Paste your Google Search Console verification meta tag right below this line -->
@@ -4801,6 +4801,7 @@ renderVehicles();
       const num = (id) => Math.max(0, Number(document.getElementById(id)?.value) || 0);
 
       const st = getSelectedState();
+      const stCode = (document.getElementById('calc-state') && document.getElementById('calc-state').value) || 'IN';
       const quotedPrice = num('deal-price');
       const docFee = num('deal-doc-fee');
       const tradeVal = num('deal-trade-val');
@@ -4970,7 +4971,7 @@ renderVehicles();
       populateCalcSelect();
       try { renderFeatureChips(); } catch (e) { console.error(e); }
       renderVehicles();
-      renderTroubleshooter();
+      try { renderTroubleshooter(); } catch (e) { console.error(e); }
       try {
         const savedByCar = localStorage.getItem('autowise_checklist_by_car');
         if (savedByCar) state.checkedByCar = JSON.parse(savedByCar) || {};
@@ -4978,7 +4979,7 @@ renderVehicles();
       try { populateChecklistCars(); } catch (e) { console.error(e); }
       try { populateChecklistYears(null); } catch (e) { console.error(e); }
       try { populateDealCars(); } catch (e) { console.error(e); }
-      renderDealChecker();
+      try { renderDealChecker(); } catch (e) { console.error(e); }
       try { renderChecklist(); } catch (e) { console.error(e); }
       if (typeof lucide !== 'undefined' && lucide && typeof lucide.createIcons === 'function') { try { lucide.createIcons(); } catch (e) {} }
 
@@ -6284,7 +6285,7 @@ renderVehicles();
         <a href="https://beesinthetrap534.github.io/autowise/common-obd2-codes-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Top 20 Codes</a>
         <a href="https://beesinthetrap534.github.io/autowise/buy-car-out-of-state-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Out-of-State Guide</a>
       </nav>
-      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v4.5 (2026-12-27)</span>
+      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v4.6 (2026-12-27)</span>
     </div>
   </footer>
 
