@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutoWise v16.4 (2026-12-30) -->
+<!-- AutoWise v16.5 (2026-12-30) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
   <meta name="description" content="Free car-buying tool with no ads or login. Compare 920+ cars across 74 makes and all 50 U.S. states, calculate fair prices by mileage, spot dealer junk fees, inspect used cars, and diagnose symptoms &amp; check-engine codes." />
   <link rel="canonical" href="https://beesinthetrap534.github.io/autowise/" />
   <meta name="robots" content="index, follow" />
-  <meta name="app-version" content="v16.4 (2026-12-30)" />
+  <meta name="app-version" content="v16.5 (2026-12-30)" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Paste your Google Search Console verification meta tag right below this line -->
@@ -528,8 +528,8 @@
           <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Ready to decide how you want to buy?</h3>
           <p class="text-xs text-slate-600">Compare buying locally in your state vs. buying out of state (including travel or shipping) for your shortlisted cars.</p>
         </div>
-        <button type="button" data-jump="buypath" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition shadow-sm shrink-0">
-          Step 2: In-State vs. Out-of-State &rarr;
+        <button type="button" data-next-step="buypath" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition shadow-sm shrink-0">
+          Next Step: In-State vs. Out-of-State &rarr;
         </button>
       </div>
     </section>
@@ -632,7 +632,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
           <button type="button" data-jump="finder" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 transition">&larr; Step 1: Search &amp; Compare</button>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" data-jump="calculator" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">Next: Step 3 — 5-Year Cost &rarr;</button>
+            <button type="button" data-next-step="calculator" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">Next Step: 5-Year Cost &rarr;</button>
             <button type="button" data-jump="checklist" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">Step 4: Inspection</button>
             <button type="button" data-jump="deal" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">Step 5: Check Quote</button>
           </div>
@@ -824,6 +824,7 @@
 
     <!-- SECTION 3: COST & PAYMENT CALCULATOR -->
     <section id="panel-calculator" class="hidden space-y-6">
+      <div id="journey-banner-calculator" class="hidden print:hidden rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
       <!-- Tab Guide: calculator -->
       <div class="print:hidden rounded-2xl border border-blue-200 bg-blue-50/70 overflow-hidden shadow-sm">
         <button type="button" data-tab-guide-toggle="calculator" aria-expanded="false" class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-100/60 transition">
@@ -1017,10 +1018,21 @@
           </div>
         </div>
       </div>
+      <!-- Step 3 -> Step 4 Navigation -->
+      <div class="print:hidden rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50/80 via-white to-slate-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-2">
+          <button type="button" data-jump="buypath" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">&larr; Back: Step 2</button>
+          <span class="text-xs text-slate-600 hidden sm:inline">Your car, year, mileage &amp; buying path will auto-fill Step 4.</span>
+        </div>
+        <button type="button" data-next-step="checklist" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition shadow-sm shrink-0">
+          Next Step: Inspect &amp; Verify &rarr;
+        </button>
+      </div>
     </section>
 
     <!-- SECTION 4: INSPECTION & MAINTENANCE CHECKLIST -->
     <section id="panel-checklist" class="hidden space-y-6">
+      <div id="journey-banner-checklist" class="hidden print:hidden rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
       <!-- Tab Guide: checklist -->
       <div class="print:hidden rounded-2xl border border-blue-200 bg-blue-50/70 overflow-hidden shadow-sm">
         <button type="button" data-tab-guide-toggle="checklist" aria-expanded="false" class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-100/60 transition">
@@ -1109,10 +1121,21 @@
 
         <div id="checklist-items" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
+      <!-- Step 4 -> Step 5 Navigation -->
+      <div class="print:hidden rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50/80 via-white to-emerald-50/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-2">
+          <button type="button" data-jump="calculator" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">&larr; Back: Step 3</button>
+          <span class="text-xs text-slate-600 hidden sm:inline">Your car, year, trim, mileage &amp; est. price will auto-fill Step 5.</span>
+        </div>
+        <button type="button" data-next-step="deal" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition shadow-sm shrink-0">
+          Next Step: Check Dealer Quote &rarr;
+        </button>
+      </div>
     </section>
 
     <!-- SECTION 5: OUT-THE-DOOR DEAL CHECKER -->
     <section id="panel-deal" class="hidden space-y-6">
+      <div id="journey-banner-deal" class="hidden print:hidden rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
       <!-- Tab Guide: deal -->
       <div class="print:hidden rounded-2xl border border-blue-200 bg-blue-50/70 overflow-hidden shadow-sm">
         <button type="button" data-tab-guide-toggle="deal" aria-expanded="false" class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-100/60 transition">
@@ -1310,6 +1333,14 @@
           </div>
         </div>
       </div>
+      <!-- Step 5 Footer Navigation -->
+      <div class="print:hidden rounded-2xl border border-slate-200 bg-white p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <button type="button" data-jump="checklist" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 transition">&larr; Back: Step 4</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-next-step="recalls" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-xs font-bold text-amber-950 transition">Verify Recalls &amp; VIN &rarr;</button>
+          <button type="button" data-jump="finder" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Start New Car Search</button>
+        </div>
+      </div>
     </section>
 
     <!-- SECTION 6: LIVE NHTSA RECALLS, SAFETY & VIN LOOKUP -->
@@ -1388,7 +1419,7 @@
     </div>
     <div class="flex items-center gap-2 shrink-0">
       <button type="button" id="clear-compare-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">Clear</button>
-      <button type="button" data-jump="buypath" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">Step 2: How to Buy &rarr;</button>
+      <button type="button" data-next-step="buypath" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">Next Step &rarr;</button>
       <button type="button" id="open-compare-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">Compare Now</button>
     </div>
   </div>
@@ -2671,7 +2702,188 @@
     }
 
     // Navigation Tabs
-    function renderBuyPath() {
+    function getActiveJourneyContext() {
+      const fromTab = state.activeTab || 'finder';
+      if (fromTab === 'calculator') {
+        const presetSel = document.getElementById('calc-preset-car');
+        if (presetSel && presetSel.value && VEHICLES.some(x => x.id === presetSel.value)) {
+          state.journeyCarId = presetSel.value;
+        }
+        const calcMi = document.getElementById('calc-used-mileage');
+        if (calcMi && calcMi.value !== '') state.journeyMileage = calcMi.value;
+      } else if (fromTab === 'checklist') {
+        const chkCar = document.getElementById('checklist-car-select');
+        const chkYr = document.getElementById('checklist-year-select');
+        if (chkCar && chkCar.value && chkCar.value !== 'basic') state.journeyCarId = chkCar.value;
+        if (chkYr && chkYr.value) state.journeyYear = Number(chkYr.value);
+      } else if (fromTab === 'deal') {
+        const dCar = document.getElementById('deal-ref-car');
+        const dYr = document.getElementById('deal-ref-year');
+        const dTrim = document.getElementById('deal-ref-trim');
+        const dMi = document.getElementById('deal-ref-mileage');
+        if (dCar && dCar.value) state.journeyCarId = dCar.value;
+        if (dYr && dYr.value) state.journeyYear = Number(dYr.value);
+        if (dTrim && dTrim.value !== '' && state.journeyCarId) state.selectedTrims[state.journeyCarId] = Number(dTrim.value) || 0;
+        if (dMi && dMi.value !== '') state.journeyMileage = dMi.value;
+      }
+
+      let carId = state.journeyCarId;
+      if (!carId || !VEHICLES.some(x => x.id === carId)) {
+        if (state.compareIds && state.compareIds.length > 0) {
+          carId = state.compareIds[0];
+        } else {
+          const firstVisibleCard = document.querySelector('#vehicle-grid [data-card-id]');
+          carId = (firstVisibleCard && firstVisibleCard.dataset.cardId) || (VEHICLES[0] && VEHICLES[0].id);
+        }
+      }
+      const v = VEHICLES.find(x => x.id === carId) || VEHICLES[0];
+      carId = v.id;
+      state.journeyCarId = carId;
+
+      let yr = state.journeyYear;
+      if (!yr) {
+        if (state.compareYears && state.compareYears[carId]) yr = state.compareYears[carId];
+        else if (state.expandedPrevYears && state.expandedPrevYears[carId] && state.cardPrevYear && state.cardPrevYear[carId]) yr = state.cardPrevYear[carId];
+        else yr = state.filters.year || 2027;
+      }
+      if (v.status === 'discontinued') yr = Math.min(yr, v.lastYear || 2026);
+      const debutYr = getVehicleDebutYear(v);
+      yr = Math.max(debutYr, Math.min(2027, Number(yr) || 2027));
+      state.journeyYear = yr;
+
+      const trimIdx = state.selectedTrims[carId] || 0;
+      const trimObj = (v.trims && v.trims[trimIdx]) ? v.trims[trimIdx] : getActiveTrim(v);
+
+      let mileage = state.journeyMileage;
+      if (mileage === undefined || mileage === null || mileage === '') {
+        mileage = (state.cardPrevMileage && state.cardPrevMileage[carId]) || (state.cardMileage && state.cardMileage[carId]) || (state.compareMileage && state.compareMileage[carId]) || (state.filters && state.filters.mileage) || '';
+      }
+      state.journeyMileage = mileage;
+
+      const stObj = getSelectedState();
+      const stCode = (document.getElementById('calc-state') && document.getElementById('calc-state').value) || stObj.code || 'IN';
+      const vType = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
+      const baseLocalSell = getVehicleLocalSellingPrice(v, yr, trimIdx);
+      const localMInfo = calcMileageAdjustment(baseLocalSell, yr, mileage);
+      const localSell = localMInfo.adjustedPrice;
+      const localOtd = localSell + Math.round(localSell * (stObj.salesTax || 0)) + Math.round((calcStateFees(stCode, localSell, vType, yr).yr1Reg) || 0);
+
+      const ext = getStatePriceExtremes(v, yr, trimIdx);
+      let lowStateName = (ext && ext.low) ? ext.low.name : stObj.name;
+      let lowSell = (ext && ext.low) ? ext.low.sellingPrice : localSell;
+      let lowOtd = (ext && ext.low) ? ext.low.otd : localOtd;
+      if (mileage !== '' && yr < 2027 && ext && ext.low) {
+        const lm = calcMileageAdjustment(lowSell, yr, mileage);
+        if (lm.hasMileage) {
+          lowSell = lm.adjustedPrice;
+          const lst = STATE_PROFILES[ext.low.code];
+          const lfees = calcStateFees(ext.low.code, lowSell, vType, yr);
+          lowOtd = lowSell + Math.round(lowSell * ((lst && lst.salesTax) || 0)) + Math.round((lfees && lfees.yr1Reg) || 0);
+        }
+      }
+
+      const buyMode = state.buyMode || 'instate';
+      const logSel = document.getElementById('buypath-logistics-cost');
+      const logisticsCost = logSel ? Number(logSel.value) : 1100;
+      const activeSell = buyMode === 'outstate' ? lowSell : localSell;
+
+      return {
+        v, carId, yr, trimIdx, trimName: trimObj ? trimObj.name : '',
+        mileage, stCode, stObj, localSell, localOtd,
+        lowStateName, lowSell, lowOtd, buyMode, logisticsCost, activeSell
+      };
+    }
+
+    function syncJourneyToStep(targetStep, showBannerToast) {
+      const ctx = getActiveJourneyContext();
+      const carLabel = `${getVehicleDisplayName(ctx.v, ctx.yr)}${ctx.trimName ? ' (' + ctx.trimName + ')' : ''}`;
+      const pathLabel = ctx.buyMode === 'outstate'
+        ? `Out-of-State (${ctx.lowStateName} • +$${ctx.logisticsCost.toLocaleString()} travel/ship)`
+        : `In-State (${ctx.stObj.name})`;
+      const miLabel = ctx.mileage !== '' ? ` • ${Number(ctx.mileage).toLocaleString()} mi` : '';
+
+      if (targetStep === 'buypath') {
+        switchTab('buypath');
+        if (showBannerToast) showToast(`Step 2 loaded with ${getVehicleDisplayName(ctx.v, ctx.yr)}`);
+        return;
+      }
+
+      if (targetStep === 'calculator') {
+        if (!state.compareIds.includes(ctx.carId)) {
+          if (state.compareIds.length < 4) state.compareIds.unshift(ctx.carId);
+          else state.compareIds[0] = ctx.carId;
+        }
+        state.compareYears[ctx.carId] = ctx.yr;
+        state.selectedTrims[ctx.carId] = ctx.trimIdx;
+        if (!state.compareMileage) state.compareMileage = {};
+        if (ctx.mileage !== '') state.compareMileage[ctx.carId] = ctx.mileage;
+        const presetSel = document.getElementById('calc-preset-car');
+        if (presetSel && Array.from(presetSel.options).some(o => o.value === ctx.carId)) presetSel.value = ctx.carId;
+        const calcMi = document.getElementById('calc-used-mileage');
+        if (calcMi && ctx.mileage !== '') calcMi.value = ctx.mileage;
+        updateCompareBar();
+        switchTab('calculator');
+        const bEl = document.getElementById('journey-banner-calculator');
+        if (bEl) {
+          bEl.classList.remove('hidden');
+          bEl.innerHTML = `<span class="font-semibold text-blue-950"><strong>Auto-filled from Step 2:</strong> ${carLabel}${miLabel} &bull; ${pathLabel}</span><span class="font-bold text-blue-700">Est. Sell $${ctx.activeSell.toLocaleString()}</span>`;
+        }
+        if (showBannerToast) showToast(`Step 3 auto-filled with ${getVehicleDisplayName(ctx.v, ctx.yr)}`);
+        return;
+      }
+
+      if (targetStep === 'checklist') {
+        const chkSel = document.getElementById('checklist-car-select');
+        if (chkSel && Array.from(chkSel.options).some(o => o.value === ctx.carId)) {
+          chkSel.value = ctx.carId;
+          state.checkCarId = ctx.carId;
+          populateChecklistYears(ctx.v);
+          const chkYr = document.getElementById('checklist-year-select');
+          if (chkYr && Array.from(chkYr.options).some(o => Number(o.value) === ctx.yr)) {
+            chkYr.value = String(ctx.yr);
+            state.checkCarYear = ctx.yr;
+          }
+          renderChecklist();
+        }
+        switchTab('checklist');
+        const bEl = document.getElementById('journey-banner-checklist');
+        if (bEl) {
+          bEl.classList.remove('hidden');
+          const tip = ctx.buyMode === 'outstate' ? 'Tip: Book a remote pre-purchase inspection (PPI) before wiring any deposit.' : 'Tip: Bring this checklist to your local test drive & mechanic check.';
+          bEl.innerHTML = `<span class="font-semibold text-blue-950"><strong>Auto-filled from Step 3:</strong> ${carLabel}${miLabel} &bull; ${pathLabel}</span><span class="text-blue-800">${tip}</span>`;
+        }
+        if (showBannerToast) showToast(`Step 4 checklist auto-filled for ${getVehicleDisplayName(ctx.v, ctx.yr)}`);
+        return;
+      }
+
+      if (targetStep === 'deal') {
+        const dCar = document.getElementById('deal-ref-car');
+        if (dCar && Array.from(dCar.options).some(o => o.value === ctx.carId)) {
+          dCar.value = ctx.carId;
+          populateDealYearAndTrim(ctx.v, false);
+          const dYr = document.getElementById('deal-ref-year');
+          if (dYr && Array.from(dYr.options).some(o => Number(o.value) === ctx.yr)) dYr.value = String(ctx.yr);
+          const dTrim = document.getElementById('deal-ref-trim');
+          if (dTrim && Array.from(dTrim.options).some(o => Number(o.value) === ctx.trimIdx)) dTrim.value = String(ctx.trimIdx);
+          const dMi = document.getElementById('deal-ref-mileage');
+          if (dMi) dMi.value = ctx.mileage !== '' ? String(ctx.mileage) : '';
+          const dPrice = document.getElementById('deal-price');
+          if (dPrice) dPrice.value = String(ctx.activeSell);
+        }
+        switchTab('deal');
+        const bEl = document.getElementById('journey-banner-deal');
+        if (bEl) {
+          bEl.classList.remove('hidden');
+          bEl.innerHTML = `<span class="font-semibold text-blue-950"><strong>Auto-filled from Step 4:</strong> ${carLabel}${miLabel} &bull; ${pathLabel}</span><span class="font-bold text-emerald-800">Pre-filled Price: $${ctx.activeSell.toLocaleString()}</span>`;
+        }
+        if (showBannerToast) showToast(`Step 5 quote checker auto-filled for ${getVehicleDisplayName(ctx.v, ctx.yr)}`);
+        return;
+      }
+
+      switchTab(targetStep);
+    }
+
+        function renderBuyPath() {
       const stObj = getSelectedState();
       const stCode = (document.getElementById('calc-state') && document.getElementById('calc-state').value) || stObj.code || 'IN';
       const homeLabel = document.getElementById('buypath-home-state-label');
@@ -2743,8 +2955,11 @@
       let targetCars = (state.compareIds || []).map(id => VEHICLES.find(x => x.id === id)).filter(Boolean);
       const isPinned = targetCars.length > 0;
       if (!isPinned) {
-        targetCars = VEHICLES.slice(0, 4);
+        const visibleIds = Array.from(document.querySelectorAll('#vehicle-grid [data-card-id]')).slice(0, 4).map(el => el.dataset.cardId);
+        targetCars = visibleIds.map(id => VEHICLES.find(x => x.id === id)).filter(Boolean);
+        if (!targetCars.length) targetCars = VEHICLES.slice(0, 4);
       }
+      if (!state.journeyCarId && targetCars[0]) state.journeyCarId = targetCars[0].id;
 
       const cardsHtml = targetCars.map(v => {
         const carYr = (state.compareYears && state.compareYears[v.id]) ? state.compareYears[v.id] : (v.status === 'discontinued' ? Math.min(yr, v.lastYear || 2026) : yr);
@@ -2763,7 +2978,10 @@
           <div class="flex items-start justify-between gap-2">
             <div>
               <p class="text-xs font-extrabold text-slate-900">${getVehicleDisplayName(v, carYr)}</p>
-              <p class="text-[10px] text-slate-500">${isPinned ? 'Pinned Shortlist Car' : 'Sample Car (Pin cars in Step 1 to see yours here)'}</p>
+              <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                <p class="text-[10px] text-slate-500">${isPinned ? 'Pinned Shortlist Car' : 'Top Match from Step 1'}</p>
+                <button type="button" data-select-journey-car="${v.id}" class="px-1.5 py-0.5 rounded text-[10px] font-bold transition ${state.journeyCarId === v.id ? 'bg-blue-600 text-white' : 'bg-slate-100 hover:bg-blue-100 text-slate-700'}">${state.journeyCarId === v.id ? 'Active for Next Step ✓' : 'Use for Next Step'}</button>
+              </div>
             </div>
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold ${worthIt ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">${worthIt ? `Out-of-State Saves ~$${netSave.toLocaleString()}` : 'Better In-State'}</span>
           </div>
@@ -2788,9 +3006,24 @@
     function switchTab(tabId) {
       state.activeTab = tabId;
       document.addEventListener('click', (e) => {
+        const nextStepBtn = e.target.closest('[data-next-step]');
+        if (nextStepBtn) {
+          syncJourneyToStep(nextStepBtn.dataset.nextStep, true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const selJourneyCar = e.target.closest('[data-select-journey-car]');
+        if (selJourneyCar) {
+          state.journeyCarId = selJourneyCar.dataset.selectJourneyCar;
+          renderBuyPath();
+          showToast('Active car updated for next steps');
+          return;
+        }
         const stepBtn = e.target.closest('[data-journey-step]');
         if (stepBtn) {
-          switchTab(stepBtn.dataset.journeyStep);
+          const dest = stepBtn.dataset.journeyStep;
+          if (dest === 'finder') switchTab('finder');
+          else syncJourneyToStep(dest, false);
           return;
         }
         const anyJump = e.target.closest('[data-jump]');
@@ -7837,7 +8070,7 @@
         <a href="https://beesinthetrap534.github.io/autowise/common-obd2-codes-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Top 20 Codes</a>
         <a href="https://beesinthetrap534.github.io/autowise/buy-car-out-of-state-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Out-of-State Guide</a>
       </nav>
-      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v16.4 (2026-12-30)</span>
+      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v16.5 (2026-12-30)</span>
     </div>
   </footer>
 
