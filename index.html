@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutoWise v15.4 (2026-12-30) -->
+<!-- AutoWise v15.8 (2026-12-30) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
   <meta name="description" content="Free car-buying tool with no ads or login. Compare 920+ cars across 74 makes and all 50 U.S. states, calculate fair prices by mileage, spot dealer junk fees, inspect used cars, and diagnose symptoms &amp; check-engine codes." />
   <link rel="canonical" href="https://beesinthetrap534.github.io/autowise/" />
   <meta name="robots" content="index, follow" />
-  <meta name="app-version" content="v15.4 (2026-12-30)" />
+  <meta name="app-version" content="v15.8 (2026-12-30)" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Paste your Google Search Console verification meta tag right below this line -->
@@ -354,6 +354,10 @@
               </select>
               <button type="button" id="features-clear-btn" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">Clear All</button>
             </div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <input id="features-filter-input" type="search" aria-label="Filter features" placeholder="Filter 60 features (e.g. manual, V8, diesel, hands-free, convertible, massage, used)..." class="flex-1 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+            <span id="features-catalog-count" class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">60 searchable features</span>
           </div>
           <div id="features-chip-groups" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
           <div id="features-match-banner" class="text-xs bg-blue-50/70 border border-blue-100 rounded-lg px-3 py-2 font-medium text-blue-950">
@@ -3268,43 +3272,83 @@
     }
 
     const FEATURE_CATALOG = [
-      // Capability & Drivetrain
+      // Capability & Drivetrain (12)
       { id: 'awd', label: 'AWD / 4WD', group: 'Capability & Drivetrain' },
       { id: 'offroad', label: 'Off-Road Ready', group: 'Capability & Drivetrain' },
       { id: 'towing', label: 'Strong Towing', group: 'Capability & Drivetrain' },
+      { id: 'heavy_duty', label: 'Heavy-Duty / 10k+ lb Tow', group: 'Capability & Drivetrain' },
       { id: 'highhp', label: '250+ Horsepower', group: 'Capability & Drivetrain' },
+      { id: 'hp400', label: '400+ HP Performance', group: 'Capability & Drivetrain' },
       { id: 'pickup_bed', label: 'Truck Bed / Hauling', group: 'Capability & Drivetrain' },
-      // Space & Seating
-      { id: 'three_row', label: '3-Row Seating (6–8)', group: 'Space & Seating' },
-      { id: 'suv_cargo', label: 'SUV / Hatch Cargo', group: 'Space & Seating' },
-      { id: 'compact_easy', label: 'Easy to Park / Compact', group: 'Space & Seating' },
-      { id: 'sliding_doors', label: 'Minivan / Sliding Doors', group: 'Space & Seating' },
-      // Efficiency & Powertrain
+      { id: 'manual_trans', label: 'Manual Transmission', group: 'Capability & Drivetrain' },
+      { id: 'rwd_sport', label: 'Rear-Wheel Drive (RWD)', group: 'Capability & Drivetrain' },
+      { id: 'v8_engine', label: 'V8 / V10 / V12 Engine', group: 'Capability & Drivetrain' },
+      { id: 'locking_diff', label: 'Locking Diffs / Trail 4x4', group: 'Capability & Drivetrain' },
+      { id: 'air_suspension', label: 'Air / Adaptive Suspension', group: 'Capability & Drivetrain' },
+
+      // Space, Body & Seating (10)
+      { id: 'three_row', label: '3-Row Seating (6–8)', group: 'Space, Body & Seating' },
+      { id: 'suv_cargo', label: 'SUV / Hatch Cargo', group: 'Space, Body & Seating' },
+      { id: 'compact_easy', label: 'Easy to Park / Compact', group: 'Space, Body & Seating' },
+      { id: 'sliding_doors', label: 'Minivan / Sliding Doors', group: 'Space, Body & Seating' },
+      { id: 'convertible', label: 'Convertible / Open-Top', group: 'Space, Body & Seating' },
+      { id: 'wagon_estate', label: 'Wagon / Shooting Brake', group: 'Space, Body & Seating' },
+      { id: 'coupe_sports', label: '2-Door Coupe / Sports Car', group: 'Space, Body & Seating' },
+      { id: 'sedan_classic', label: '4-Door Sedan', group: 'Space, Body & Seating' },
+      { id: 'crew_cab', label: 'Full-Size Pickup Truck', group: 'Space, Body & Seating' },
+      { id: 'midsize_pickup', label: 'Midsize / Compact Pickup', group: 'Space, Body & Seating' },
+
+      // Efficiency & Powertrain (10)
       { id: 'hybrid', label: 'Hybrid / PHEV', group: 'Efficiency & Powertrain' },
+      { id: 'phev', label: 'Plug-In Hybrid (PHEV/EREV)', group: 'Efficiency & Powertrain' },
       { id: 'ev', label: 'All-Electric (EV)', group: 'Efficiency & Powertrain' },
+      { id: 'ev_300mi', label: '300+ Mile EV Range', group: 'Efficiency & Powertrain' },
+      { id: 'fast_charge_800v', label: 'Ultra-Fast 800V Charging', group: 'Efficiency & Powertrain' },
+      { id: 'nacs', label: 'Tesla NACS / Supercharger', group: 'Efficiency & Powertrain' },
       { id: 'mpg30', label: '30+ MPG Combined', group: 'Efficiency & Powertrain' },
       { id: 'mpg40', label: '40+ MPG / High-Eff EV', group: 'Efficiency & Powertrain' },
-      { id: 'nacs', label: 'Tesla NACS / Supercharger', group: 'Efficiency & Powertrain' },
-      // Value, Warranty & Tech
-      { id: 'under30k', label: 'Under $30,000', group: 'Value, Warranty & Tech' },
-      { id: 'under40k', label: 'Under $40,000', group: 'Value, Warranty & Tech' },
-      { id: 'warranty_long', label: '10-Yr Powertrain Warranty', group: 'Value, Warranty & Tech' },
-      { id: 'luxury', label: 'Luxury / Premium Cabin', group: 'Value, Warranty & Tech' },
-      { id: 'safety_tech', label: 'Advanced Driver Assist', group: 'Value, Warranty & Tech' },
-      { id: 'high_score', label: 'AutoWise Top Rated (90+)', group: 'Value, Warranty & Tech' },
-      // Comfort, Audio & Cabin
+      { id: 'diesel', label: 'Diesel / Turbodiesel', group: 'Efficiency & Powertrain' },
+      { id: 'pure_gas', label: 'Pure Gas (No Hybrid/EV)', group: 'Efficiency & Powertrain' },
+
+      // Value, Warranty & Status (10)
+      { id: 'under25k', label: 'Budget Under $25,000', group: 'Value, Warranty & Status' },
+      { id: 'under30k', label: 'Under $30,000', group: 'Value, Warranty & Status' },
+      { id: 'under40k', label: 'Under $40,000', group: 'Value, Warranty & Status' },
+      { id: 'family_value', label: 'Best Family Value (<$45k)', group: 'Value, Warranty & Status' },
+      { id: 'warranty_long', label: '10-Yr Powertrain Warranty', group: 'Value, Warranty & Status' },
+      { id: 'luxury', label: 'Luxury / Premium Brand', group: 'Value, Warranty & Status' },
+      { id: 'exotic_halo', label: 'Exotic / Collector ($150k+)', group: 'Value, Warranty & Status' },
+      { id: 'high_score', label: 'AutoWise Top Rated (90+)', group: 'Value, Warranty & Status' },
+      { id: 'current_new', label: 'Current 2026–2027 Lineup', group: 'Value, Warranty & Status' },
+      { id: 'used_discontinued', label: 'Discontinued / Used Classic', group: 'Value, Warranty & Status' },
+
+      // Comfort, Audio & Cabin (11)
       { id: 'carplay', label: 'Apple CarPlay / Android Auto', group: 'Comfort, Audio & Cabin' },
       { id: 'heated_seats', label: 'Heated Seats', group: 'Comfort, Audio & Cabin' },
       { id: 'ventilated_seats', label: 'Ventilated / Cooled Seats', group: 'Comfort, Audio & Cabin' },
       { id: 'heated_wheel', label: 'Heated Steering Wheel', group: 'Comfort, Audio & Cabin' },
+      { id: 'leather_cabin', label: 'Leather / Premium Cabin', group: 'Comfort, Audio & Cabin' },
       { id: 'sunroof', label: 'Sunroof / Panoramic Roof', group: 'Comfort, Audio & Cabin' },
       { id: 'premium_audio', label: 'Premium Audio (Bose/JBL/B&O)', group: 'Comfort, Audio & Cabin' },
-      { id: 'camera_360', label: '360° / Surround Camera', group: 'Comfort, Audio & Cabin' },
-      { id: 'wireless_charge', label: 'Wireless Phone Charging', group: 'Comfort, Audio & Cabin' }
+      { id: 'wireless_charge', label: 'Wireless Phone Charging', group: 'Comfort, Audio & Cabin' },
+      { id: 'remote_start', label: 'Remote Start / App Start', group: 'Comfort, Audio & Cabin' },
+      { id: 'power_liftgate', label: 'Power Liftgate / Tailgate', group: 'Comfort, Audio & Cabin' },
+      { id: 'massage_seats', label: 'Massage / Executive Seats', group: 'Comfort, Audio & Cabin' },
+
+      // Safety & Driver Tech (7)
+      { id: 'safety_tech', label: 'Advanced Driver Assist', group: 'Safety & Driver Tech' },
+      { id: 'hands_free', label: 'Hands-Free Highway Drive', group: 'Safety & Driver Tech' },
+      { id: 'camera_360', label: '360° / Surround Camera', group: 'Safety & Driver Tech' },
+      { id: 'blind_spot', label: 'Blind-Spot Monitoring', group: 'Safety & Driver Tech' },
+      { id: 'adaptive_cruise', label: 'Adaptive Cruise Control', group: 'Safety & Driver Tech' },
+      { id: 'hud_display', label: 'Head-Up Display (HUD)', group: 'Safety & Driver Tech' },
+      { id: 'digital_dash', label: 'Digital Cockpit / Big Screen', group: 'Safety & Driver Tech' }
     ];
 
     const FEATURE_BY_ID = Object.fromEntries(FEATURE_CATALOG.map(f => [f.id, f]));
     const MAX_FEATURES = 12;
+    const LUXURY_MAKES = ['Lexus','BMW','Audi','Mercedes-Benz','Volvo','Acura','Genesis','Cadillac','Lincoln','Infiniti','Rivian','Tesla','Porsche','Land Rover','Jaguar','Maserati','Bentley','Rolls-Royce','Aston Martin','Ferrari','Lamborghini','McLaren','Lotus','Lucid','Alfa Romeo','Maybach','Pagani','Bugatti','Koenigsegg','Karma','Polestar','Afeela','Spyker'];
+    const EXOTIC_MAKES = ['Ferrari','Lamborghini','McLaren','Bugatti','Pagani','Koenigsegg','Rolls-Royce','Bentley','Aston Martin','Maybach','Spyker','Saleen'];
 
     function getMaxHp(v) {
       const nums = String(v.power || '').replace(/,/g, '').match(/\d+/g);
@@ -3313,18 +3357,39 @@
     }
 
     function vehicleHasFeature(v, fid) {
-      const blob = [v.name, v.body, v.powertrain, v.drivetrain, v.power, v.warranty, v.bestFor, v.tradeoff, (v.trims || []).map(t => t.name).join(' ')].join(' ').toLowerCase();
+      const blob = [v.make, v.name, v.body, v.powertrain, v.drivetrain, v.power, v.mpgLabel, v.warranty, v.bestFor, v.tradeoff, (v.trims || []).map(t => t.name).join(' ')].join(' ').toLowerCase();
+      const isLux = LUXURY_MAKES.includes(v.make);
+      const isNew = v.status !== 'discontinued';
+      const msrp = Number(v.msrp) || 0;
       switch (fid) {
+        // Capability & Drivetrain
         case 'awd': return !!v.awd;
         case 'offroad':
-          return ['4runner','wrangler','bronco','broncosport','gladiator','tacoma','tundra','colorado','ranger','f150','frontier','r1s','ioniq-5','rogue'].includes(v.id)
-            || /off-road|trd|rubicon|tremor|badlands|wilderness|trail|rock creek|at4|xrt|zr2/.test(blob);
+          return ['4runner','wrangler','bronco','broncosport','gladiator','tacoma','tundra','colorado','ranger','f150','frontier','r1s','r1t','ioniq-5','rogue'].includes(v.id)
+            || /off-road|trd|rubicon|tremor|badlands|wilderness|trail|rock creek|at4|zr2|xrt|defender|grenadier|g-class|land cruiser|hummer|raptor|trx|z71|fx4/.test(blob);
         case 'towing':
           return v.body === 'Pickup' || /tow|\d,\d{3}-lb/.test(blob);
+        case 'heavy_duty':
+          return /2500|3500|f-250|f-350|f-450|super duty|heavy-duty|heavy duty|duramax|power stroke|cummins|10,\d{3}|1[1-9],\d{3}|2\d,\d{3}|3\d,\d{3}/.test(blob);
         case 'highhp':
           return getMaxHp(v) >= 250 || v.isEV;
+        case 'hp400':
+          return getMaxHp(v) >= 400;
         case 'pickup_bed':
           return v.body === 'Pickup';
+        case 'manual_trans':
+          return /manual|6mt|7mt|5mt|3-pedal|gated|stick shift/.test(blob)
+            || /miata|mx-5|wrx|brz|gr86|gr corolla|civic si|type r|integra|gti|golf r|mustang|camaro|corvette|challenger|viper|wrangler|bronco|tacoma|s2000|350z|370z|nissan z|elantra n|veloster n|911|boxster|cayman|emira|elise|exige|evora|blackwing|m2|m3|m4|z3|z4|z8|s7|utopia|preliator|super 3|3-wheeler/.test(blob);
+        case 'rwd_sport':
+          return /\brwd\b|rear-wheel/.test(blob);
+        case 'v8_engine':
+          return /\bv8\b|\bv10\b|\bv12\b|\bv16\b|\bw16\b|hemi|coyote|flat-plane|northstar|vortec|ecotec3/.test(blob);
+        case 'locking_diff':
+          return /locker|locking|rubicon|badlands|trd pro|zr2|at4x|raptor|tremor|trx|defender|grenadier|g-class|4runner|wrangler|gladiator|bronco|hummer|land cruiser|lexus gx|lexus lx|fj cruiser|xterra/.test(blob);
+        case 'air_suspension':
+          return /air suspension|airmatic|magneride|adaptive|magnetic ride|bilstein|fox|multimatic|magic carpet/.test(blob) || (isLux && msrp >= 65000);
+
+        // Space, Body & Seating
         case 'three_row':
           return v.body === '3-Row SUV' || v.body === 'Minivan' || /3-row|3rd|6-seat|7-seat|8-seat/.test(blob);
         case 'suv_cargo':
@@ -3334,44 +3399,104 @@
             || ['hrv','corollacross','cx30','seltos','trax','encoregx','envista','kona','taos','compass','crosstrek','broncosport','lexusnx','bmwx3','mbglc','volvoxc60','audiq5','gv70'].includes(v.id);
         case 'sliding_doors':
           return v.body === 'Minivan';
+        case 'convertible':
+          return /convertible|roadster|spider|spyder|cabrio|volante|drophead|soft top|hardtop|targa|roto-top|open-top|open-cockpit|wrangler|bronco|miata|mx-5|solstice|saturn sky|s2000|z4|z3|z8|boxster|cascada|eos|124|grancabrio|dawn|corniche|azure|c70|slk|slc|sl roadster/.test(blob);
+        case 'wagon_estate':
+          return v.body === 'Wagon' || /wagon|avant|tourx|allroad|sportwagen|alltrack|cross turismo|shooting brake|magnum/.test(blob);
+        case 'coupe_sports':
+          return v.body === 'Coupe';
+        case 'sedan_classic':
+          return v.body === 'Sedan';
+        case 'crew_cab':
+          return v.body === 'Pickup' && /1500|2500|3500|f-150|f-250|f-350|f-450|silverado|sierra|tundra|titan|r1t|cybertruck|hummer ev|lightning|blackwood|mark lt|escalade ext|avalanche|endurance|ramcharger/.test(blob);
+        case 'midsize_pickup':
+          return v.body === 'Pickup' && /tacoma|ranger|colorado|canyon|frontier|maverick|santa cruz|ridgeline|gladiator|s-10|dakota|b-series|raider|equator|h3t|quartermaster|baja|explorer sport trac|hombre|i-series/.test(blob);
+
+        // Efficiency & Powertrain
         case 'hybrid':
           return !!v.hasHybrid;
+        case 'phev':
+          return /phev|plug-in|4xe|prime|erev|extended-range|volt|clarity|revero|gyesera|polestar 1|revuelto|temerario|296|sf90|valhalla|flying spur|ram 1500 rev|ramcharger|outlander phev|pacifica|niro phev|rav4 prime|prius prime|wrangler 4xe|grand cherokee 4xe|cx-90|cx-70|tucson|santa fe|sportage|sorento|corsair|aviator|xc60|xc90|x5|m5|cayenne|panamera|urus se/.test(blob);
         case 'ev':
           return !!v.isEV;
+        case 'ev_300mi':
+          return !!v.isEV && (/\b[3-6]\d{2}\+?\s*mi/.test(blob) || /long range/.test(blob));
+        case 'fast_charge_800v':
+          return !!v.isEV && /800v|250 kw|270 kw|300 kw|350 kw|taycan|e-tron gt|ioniq|ev6|ev9|lucid|cybertruck|hummer ev|silverado ev|sierra ev|escalade iq|macan electric|cayenne electric|neue klasse|q6 e-tron|a6 e-tron|gv60|electrified gv70|electrified g80|ex90|ex60/.test(blob);
+        case 'nacs':
+          return /nacs|supercharger/.test(blob) || ['Tesla', 'Rivian', 'Afeela'].includes(v.make) || (v.isEV && isNew && ['Kia','Hyundai','Genesis','Cadillac','Chevrolet','GMC','Ford','Volvo','Honda','Nissan','Subaru','Toyota','Lexus'].includes(v.make));
         case 'mpg30':
           return Number(v.mpg) >= 30;
         case 'mpg40':
           return Number(v.mpg) >= 40 || !!v.isEV;
-        case 'nacs':
-          return /nacs|supercharger/.test(blob) || ['Tesla', 'Rivian'].includes(v.make) || (v.isEV && ['Kia','Hyundai','Cadillac'].includes(v.make));
+        case 'diesel':
+          return /diesel|tdi|duramax|power stroke|cummins|ecodiesel|bluetec/.test(blob);
+        case 'pure_gas':
+          return !!v.hasGas && !v.hasHybrid && !v.isEV;
+
+        // Value, Warranty & Status
+        case 'under25k':
+          return msrp > 0 && msrp < 25000;
         case 'under30k':
-          return Number(v.msrp) < 30000;
+          return msrp > 0 && msrp < 30000;
         case 'under40k':
-          return Number(v.msrp) < 40000;
+          return msrp > 0 && msrp < 40000;
+        case 'family_value':
+          return msrp > 0 && msrp <= 45000 && Number(v.score) >= 85 && ['SUV','3-Row SUV','Minivan','Sedan','Wagon','Hatchback'].includes(v.body);
         case 'warranty_long':
           return ['Hyundai', 'Kia', 'Genesis', 'Mitsubishi'].includes(v.make) || /10 yr|100k/.test(String(v.warranty || '').toLowerCase());
         case 'luxury':
-          return ['Lexus', 'BMW', 'Audi', 'Mercedes-Benz', 'Volvo', 'Acura', 'Genesis', 'Cadillac', 'Lincoln', 'Infiniti', 'Rivian', 'Tesla'].includes(v.make);
-        case 'safety_tech':
-          return Number(v.score) >= 90 || /safety|super cruise|bluecruise|eyesight|pilot|propilot|adas|sensing|surround/.test(blob);
+          return isLux;
+        case 'exotic_halo':
+          return msrp >= 150000 || EXOTIC_MAKES.includes(v.make);
         case 'high_score':
           return Number(v.score) >= 90;
+        case 'current_new':
+          return isNew;
+        case 'used_discontinued':
+          return !isNew;
+
+        // Comfort, Audio & Cabin
         case 'carplay':
-          return !['Tesla', 'Rivian'].includes(v.make) && !/no apple carplay/.test(blob);
+          return !['Tesla', 'Rivian'].includes(v.make) && !/no apple carplay/.test(blob) && (isNew || /201[6-9]|202\d/.test(v.name || ''));
         case 'heated_seats':
-          return /heated/.test(blob) || ['Lexus','BMW','Audi','Mercedes-Benz','Volvo','Acura','Genesis','Cadillac','Lincoln','Infiniti','Rivian','Tesla','Minivan'].includes(v.make) || ['3-Row SUV','Minivan'].includes(v.body) || Number(v.msrp) >= 26500;
+          return /heated/.test(blob) || isLux || ['3-Row SUV','Minivan'].includes(v.body) || msrp >= 26500;
         case 'ventilated_seats':
-          return /ventilat/.test(blob) || ['Lexus','BMW','Audi','Mercedes-Benz','Volvo','Acura','Genesis','Cadillac','Lincoln','Infiniti','Rivian','Tesla'].includes(v.make) || ['3-Row SUV','Minivan'].includes(v.body) || ['f150','silverado','sierra','ram1500','camry','accord','sonata','k5','ev6','ev9','ioniq-5','grandcherokee','atlas','explorer','mustang','corvette','charger','terrain','cx5','cx50','crv','rav4','outback','forester','highlander','pacifica'].includes(v.id);
+          return /ventilat|cooled/.test(blob) || isLux || ['3-Row SUV','Minivan'].includes(v.body) || ['f150','silverado','sierra','ram1500','camry','accord','sonata','k5','ev6','ev9','ioniq-5','grandcherokee','atlas','explorer','mustang','corvette','charger','terrain','cx5','cx50','crv','rav4','outback','forester','highlander','pacifica'].includes(v.id);
         case 'heated_wheel':
-          return /heated wheel|heated steering/.test(blob) || ['Lexus','BMW','Audi','Mercedes-Benz','Volvo','Acura','Genesis','Cadillac','Lincoln','Infiniti','Rivian','Tesla'].includes(v.make) || ['3-Row SUV','Minivan'].includes(v.body) || (!!v.awd && Number(v.msrp) >= 28500);
+          return /heated wheel|heated steering/.test(blob) || isLux || ['3-Row SUV','Minivan'].includes(v.body) || (!!v.awd && msrp >= 28500);
+        case 'leather_cabin':
+          return /leather|nappa|alcantara|semi-aniline|merino|limited|platinum|touring|denali|high country|king ranch|lariat|reserve|black label/.test(blob) || isLux || msrp >= 38000;
         case 'sunroof':
-          return /sunroof|moonroof|panoramic|glass roof/.test(blob) || (!['Pickup'].includes(v.body) && !['wrangler','bronco','gladiator','corvette'].includes(v.id) && (['Lexus','BMW','Audi','Mercedes-Benz','Volvo','Acura','Genesis','Cadillac','Lincoln','Infiniti','Rivian','Tesla'].includes(v.make) || Number(v.msrp) >= 26000));
+          return /sunroof|moonroof|panoramic|glass roof/.test(blob) || (!['Pickup'].includes(v.body) && !['wrangler','bronco','gladiator','corvette'].includes(v.id) && (isLux || msrp >= 26000));
         case 'premium_audio':
-          return /bose|klipsch|meridian|akg|revel|bang|alpine|harman|jbl|mark levinson|premium audio/.test(blob) || ['Lexus','BMW','Audi','Mercedes-Benz','Volvo','Acura','Genesis','Cadillac','Lincoln','Infiniti','Rivian','Tesla'].includes(v.make) || ['3-Row SUV','Minivan'].includes(v.body) || ['f150','silverado','sierra','ram1500','camry','accord','civic','crv','rav4','cx5','cx50','sonata','sentra','rogue','explorer','grandcherokee','outback','forester','atlas','tiguan','jetta','taos','ev6','ev9','ioniq-5','corvette','charger','mustang'].includes(v.id);
-        case 'camera_360':
-          return /surround|360|around view|camera/.test(blob) || ['Lexus','BMW','Audi','Mercedes-Benz','Volvo','Acura','Genesis','Cadillac','Lincoln','Infiniti','Rivian','Tesla'].includes(v.make) || ['3-Row SUV','Minivan'].includes(v.body) || ['f150','silverado','sierra','ram1500','tundra','ev6','ev9','ioniq-5','rogue','cx5','cx50','crv','rav4','sentra','charger','corvette','terrain'].includes(v.id);
+          return /bose|klipsch|meridian|akg|revel|bang|alpine|harman|jbl|mark levinson|burmester|bowers|mcintosh|naim|focal|premium audio/.test(blob) || isLux || ['3-Row SUV','Minivan'].includes(v.body) || ['f150','silverado','sierra','ram1500','camry','accord','civic','crv','rav4','cx5','cx50','sonata','sentra','rogue','explorer','grandcherokee','outback','forester','atlas','tiguan','jetta','taos','ev6','ev9','ioniq-5','corvette','charger','mustang'].includes(v.id);
         case 'wireless_charge':
-          return /wireless/.test(blob) || ['Lexus','BMW','Audi','Mercedes-Benz','Volvo','Acura','Genesis','Cadillac','Lincoln','Infiniti','Rivian','Tesla'].includes(v.make) || Number(v.msrp) >= 29000 || ['civic','accord','camry','corolla','sonata','k4','k5','sentra','jetta','elantra'].includes(v.id);
+          return /wireless/.test(blob) || (isNew && (isLux || msrp >= 28000)) || ['civic','accord','camry','corolla','sonata','k4','k5','sentra','jetta','elantra'].includes(v.id);
+        case 'remote_start':
+          return /remote start|bluelink|fordpass|mychevrolet/.test(blob) || (isNew && msrp >= 24000);
+        case 'power_liftgate':
+          return /liftgate|tailgate|multi-pro|multiflex/.test(blob) || (['SUV','3-Row SUV','Minivan','Wagon'].includes(v.body) && (isLux || msrp >= 30000));
+        case 'massage_seats':
+          return /massage|executive|zero-gravity|maybach|bentley|rolls-royce|s-class|7 series|i7|a8|lexus ls|g90|celestiq|escalade|navigator|grand wagoneer|range rover|flying spur|ghost|phantom|lucid|eqs|ff 91/.test(blob);
+
+        // Safety & Driver Tech
+        case 'safety_tech':
+          return Number(v.score) >= 90 || /safety|super cruise|bluecruise|eyesight|pilot|propilot|adas|sensing|surround/.test(blob);
+        case 'hands_free':
+          return /super cruise|bluecruise|autopilot|fsd|hands-free|drive pilot|highway assist/.test(blob)
+            || (isNew && (['Tesla','Rivian','Cadillac','Lincoln','Lucid'].includes(v.make) || (['Chevrolet','GMC','Ford','BMW','Mercedes-Benz','Nissan','Infiniti'].includes(v.make) && msrp >= 45000)));
+        case 'camera_360':
+          return /surround|360|around view|camera/.test(blob) || isLux || ['3-Row SUV','Minivan'].includes(v.body) || ['f150','silverado','sierra','ram1500','tundra','ev6','ev9','ioniq-5','rogue','cx5','cx50','crv','rav4','sentra','charger','corvette','terrain'].includes(v.id);
+        case 'blind_spot':
+          return isNew || msrp >= 28000 || /blind spot|safety|eyesight|sensing|tss|co-pilot360/.test(blob);
+        case 'adaptive_cruise':
+          return isNew || /adaptive cruise|eyesight|sensing|tss|distronic|pilot|propilot/.test(blob);
+        case 'hud_display':
+          return /head-up|hud|augmented reality/.test(blob) || (isNew && (isLux || msrp >= 36000));
+        case 'digital_dash':
+          return isNew || /digital|oled|curved display|google built-in|uconnect 5|sync 4|mbux|idrive|panoramic/.test(blob);
+
         default:
           return false;
       }
@@ -3381,10 +3506,13 @@
       const container = document.getElementById('features-chip-groups');
       const countBadge = document.getElementById('features-count-badge');
       const banner = document.getElementById('features-match-banner');
+      const filterInput = document.getElementById('features-filter-input');
+      const catalogCountEl = document.getElementById('features-catalog-count');
       if (!container) return;
 
       const selected = state.selectedFeatures || [];
       const atMax = selected.length >= MAX_FEATURES;
+      const fq = (filterInput ? filterInput.value : '').trim().toLowerCase();
 
       if (countBadge) {
         countBadge.textContent = `${selected.length} / ${MAX_FEATURES} Selected`;
@@ -3393,9 +3521,19 @@
           : 'inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold';
       }
 
-      const groups = ['Capability & Drivetrain', 'Space & Seating', 'Efficiency & Powertrain', 'Value, Warranty & Tech', 'Comfort, Audio & Cabin'];
-      container.innerHTML = groups.map(g => {
-        const items = FEATURE_CATALOG.filter(f => f.group === g);
+      const groups = [
+        'Capability & Drivetrain',
+        'Space, Body & Seating',
+        'Efficiency & Powertrain',
+        'Value, Warranty & Status',
+        'Comfort, Audio & Cabin',
+        'Safety & Driver Tech'
+      ];
+      let visibleTotal = 0;
+      const cardsHtml = groups.map(g => {
+        const items = FEATURE_CATALOG.filter(f => f.group === g && (!fq || f.label.toLowerCase().includes(fq) || f.group.toLowerCase().includes(fq) || f.id.toLowerCase().includes(fq)));
+        if (!items.length) return '';
+        visibleTotal += items.length;
         const chipsHtml = items.map(f => {
           const isSel = selected.includes(f.id);
           const isDisabled = !isSel && atMax;
@@ -3407,16 +3545,21 @@
           return `<button type="button" data-feature-id="${f.id}" ${isDisabled ? 'disabled' : ''} aria-pressed="${isSel}" class="${cls}">${isSel ? '✓ ' : ''}${f.label}</button>`;
         }).join('');
         return `
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2 ${g === 'Comfort, Audio & Cabin' ? 'md:col-span-2' : ''}">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">${g}</p>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">${g} <span class="font-normal text-slate-400">(${items.length})</span></p>
             <div class="flex flex-wrap gap-1.5">${chipsHtml}</div>
           </div>
         `;
-      }).join('');
+      }).filter(Boolean).join('');
+
+      container.innerHTML = cardsHtml || '<div class="md:col-span-2 text-xs text-slate-500 p-3 rounded-xl bg-slate-50 border border-slate-200">No features match that filter — clear the search box to see all 60 features.</div>';
+      if (catalogCountEl) {
+        catalogCountEl.textContent = fq ? `${visibleTotal} of ${FEATURE_CATALOG.length} features` : `${FEATURE_CATALOG.length} searchable features`;
+      }
 
       if (banner) {
         if (selected.length === 0) {
-          banner.innerHTML = 'Select up to <strong>12 features</strong> above to find your closest matching car across all <strong>' + VEHICLES.length + '</strong> models.';
+          banner.innerHTML = 'Select up to <strong>12 features</strong> from <strong>' + FEATURE_CATALOG.length + ' options</strong> above to find your closest matching car across all <strong>' + VEHICLES.length + '</strong> models.';
         } else {
           const top = getFeatureMatches()[0];
           banner.innerHTML = top
@@ -3425,6 +3568,11 @@
         }
       }
     }
+
+    setTimeout(() => {
+      const _ffi = document.getElementById('features-filter-input');
+      if (_ffi && !_ffi.dataset.bound) { _ffi.dataset.bound = '1'; _ffi.addEventListener('input', () => renderFeatureChips()); }
+    }, 0);
 
     function getFeatureMatches() {
       const selected = state.selectedFeatures || [];
@@ -3669,7 +3817,7 @@
           : '';
         const vType = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
         const trimOptionsHtml = (v.trims || []).map((t, i) => `<option value="${i}" ${i === activeTrimIdx ? 'selected' : ''}>${t.name} — $${t.msrp.toLocaleString()}</option>`).join('');
-        const trimPillsHtml = (v.trims || []).map((t, i) => `<button type="button" data-trim-car="${v.id}" data-trim-idx="${i}" class="trim-pill px-2 py-0.5 rounded-md text-[11px] font-semibold border transition ${i === activeTrimIdx ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">${t.name}: $${t.msrp.toLocaleString()}</button>`).join('');
+        const trimPillsHtml = (v.trims || []).map((t, i) => `<button type="button" data-trim-car="${v.id}" data-trim-idx="${i}" class="trim-pill px-2 py-0.5 rounded-md text-[11px] font-semibold border transition text-left max-w-full break-words ${i === activeTrimIdx ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">${t.name}: $${t.msrp.toLocaleString()}</button>`).join('');
         const est = computeVehicleCostItem({
           title: getVehicleDisplayName(v, yr),
           badge: yr >= 2027 ? '2027 New' : `${yr} Used`,
@@ -3765,25 +3913,29 @@
         }
 
         return `
-          <article data-card-id="${v.id}" class="vehicle-card bg-white rounded-2xl border ${isCompared ? 'border-blue-500 ring-2 ring-blue-100' : 'border-slate-200'} p-5 shadow-sm flex flex-col justify-between gap-3 transition hover:border-slate-300">
-            <div class="space-y-3">
+          <article data-card-id="${v.id}" class="vehicle-card bg-white rounded-2xl border ${isCompared ? 'border-blue-500 ring-2 ring-blue-100' : 'border-slate-200'} p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3 transition hover:border-slate-300 overflow-hidden min-w-0">
+            <div class="space-y-3 min-w-0">
               ${getVehicleStudioVisual(v, yr)}
-              <div class="flex items-start justify-between gap-2">
-                <div>
+              <div class="space-y-2 min-w-0">
+                <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${matchInfo ? `<span class="inline-flex items-center text-[11px] font-extrabold px-2 py-0.5 rounded bg-blue-600 text-white">#${idx + 1} • ${matchInfo.matchPct}% Match</span>` : ''}
                     ${featInfo && !featInfo.isPreview ? `<span class="inline-flex items-center text-[11px] font-extrabold px-2 py-0.5 rounded ${featInfo.matchPct === 100 ? 'bg-emerald-600' : 'bg-blue-600'} text-white">#${idx + 1} • ${featInfo.matched.length}/${state.selectedFeatures.length} (${featInfo.matchPct}%)</span>` : ''}
                     <button type="button" class="body-badge-help inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition" title="Click to see what each body style means">${v.body} <span class="text-blue-600">*</span></button>
                     ${v.status === 'discontinued' ? `<span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">Discontinued / Used</span>` : ''}
                   </div>
-                  <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1">${getVehicleDisplayName(v, yr)}</h3>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mt-1.5 break-words">${getVehicleDisplayName(v, yr)}</h3>
                 </div>
-                <div class="text-right shrink-0">
-                  <p class="text-[11px] text-slate-500">${v.status === 'discontinued' ? 'Orig. MSRP' : 'MSRP'} (${activeTrim.name}) <span class="line-through">${activeTrim.msrp.toLocaleString()}</span></p>
-                  <p data-card-price-out="${v.id}" class="text-base font-extrabold text-emerald-700">$${vPrice.toLocaleString()}</p>
-                  ${cardMiLine}
-                  <p class="text-[10px] font-semibold text-slate-500">Est. ${stObj.short} Sell</p>
-                  <p class="text-[10px] font-bold text-slate-700 mt-0.5">Est. OTD <span data-card-otd-out="${v.id}">$${(vPrice + Math.round(vPrice * (stObj.salesTax || 0)) + Math.round((calcStateFees(stCode, vPrice, vType, yr).yr1Reg) || 0)).toLocaleString()}</span></p>
+                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-emerald-50/50 border border-emerald-100 px-3 py-2 min-w-0">
+                  <div class="min-w-0">
+                    <p data-card-price-out="${v.id}" class="text-lg font-extrabold text-emerald-700 leading-tight">${vPrice.toLocaleString()}</p>
+                    <p class="text-[10px] font-semibold text-slate-500">Est. ${stObj.short} Sell</p>
+                  </div>
+                  <div class="text-right min-w-0">
+                    <p class="text-[11px] text-slate-500 leading-tight">${v.status === 'discontinued' ? 'Orig. MSRP' : 'MSRP'} <span class="line-through">${activeTrim.msrp.toLocaleString()}</span></p>
+                    <p class="text-[11px] font-bold text-slate-700 leading-tight mt-0.5">Est. OTD <span data-card-otd-out="${v.id}">${(vPrice + Math.round(vPrice * (stObj.salesTax || 0)) + Math.round((calcStateFees(stCode, vPrice, vType, yr).yr1Reg) || 0)).toLocaleString()}</span></p>
+                    ${cardMiLine}
+                  </div>
                 </div>
               </div>
 
@@ -6016,6 +6168,8 @@
       });
       document.getElementById('features-clear-btn').addEventListener('click', () => {
         state.selectedFeatures = [];
+        const ffIn = document.getElementById('features-filter-input');
+        if (ffIn) ffIn.value = '';
         renderFeatureChips();
         renderVehicles();
       });
@@ -7251,7 +7405,7 @@
         <a href="https://beesinthetrap534.github.io/autowise/common-obd2-codes-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Top 20 Codes</a>
         <a href="https://beesinthetrap534.github.io/autowise/buy-car-out-of-state-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Out-of-State Guide</a>
       </nav>
-      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v15.4 (2026-12-30)</span>
+      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v15.8 (2026-12-30)</span>
     </div>
   </footer>
 
