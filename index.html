@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutoWise v16.6 (2026-12-30) -->
+<!-- AutoWise v16.7 (2026-12-30) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
   <meta name="description" content="Free car-buying tool with no ads or login. Compare 920+ cars across 74 makes and all 50 U.S. states, calculate fair prices by mileage, spot dealer junk fees, inspect used cars, and diagnose symptoms &amp; check-engine codes." />
   <link rel="canonical" href="https://beesinthetrap534.github.io/autowise/" />
   <meta name="robots" content="index, follow" />
-  <meta name="app-version" content="v16.6 (2026-12-30)" />
+  <meta name="app-version" content="v16.7 (2026-12-30)" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Paste your Google Search Console verification meta tag right below this line -->
@@ -3069,107 +3069,7 @@
 
     function switchTab(tabId) {
       state.activeTab = tabId;
-      document.addEventListener('click', (e) => {
-        const cardNextBtn = e.target.closest('[data-card-next-step]');
-        if (cardNextBtn) {
-          const vid = cardNextBtn.dataset.cardNextStep;
-          const clickedYr = Number(cardNextBtn.dataset.cardNextYr) || (state.filters.year || 2027);
-          const isPrev = cardNextBtn.dataset.cardNextPrev === '1';
-          state.journeyCarId = vid;
-          state.journeyYear = clickedYr;
-          state.journeyMileage = isPrev
-            ? ((state.cardPrevMileage && state.cardPrevMileage[vid]) || '')
-            : ((state.cardMileage && state.cardMileage[vid]) || (state.filters && state.filters.mileage) || '');
-          // Put this car first in shortlist so Step 2 spotlights it immediately
-          const existIdx = state.compareIds.indexOf(vid);
-          if (existIdx > 0) state.compareIds.splice(existIdx, 1);
-          if (existIdx !== 0) {
-            state.compareIds.unshift(vid);
-            if (state.compareIds.length > 4) state.compareIds.pop();
-          }
-          state.compareYears[vid] = clickedYr;
-          if (!state.compareMileage) state.compareMileage = {};
-          if (state.journeyMileage !== '') state.compareMileage[vid] = state.journeyMileage;
-          updateCompareBar();
-          syncJourneyToStep('buypath', true);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-                const nextStepBtn = e.target.closest('[data-next-step]');
-        if (nextStepBtn) {
-          syncJourneyToStep(nextStepBtn.dataset.nextStep, true);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-        const selJourneyCar = e.target.closest('[data-select-journey-car]');
-        if (selJourneyCar) {
-          state.journeyCarId = selJourneyCar.dataset.selectJourneyCar;
-          renderBuyPath();
-          showToast('Active car updated for next steps');
-          return;
-        }
-        const stepBtn = e.target.closest('[data-journey-step]');
-        if (stepBtn) {
-          const dest = stepBtn.dataset.journeyStep;
-          if (dest === 'finder') switchTab('finder');
-          else syncJourneyToStep(dest, false);
-          return;
-        }
-        const anyJump = e.target.closest('[data-jump]');
-        if (anyJump && !anyJump.classList.contains('jump-btn')) {
-          switchTab(anyJump.dataset.jump);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-        const chooseBtn = e.target.closest('[data-choose-buypath]');
-        if (chooseBtn) {
-          state.buyMode = chooseBtn.dataset.chooseBuypath;
-          renderBuyPath();
-          showToast(state.buyMode === 'instate' ? 'Selected: Buy In-State' : 'Selected: Buy Out-of-State');
-          return;
-        }
-      });
-      const bpLogSel = document.getElementById('buypath-logistics-cost');
-      if (bpLogSel) bpLogSel.addEventListener('change', () => renderBuyPath());
-      const bpCarEl = document.getElementById('buypath-car-select');
-      if (bpCarEl) bpCarEl.addEventListener('change', (e) => {
-        const vid = e.target.value;
-        const vObj = VEHICLES.find(x => x.id === vid);
-        if (!vObj) return;
-        state.journeyCarId = vid;
-        state.journeyYear = vObj.status === 'discontinued' ? (vObj.lastYear || 2026) : (state.filters.year || 2027);
-        state.selectedTrims[vid] = 0;
-        const existIdx = state.compareIds.indexOf(vid);
-        if (existIdx > 0) state.compareIds.splice(existIdx, 1);
-        if (existIdx !== 0) {
-          state.compareIds.unshift(vid);
-          if (state.compareIds.length > 4) state.compareIds.pop();
-        }
-        state.compareYears[vid] = state.journeyYear;
-        updateCompareBar();
-        renderBuyPath();
-      });
-      const bpYrEl = document.getElementById('buypath-year-select');
-      if (bpYrEl) bpYrEl.addEventListener('change', (e) => {
-        state.journeyYear = Number(e.target.value) || 2027;
-        if (state.journeyCarId) state.compareYears[state.journeyCarId] = state.journeyYear;
-        renderBuyPath();
-      });
-      const bpTrimEl = document.getElementById('buypath-trim-select');
-      if (bpTrimEl) bpTrimEl.addEventListener('change', (e) => {
-        if (state.journeyCarId) state.selectedTrims[state.journeyCarId] = Number(e.target.value) || 0;
-        renderBuyPath();
-      });
-      const bpMiEl = document.getElementById('buypath-mileage-input');
-      if (bpMiEl) bpMiEl.addEventListener('input', (e) => {
-        state.journeyMileage = e.target.value;
-        if (state.journeyCarId) {
-          if (!state.compareMileage) state.compareMileage = {};
-          state.compareMileage[state.journeyCarId] = e.target.value;
-        }
-        renderBuyPath();
-      });
-            document.querySelectorAll('.jump-btn').forEach(btn => {
+      document.querySelectorAll('.jump-btn').forEach(btn => {
         const isActive = btn.dataset.jump === tabId;
         btn.className = isActive
           ? 'jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition'
@@ -6733,6 +6633,106 @@
 
       // Tabs & Hero Jump buttons
 
+      document.addEventListener('click', (e) => {
+        const cardNextBtn = e.target.closest('[data-card-next-step]');
+        if (cardNextBtn) {
+          const vid = cardNextBtn.dataset.cardNextStep;
+          const clickedYr = Number(cardNextBtn.dataset.cardNextYr) || (state.filters.year || 2027);
+          const isPrev = cardNextBtn.dataset.cardNextPrev === '1';
+          state.journeyCarId = vid;
+          state.journeyYear = clickedYr;
+          state.journeyMileage = isPrev
+            ? ((state.cardPrevMileage && state.cardPrevMileage[vid]) || '')
+            : ((state.cardMileage && state.cardMileage[vid]) || (state.filters && state.filters.mileage) || '');
+          // Put this car first in shortlist so Step 2 spotlights it immediately
+          const existIdx = state.compareIds.indexOf(vid);
+          if (existIdx > 0) state.compareIds.splice(existIdx, 1);
+          if (existIdx !== 0) {
+            state.compareIds.unshift(vid);
+            if (state.compareIds.length > 4) state.compareIds.pop();
+          }
+          state.compareYears[vid] = clickedYr;
+          if (!state.compareMileage) state.compareMileage = {};
+          if (state.journeyMileage !== '') state.compareMileage[vid] = state.journeyMileage;
+          updateCompareBar();
+          syncJourneyToStep('buypath', true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+                const nextStepBtn = e.target.closest('[data-next-step]');
+        if (nextStepBtn) {
+          syncJourneyToStep(nextStepBtn.dataset.nextStep, true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const selJourneyCar = e.target.closest('[data-select-journey-car]');
+        if (selJourneyCar) {
+          state.journeyCarId = selJourneyCar.dataset.selectJourneyCar;
+          renderBuyPath();
+          showToast('Active car updated for next steps');
+          return;
+        }
+        const stepBtn = e.target.closest('[data-journey-step]');
+        if (stepBtn) {
+          const dest = stepBtn.dataset.journeyStep;
+          if (dest === 'finder') switchTab('finder');
+          else syncJourneyToStep(dest, false);
+          return;
+        }
+        const anyJump = e.target.closest('[data-jump]');
+        if (anyJump && !anyJump.classList.contains('jump-btn')) {
+          switchTab(anyJump.dataset.jump);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const chooseBtn = e.target.closest('[data-choose-buypath]');
+        if (chooseBtn) {
+          state.buyMode = chooseBtn.dataset.chooseBuypath;
+          renderBuyPath();
+          showToast(state.buyMode === 'instate' ? 'Selected: Buy In-State' : 'Selected: Buy Out-of-State');
+          return;
+        }
+      });
+      const bpLogSel = document.getElementById('buypath-logistics-cost');
+      if (bpLogSel) bpLogSel.addEventListener('change', () => renderBuyPath());
+      const bpCarEl = document.getElementById('buypath-car-select');
+      if (bpCarEl) bpCarEl.addEventListener('change', (e) => {
+        const vid = e.target.value;
+        const vObj = VEHICLES.find(x => x.id === vid);
+        if (!vObj) return;
+        state.journeyCarId = vid;
+        state.journeyYear = vObj.status === 'discontinued' ? (vObj.lastYear || 2026) : (state.filters.year || 2027);
+        state.selectedTrims[vid] = 0;
+        const existIdx = state.compareIds.indexOf(vid);
+        if (existIdx > 0) state.compareIds.splice(existIdx, 1);
+        if (existIdx !== 0) {
+          state.compareIds.unshift(vid);
+          if (state.compareIds.length > 4) state.compareIds.pop();
+        }
+        state.compareYears[vid] = state.journeyYear;
+        updateCompareBar();
+        renderBuyPath();
+      });
+      const bpYrEl = document.getElementById('buypath-year-select');
+      if (bpYrEl) bpYrEl.addEventListener('change', (e) => {
+        state.journeyYear = Number(e.target.value) || 2027;
+        if (state.journeyCarId) state.compareYears[state.journeyCarId] = state.journeyYear;
+        renderBuyPath();
+      });
+      const bpTrimEl = document.getElementById('buypath-trim-select');
+      if (bpTrimEl) bpTrimEl.addEventListener('change', (e) => {
+        if (state.journeyCarId) state.selectedTrims[state.journeyCarId] = Number(e.target.value) || 0;
+        renderBuyPath();
+      });
+      const bpMiEl = document.getElementById('buypath-mileage-input');
+      if (bpMiEl) bpMiEl.addEventListener('input', (e) => {
+        state.journeyMileage = e.target.value;
+        if (state.journeyCarId) {
+          if (!state.compareMileage) state.compareMileage = {};
+          state.compareMileage[state.journeyCarId] = e.target.value;
+        }
+        renderBuyPath();
+      });
       document.querySelectorAll('.jump-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.jump));
       });
@@ -8203,7 +8203,7 @@
         <a href="https://beesinthetrap534.github.io/autowise/common-obd2-codes-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Top 20 Codes</a>
         <a href="https://beesinthetrap534.github.io/autowise/buy-car-out-of-state-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Out-of-State Guide</a>
       </nav>
-      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v16.6 (2026-12-30)</span>
+      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v16.7 (2026-12-30)</span>
     </div>
   </footer>
 
