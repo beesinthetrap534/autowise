@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutoWise v15.8 (2026-12-30) -->
+<!-- AutoWise v16.4 (2026-12-30) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
   <meta name="description" content="Free car-buying tool with no ads or login. Compare 920+ cars across 74 makes and all 50 U.S. states, calculate fair prices by mileage, spot dealer junk fees, inspect used cars, and diagnose symptoms &amp; check-engine codes." />
   <link rel="canonical" href="https://beesinthetrap534.github.io/autowise/" />
   <meta name="robots" content="index, follow" />
-  <meta name="app-version" content="v15.8 (2026-12-30)" />
+  <meta name="app-version" content="v16.4 (2026-12-30)" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Paste your Google Search Console verification meta tag right below this line -->
@@ -98,32 +98,36 @@
             AutoWise
           </h1>
           <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Our mission is to take the power back from big car companies and put it in buyers' hands—making car buying simpler, more transparent, and less intimidating.
+            Our mission is to take the power from big car companies and put it in buyers' hands—making car buying simpler, more transparent, and less intimidating.
           </p>
           <div class="flex flex-wrap gap-2 pt-1">
             <button type="button" data-jump="finder" class="jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition">
               <i data-lucide="search" class="w-4 h-4"></i>
-              Find a Car
+              1. Search &amp; Compare
             </button>
-            <button type="button" data-jump="troubleshooter" class="jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition border border-slate-700">
-              <i data-lucide="wrench" class="w-4 h-4"></i>
-              Diagnose Symptom
+            <button type="button" data-jump="buypath" class="jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition border border-slate-700">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              2. In-State vs. Out-of-State
             </button>
             <button type="button" data-jump="calculator" class="jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition border border-slate-700">
               <i data-lucide="calculator" class="w-4 h-4"></i>
-              5-Year Cost
+              3. 5-Year Cost
             </button>
             <button type="button" data-jump="checklist" class="jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition border border-slate-700">
               <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-              Inspection Checklist
+              4. Inspection
             </button>
             <button type="button" data-jump="deal" class="jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition border border-slate-700">
               <i data-lucide="shield-check" class="w-4 h-4"></i>
-              Check a Quote
+              5. Check a Quote
             </button>
             <button type="button" data-jump="recalls" class="jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition border border-slate-700">
               <i data-lucide="search-check" class="w-4 h-4"></i>
               Recalls &amp; VIN
+            </button>
+            <button type="button" data-jump="troubleshooter" class="jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition border border-slate-700">
+              <i data-lucide="wrench" class="w-4 h-4"></i>
+              Diagnose Symptom
             </button>
             <a href="buy-car-out-of-state-guide.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition shadow-sm">
               <i data-lucide="map" class="w-4 h-4"></i>
@@ -187,22 +191,44 @@
   <!-- Main Content -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 space-y-5">
 
-    <!-- TOP FEATURE CARD: OUT-OF-STATE BUYING GUIDE -->
-    <section aria-label="Out-of-State Buying Guide" class="print:hidden rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-white to-blue-50/70 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[10px] font-extrabold uppercase tracking-wider">
-          New Tool &bull; 50 States + D.C.
+    <!-- CAR-BUYING JOURNEY STEPPER -->
+    <section aria-label="Car-Buying Journey" class="print:hidden rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-extrabold uppercase tracking-wider">Car-Buying Roadmap</span>
+          <span class="text-xs text-slate-500 hidden sm:inline">Follow step by step, or jump to any tool anytime</span>
         </div>
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Buying a Car From Out of State?</h2>
-        <p class="text-xs sm:text-sm text-slate-600 max-w-2xl">Compare your true all-in cost (fly &amp; drive vs. shipping, remote PPI, temp tags, and taxes), view an itemized breakdown, check auto transport contacts, and follow the 8-step checklist.</p>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-jump="recalls" class="journey-util-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 transition">Recalls &amp; VIN</button>
+          <button type="button" data-jump="troubleshooter" class="journey-util-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 transition">Symptom Checker</button>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <a href="buy-car-out-of-state-guide.html#oos-cost-calc" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition shadow-sm">
-          Open Cost Calculator &rarr;
-        </a>
-        <a href="buy-car-out-of-state-guide.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm font-bold transition">
-          Full Buying Guide
-        </a>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <button type="button" data-journey-step="finder" class="journey-step-btn text-left rounded-xl border-2 border-blue-600 bg-blue-50/80 px-3 py-2 transition">
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Step 1</span>
+          <span class="block text-xs font-extrabold text-slate-900 leading-tight mt-0.5">Search &amp; Compare</span>
+          <span class="block text-[10px] text-slate-600 leading-tight mt-0.5">Pick &amp; shortlist cars</span>
+        </button>
+        <button type="button" data-journey-step="buypath" class="journey-step-btn text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:border-amber-400 hover:bg-amber-50/50 px-3 py-2 transition">
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Step 2</span>
+          <span class="block text-xs font-extrabold text-slate-900 leading-tight mt-0.5">In-State vs. Out</span>
+          <span class="block text-[10px] text-slate-600 leading-tight mt-0.5">Decide how to buy</span>
+        </button>
+        <button type="button" data-journey-step="calculator" class="journey-step-btn text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:border-blue-300 hover:bg-blue-50/40 px-3 py-2 transition">
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Step 3</span>
+          <span class="block text-xs font-extrabold text-slate-900 leading-tight mt-0.5">5-Year Cost</span>
+          <span class="block text-[10px] text-slate-600 leading-tight mt-0.5">Monthly &amp; true total</span>
+        </button>
+        <button type="button" data-journey-step="checklist" class="journey-step-btn text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:border-blue-300 hover:bg-blue-50/40 px-3 py-2 transition">
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Step 4</span>
+          <span class="block text-xs font-extrabold text-slate-900 leading-tight mt-0.5">Inspect &amp; Verify</span>
+          <span class="block text-[10px] text-slate-600 leading-tight mt-0.5">Checklist &amp; recalls</span>
+        </button>
+        <button type="button" data-journey-step="deal" class="journey-step-btn col-span-2 sm:col-span-1 text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:border-blue-300 hover:bg-blue-50/40 px-3 py-2 transition">
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Step 5</span>
+          <span class="block text-xs font-extrabold text-slate-900 leading-tight mt-0.5">Check the Quote</span>
+          <span class="block text-[10px] text-slate-600 leading-tight mt-0.5">Spot junk fees</span>
+        </button>
       </div>
     </section>
 
@@ -494,6 +520,124 @@
       <!-- Vehicle Grid -->
       <div id="vehicle-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start"></div>
       <div id="browse-load-more" class="hidden pt-2 flex flex-wrap items-center justify-center gap-2"></div>
+
+      <!-- Next Step Prompt: Step 1 -> Step 2 -->
+      <div class="print:hidden mt-4 rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-white to-emerald-50/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="space-y-0.5">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Next Step in Your Buying Journey</span>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Ready to decide how you want to buy?</h3>
+          <p class="text-xs text-slate-600">Compare buying locally in your state vs. buying out of state (including travel or shipping) for your shortlisted cars.</p>
+        </div>
+        <button type="button" data-jump="buypath" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition shadow-sm shrink-0">
+          Step 2: In-State vs. Out-of-State &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: DECIDE HOW TO BUY (IN-STATE VS. OUT-OF-STATE) -->
+    <section id="panel-buypath" class="hidden space-y-5">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider">Step 2 of 5 &bull; Buying Strategy</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">How Do You Want to Buy Your Car?</h2>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-2xl">Choose whether you want the convenience of buying locally in <strong id="buypath-home-state-label" class="text-slate-900">Indiana</strong> or traveling/shipping from a lower-price state to save money out-the-door.</p>
+          </div>
+          <button type="button" data-jump="finder" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition">&larr; Back to Step 1: Search</button>
+        </div>
+
+        <!-- Two Side-by-Side Buying Path Choice Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Option A: Buy In-State -->
+          <div id="buypath-card-instate" class="rounded-2xl border-2 border-slate-200 bg-slate-50/60 p-4 sm:p-5 flex flex-col justify-between gap-4 transition">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-[11px] font-extrabold uppercase tracking-wider">Option A &bull; Local</span>
+                <span id="buypath-badge-instate" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold">Selected Path ✓</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Buy In-State (<span id="buypath-instate-name">Indiana</span>)</h3>
+                <p id="buypath-instate-rates" class="text-xs font-semibold text-blue-800 mt-0.5">7% sales tax • ~$81 plate/title • $123/hr local shop</p>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>Test drive in person</strong> and inspect the car with your own local mechanic before signing.</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>Zero travel or shipping cost</strong>—no flights, hotels, temp-tag hassles, or auto transport delays.</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>Simple title &amp; plates</strong> handled directly by the in-state dealer or your local BMV/DMV.</span></li>
+              </ul>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-slate-200">
+              <button type="button" data-choose-buypath="instate" class="choose-buypath-btn w-full px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+                Choose In-State Buying
+              </button>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-jump="calculator" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700 transition">Step 3: 5-Year Cost &rarr;</button>
+                <button type="button" data-jump="deal" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700 transition">Check Dealer Quote</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Option B: Buy Out-of-State -->
+          <div id="buypath-card-outstate" class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-4 sm:p-5 flex flex-col justify-between gap-4 transition">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold uppercase tracking-wider">Option B &bull; Save Out-of-State</span>
+                <span id="buypath-badge-outstate" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">Selected Path ✓</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Buy Out-of-State (Lowest-Price Market)</h3>
+                <p class="text-xs font-semibold text-emerald-800 mt-0.5">Capture lower selling prices &amp; lower dealer markups across all 50 states</p>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>Beat local markups:</strong> Dealers in lower-demand or lower-doc-fee states often sell the exact same trim for thousands less.</span></li>
+                <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">!</span><span><strong>Tax rule to know:</strong> You still pay <em>your home state's</em> sales tax when registering—savings come from a lower selling price and lower fees.</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>Fly &amp; drive or ship it home:</strong> Factor in ~$650–$1,400 for travel/transport + ~$200 remote PPI to see your true net savings.</span></li>
+              </ul>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-emerald-200/80">
+              <button type="button" data-choose-buypath="outstate" class="choose-buypath-btn w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+                Choose Out-of-State Buying
+              </button>
+              <div class="flex flex-wrap gap-1.5">
+                <a href="buy-car-out-of-state-guide.html#oos-cost-calc" class="flex-1 text-center px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition">Out-of-State Calculator &rarr;</a>
+                <a href="buy-car-out-of-state-guide.html" class="flex-1 text-center px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 border border-amber-300 text-amber-950 text-[11px] font-bold transition">8-Step Guide &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tailored Next-Step Action Plan (appears when a path is chosen) -->
+        <div id="buypath-action-plan" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2"></div>
+
+        <!-- Live Shortlist Savings Check: Is Out-of-State Worth It for Your Cars? -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Your Cars: In-State vs. Lowest-State Savings Check</h3>
+              <p class="text-xs text-slate-600">See if going out of state actually saves money after travel or shipping costs.</p>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <label for="buypath-logistics-cost" class="font-bold text-slate-700">Est. Travel/Ship:</label>
+              <select id="buypath-logistics-cost" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-800">
+                <option value="650">Fly &amp; Drive (~$650)</option>
+                <option value="1100" selected>Open Shipping (~$1,100)</option>
+                <option value="1650">Enclosed Shipping (~$1,650)</option>
+                <option value="0">$0 (Own Transport)</option>
+              </select>
+            </div>
+          </div>
+          <div id="buypath-shortlist-body" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Step 2 Footer Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+          <button type="button" data-jump="finder" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 transition">&larr; Step 1: Search &amp; Compare</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-jump="calculator" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">Next: Step 3 — 5-Year Cost &rarr;</button>
+            <button type="button" data-jump="checklist" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">Step 4: Inspection</button>
+            <button type="button" data-jump="deal" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">Step 5: Check Quote</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- SECTION 2: SYMPTOM TROUBLESHOOTER -->
@@ -1244,6 +1388,7 @@
     </div>
     <div class="flex items-center gap-2 shrink-0">
       <button type="button" id="clear-compare-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">Clear</button>
+      <button type="button" data-jump="buypath" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">Step 2: How to Buy &rarr;</button>
       <button type="button" id="open-compare-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">Compare Now</button>
     </div>
   </div>
@@ -2526,20 +2671,168 @@
     }
 
     // Navigation Tabs
+    function renderBuyPath() {
+      const stObj = getSelectedState();
+      const stCode = (document.getElementById('calc-state') && document.getElementById('calc-state').value) || stObj.code || 'IN';
+      const homeLabel = document.getElementById('buypath-home-state-label');
+      const inName = document.getElementById('buypath-instate-name');
+      const inRates = document.getElementById('buypath-instate-rates');
+      if (homeLabel) homeLabel.textContent = stObj.name;
+      if (inName) inName.textContent = stObj.name;
+      if (inRates) {
+        const taxPct = ((stObj.salesTax || 0) * 100).toFixed(2).replace(/.00$/, '').replace(/0$/, '');
+        inRates.textContent = `${taxPct}% sales tax • ~$${Math.round(stObj.plateTitle || 150)} plate/title • $${Math.round(stObj.laborRate || 125)}/hr local shop`;
+      }
+
+      // Highlight chosen path card
+      const mode = state.buyMode || null;
+      const cIn = document.getElementById('buypath-card-instate');
+      const cOut = document.getElementById('buypath-card-outstate');
+      const bIn = document.getElementById('buypath-badge-instate');
+      const bOut = document.getElementById('buypath-badge-outstate');
+      const planBox = document.getElementById('buypath-action-plan');
+      if (cIn && cOut && bIn && bOut) {
+        cIn.classList.toggle('ring-2', mode === 'instate');
+        cIn.classList.toggle('ring-blue-500', mode === 'instate');
+        cIn.classList.toggle('border-blue-600', mode === 'instate');
+        bIn.classList.toggle('hidden', mode !== 'instate');
+
+        cOut.classList.toggle('ring-2', mode === 'outstate');
+        cOut.classList.toggle('ring-emerald-500', mode === 'outstate');
+        cOut.classList.toggle('border-emerald-600', mode === 'outstate');
+        bOut.classList.toggle('hidden', mode !== 'outstate');
+      }
+      if (planBox) {
+        if (mode === 'instate') {
+          planBox.classList.remove('hidden');
+          planBox.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-extrabold text-blue-900">Your Chosen Path: Buy In-State (${stObj.name})</p>
+              <p class="text-xs text-slate-600 mt-0.5">Next: 1) Check your 5-year monthly &amp; total cost, 2) Bring the Inspection Checklist to the test drive, and 3) Run the dealer's OTD sheet through Check a Quote to catch junk fees.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-jump="calculator" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Go to 5-Year Cost &rarr;</button>
+              <button type="button" data-jump="checklist" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">Inspection Checklist</button>
+              <button type="button" data-jump="deal" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">Check a Quote</button>
+            </div>
+          </div>`;
+        } else if (mode === 'outstate') {
+          planBox.classList.remove('hidden');
+          planBox.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-extrabold text-emerald-900">Your Chosen Path: Buy Out-of-State &amp; Register in ${stObj.name}</p>
+              <p class="text-xs text-slate-600 mt-0.5">Next: 1) Run the exact all-in travel/shipping math in the Out-of-State Cost Calculator, 2) Get a written OTD quote &amp; remote PPI before sending a deposit, and 3) Verify recalls by VIN.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <a href="buy-car-out-of-state-guide.html#oos-cost-calc" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Open Out-of-State Calculator &rarr;</a>
+              <button type="button" data-jump="recalls" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">Check Recalls &amp; VIN</button>
+              <button type="button" data-jump="deal" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">Check OTD Quote</button>
+            </div>
+          </div>`;
+        } else {
+          planBox.classList.add('hidden');
+        }
+      }
+
+      // Populate live shortlist comparison
+      const bodyEl = document.getElementById('buypath-shortlist-body');
+      if (!bodyEl) return;
+      const logSel = document.getElementById('buypath-logistics-cost');
+      const logCost = logSel ? Number(logSel.value) : 1100;
+      const yr = state.filters.year || 2027;
+      let targetCars = (state.compareIds || []).map(id => VEHICLES.find(x => x.id === id)).filter(Boolean);
+      const isPinned = targetCars.length > 0;
+      if (!isPinned) {
+        targetCars = VEHICLES.slice(0, 4);
+      }
+
+      const cardsHtml = targetCars.map(v => {
+        const carYr = (state.compareYears && state.compareYears[v.id]) ? state.compareYears[v.id] : (v.status === 'discontinued' ? Math.min(yr, v.lastYear || 2026) : yr);
+        const trimIdx = state.selectedTrims[v.id] || 0;
+        const sellLocal = getVehicleLocalSellingPrice(v, carYr);
+        const vType = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
+        const localOtd = sellLocal + Math.round(sellLocal * (stObj.salesTax || 0)) + Math.round((calcStateFees(stCode, sellLocal, vType, carYr).yr1Reg) || 0);
+        const ext = getStatePriceExtremes(v, carYr, trimIdx);
+        const lowName = ext && ext.low ? ext.low.name : 'Lowest State';
+        const lowSell = ext && ext.low ? ext.low.sellingPrice : sellLocal;
+        const lowOtd = ext && ext.low ? ext.low.otd : localOtd;
+        const grossSave = Math.max(0, localOtd - lowOtd);
+        const netSave = grossSave - logCost;
+        const worthIt = netSave >= 500;
+        return `<div class="rounded-xl bg-white border border-slate-200 p-3 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-extrabold text-slate-900">${getVehicleDisplayName(v, carYr)}</p>
+              <p class="text-[10px] text-slate-500">${isPinned ? 'Pinned Shortlist Car' : 'Sample Car (Pin cars in Step 1 to see yours here)'}</p>
+            </div>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold ${worthIt ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">${worthIt ? `Out-of-State Saves ~$${netSave.toLocaleString()}` : 'Better In-State'}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-lg bg-slate-50 border border-slate-200 p-2">
+              <p class="text-[10px] font-bold uppercase text-slate-500">${stObj.short} In-State</p>
+              <p class="font-extrabold text-slate-900">$${sellLocal.toLocaleString()}</p>
+              <p class="text-[11px] font-semibold text-slate-600">OTD $${localOtd.toLocaleString()}</p>
+            </div>
+            <div class="rounded-lg bg-emerald-50/80 border border-emerald-200 p-2">
+              <p class="text-[10px] font-bold uppercase text-emerald-800">Lowest • ${lowName}</p>
+              <p class="font-extrabold text-emerald-900">$${lowSell.toLocaleString()}</p>
+              <p class="text-[11px] font-semibold text-emerald-800">OTD $${lowOtd.toLocaleString()}</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-600">OTD diff: <strong>$${grossSave.toLocaleString()}</strong> &minus; $${logCost.toLocaleString()} travel/ship = <strong class="${worthIt ? 'text-emerald-700' : 'text-slate-800'}">${netSave >= 0 ? `+$${netSave.toLocaleString()} net savings` : `-$${Math.abs(netSave).toLocaleString()} (costs more out-of-state)`}</strong></p>
+        </div>`;
+      }).join('');
+      bodyEl.innerHTML = cardsHtml;
+    }
+
     function switchTab(tabId) {
       state.activeTab = tabId;
-      document.querySelectorAll('.jump-btn').forEach(btn => {
+      document.addEventListener('click', (e) => {
+        const stepBtn = e.target.closest('[data-journey-step]');
+        if (stepBtn) {
+          switchTab(stepBtn.dataset.journeyStep);
+          return;
+        }
+        const anyJump = e.target.closest('[data-jump]');
+        if (anyJump && !anyJump.classList.contains('jump-btn')) {
+          switchTab(anyJump.dataset.jump);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const chooseBtn = e.target.closest('[data-choose-buypath]');
+        if (chooseBtn) {
+          state.buyMode = chooseBtn.dataset.chooseBuypath;
+          renderBuyPath();
+          showToast(state.buyMode === 'instate' ? 'Selected: Buy In-State' : 'Selected: Buy Out-of-State');
+          return;
+        }
+      });
+      const bpLogSel = document.getElementById('buypath-logistics-cost');
+      if (bpLogSel) bpLogSel.addEventListener('change', () => renderBuyPath());
+            document.querySelectorAll('.jump-btn').forEach(btn => {
         const isActive = btn.dataset.jump === tabId;
         btn.className = isActive
           ? 'jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition'
           : 'jump-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition border border-slate-700';
       });
-      ['finder', 'troubleshooter', 'calculator', 'checklist', 'deal', 'recalls'].forEach(id => {
+      document.querySelectorAll('.journey-step-btn').forEach(btn => {
+        const isActive = btn.dataset.journeyStep === tabId;
+        btn.classList.toggle('border-2', isActive);
+        btn.classList.toggle('border-blue-600', isActive);
+        btn.classList.toggle('bg-blue-50/80', isActive);
+        btn.classList.toggle('border', !isActive);
+        btn.classList.toggle('border-slate-200', !isActive);
+        btn.classList.toggle('bg-slate-50/70', !isActive);
+      });
+      ['finder', 'buypath', 'troubleshooter', 'calculator', 'checklist', 'deal', 'recalls'].forEach(id => {
         const panel = document.getElementById('panel-' + id);
+        if (!panel) return;
         if (id === tabId) panel.classList.remove('hidden');
         else panel.classList.add('hidden');
       });
-      if (tabId === 'calculator') {
+      if (tabId === 'buypath') {
+        renderBuyPath();
+      } else if (tabId === 'calculator') {
         renderCalculator();
       } else if (tabId === 'deal') {
         try { renderDealChecker(); } catch (e) { console.error(e); }
@@ -2806,6 +3099,38 @@
         if (!high || otd > high.otd) high = entry;
       });
       return { low, high, spread: (high && low) ? (high.otd - low.otd) : 0 };
+    }
+
+    function buildLowestStateBoxHtml(v, yr, trimIdx, curSell, curOtd, milesRaw) {
+      const ext = getStatePriceExtremes(v, yr, trimIdx);
+      if (!ext || !ext.low) return '';
+      let lowSell = ext.low.sellingPrice;
+      let lowOtd = ext.low.otd;
+      if (milesRaw !== undefined && milesRaw !== '' && Number(yr) < 2027) {
+        const lowMi = calcMileageAdjustment(lowSell, yr, milesRaw);
+        if (lowMi.hasMileage) {
+          lowSell = lowMi.adjustedPrice;
+          const lowSt = STATE_PROFILES[ext.low.code];
+          const pType = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
+          const lowFees = calcStateFees(ext.low.code, lowSell, pType, yr);
+          lowOtd = lowSell + Math.round(lowSell * ((lowSt && lowSt.salesTax) || 0)) + Math.round((lowFees && lowFees.yr1Reg) || 0);
+        }
+      }
+      const saveAmt = Math.max(0, curOtd - lowOtd);
+      const sellDiff = Math.max(0, curSell - lowSell);
+      const isLowest = saveAmt < 100;
+      return `<div class="rounded-lg ${isLowest ? 'bg-blue-50 border border-blue-200' : 'bg-emerald-50 border border-emerald-200'} px-2.5 py-1.5 space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider ${isLowest ? 'text-blue-800' : 'text-emerald-800'}">Lowest State • ${ext.low.name}</span>
+          ${isLowest
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold">Lowest in U.S.</span>'
+            : `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">Save $${saveAmt.toLocaleString()} OTD</span>`}
+        </div>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-xs min-w-0">
+          <span class="text-slate-700 font-semibold">Sell <strong class="text-emerald-800">$${lowSell.toLocaleString()}</strong>${sellDiff >= 100 ? ` <span class="text-[10px] font-bold text-emerald-700">(-$${sellDiff.toLocaleString()})</span>` : ''}</span>
+          <span class="font-extrabold text-emerald-900">OTD $${lowOtd.toLocaleString()}</span>
+        </div>
+      </div>`;
     }
 
     function escapeHtml(val) {
@@ -3841,7 +4166,7 @@
         let prevPopdownHtml = '';
         if (hasPrevYears) {
           const basePrevPrice = getVehicleLocalSellingPrice(v, selPrevYr);
-          const savedPrevMiles = (state.cardMileage && state.cardMileage[v.id] !== undefined && state.cardMileage[v.id] !== '') ? state.cardMileage[v.id] : ((state.filters && state.filters.mileage) || state.cardPrevMileage[v.id] || '');
+          const savedPrevMiles = (state.cardPrevMileage && state.cardPrevMileage[v.id] !== undefined && state.cardPrevMileage[v.id] !== '') ? state.cardPrevMileage[v.id] : ((state.cardMileage && state.cardMileage[v.id] !== undefined && state.cardMileage[v.id] !== '') ? state.cardMileage[v.id] : ((state.filters && state.filters.mileage) || ''));
           const prevMInfo = calcMileageAdjustment(basePrevPrice, selPrevYr, savedPrevMiles);
           const prevPrice = prevMInfo.adjustedPrice;
           const prevSavings = Math.max(0, vPrice - prevPrice);
@@ -3876,8 +4201,51 @@
                     ${prevYearOpts}
                   </select>
                 </div>
-                <div class="flex justify-between gap-2"><span class="text-slate-600">${selPrevYr} Est. ${stObj.short} Price</span><strong data-prev-price-out="${v.id}" class="text-emerald-700 text-right">$${prevPrice.toLocaleString()} ${prevSavings > 0 ? `<span class="text-[10px] font-semibold text-emerald-700">(Save ~$${prevSavings.toLocaleString()})</span>` : ''}</strong></div>
-                <p data-prev-mileage-note="${v.id}" class="text-[10px] text-amber-900/80 leading-snug ${prevMInfo.hasMileage ? '' : 'hidden'}">${prevMInfo.hasMileage ? (prevMInfo.adjustment === 0 ? `Matches avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.` : `${prevMInfo.adjustment > 0 ? '+' : '-'}$${Math.abs(prevMInfo.adjustment).toLocaleString()} vs. avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.`) : ''}</p>
+                ${(() => {
+                  const sliderMax = Math.max(150000, Math.min(300000, Math.ceil((prevMInfo.expectedMiles * 2.2) / 10000) * 10000));
+                  const sliderVal = prevMInfo.hasMileage ? Math.min(sliderMax, Math.max(0, prevMInfo.mileage)) : Math.min(sliderMax, prevMInfo.expectedMiles);
+                  const impactBadge = prevMInfo.hasMileage
+                    ? (prevMInfo.adjustment === 0
+                      ? `<span class="font-bold text-slate-700">Avg. mileage ($0 impact)</span>`
+                      : (prevMInfo.adjustment < 0
+                        ? `<span class="font-extrabold text-emerald-700">-$${Math.abs(prevMInfo.adjustment).toLocaleString()}</span> <span class="text-slate-600">(higher mi vs. ~${prevMInfo.expectedMiles.toLocaleString()} avg)</span>`
+                        : `<span class="font-extrabold text-blue-700">+$${Math.abs(prevMInfo.adjustment).toLocaleString()}</span> <span class="text-slate-600">(lower mi vs. ~${prevMInfo.expectedMiles.toLocaleString()} avg)</span>`))
+                    : `<span class="text-slate-600">Using avg. ~${prevMInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr} ($0 impact)</span>`;
+                  return `<div class="rounded-lg bg-white/90 border border-amber-200/90 p-2 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <label class="text-[11px] font-bold text-amber-950 shrink-0">Mileage Calculator:</label>
+                      <div class="flex items-center gap-1">
+                        <input type="number" min="0" max="300000" step="1000" data-prev-mileage-input="${v.id}" value="${escapeHtml(savedPrevMiles)}" placeholder="${prevMInfo.expectedMiles}" class="prev-mileage-input w-24 text-right rounded-md border border-amber-300 bg-amber-50/40 px-2 py-0.5 text-xs font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-amber-400" />
+                        <span class="text-[10px] font-bold text-amber-800">mi</span>
+                        <button type="button" data-prev-mileage-reset="${v.id}" class="prev-mileage-reset ${prevMInfo.hasMileage ? '' : 'hidden '}px-1.5 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-[10px] font-bold text-amber-900 transition" title="Reset to average mileage">Avg</button>
+                      </div>
+                    </div>
+                    <input type="range" min="0" max="${sliderMax}" step="1000" data-prev-mileage-slider="${v.id}" value="${sliderVal}" class="prev-mileage-slider w-full h-1.5 accent-amber-600 cursor-pointer" />
+                    <div class="flex items-center justify-between text-[10px] text-slate-500 leading-none">
+                      <span>0 mi</span>
+                      <span>Avg ~${prevMInfo.expectedMiles.toLocaleString()}</span>
+                      <span>${(sliderMax / 1000).toLocaleString()}k mi</span>
+                    </div>
+                    <p data-prev-mileage-note="${v.id}" class="text-[10px] leading-snug pt-0.5">${impactBadge}</p>
+                  </div>`;
+                })()}
+                ${(() => {
+                  const prevOtd = prevPrice + Math.round(prevPrice * (stObj.salesTax || 0)) + Math.round((calcStateFees(stCode, prevPrice, vType, selPrevYr).yr1Reg) || 0);
+                  const prevLowHtml = buildLowestStateBoxHtml(v, selPrevYr, activeTrimIdx, prevPrice, prevOtd, savedPrevMiles);
+                  return `<div class="rounded-xl bg-white border border-amber-200/90 p-2.5 space-y-2 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 min-w-0">
+                      <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Your State (${stObj.short}) • ${selPrevYr}</p>
+                        <p data-prev-price-out="${v.id}" class="text-base font-extrabold text-slate-900 leading-tight">$${prevPrice.toLocaleString()}</p>
+                      </div>
+                      <div class="text-right min-w-0">
+                        <p data-prev-save-out="${v.id}" class="${prevSavings > 0 ? '' : 'hidden '}text-[10px] font-bold text-emerald-700 leading-tight">${prevSavings > 0 ? `Save ~$${prevSavings.toLocaleString()} vs. ${yr}` : ''}</p>
+                        <p class="text-xs font-extrabold text-slate-800 leading-tight mt-0.5">Est. OTD <span data-prev-otd-out="${v.id}">$${prevOtd.toLocaleString()}</span></p>
+                      </div>
+                    </div>
+                    <div data-prev-low-box="${v.id}">${prevLowHtml}</div>
+                  </div>`;
+                })()}
                 <div class="flex justify-between"><span class="text-slate-600">Est. Payment (${usedAprVal.toFixed(1).replace(/\.0$/, '')}% APR)</span><strong data-prev-payment-out="${v.id}" class="text-slate-900">$${Math.round(prevEst.monthly).toLocaleString()}/mo • $${prevEst.total5Yr.toLocaleString()} (5-yr)</strong></div>
                 <div class="flex justify-between"><span class="text-slate-600">Avg. Routine Maint.</span><strong class="text-slate-900">~$${Math.round(prevEst.maint / 5).toLocaleString()}/yr ($${prevEst.maint.toLocaleString()} / 5 yr)</strong></div>
                 ${(() => {
@@ -3926,16 +4294,38 @@
                   </div>
                   <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mt-1.5 break-words">${getVehicleDisplayName(v, yr)}</h3>
                 </div>
-                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-emerald-50/50 border border-emerald-100 px-3 py-2 min-w-0">
-                  <div class="min-w-0">
-                    <p data-card-price-out="${v.id}" class="text-lg font-extrabold text-emerald-700 leading-tight">${vPrice.toLocaleString()}</p>
-                    <p class="text-[10px] font-semibold text-slate-500">Est. ${stObj.short} Sell</p>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 space-y-2 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 min-w-0">
+                    <div class="min-w-0">
+                      <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Your State (${stObj.short})</p>
+                      <p data-card-price-out="${v.id}" class="text-lg font-extrabold text-slate-900 leading-tight">$${vPrice.toLocaleString()}</p>
+                    </div>
+                    <div class="text-right min-w-0">
+                      <p class="text-[11px] text-slate-500 leading-tight">${v.status === 'discontinued' ? 'Orig. MSRP' : 'MSRP'} <span class="line-through">$${activeTrim.msrp.toLocaleString()}</span></p>
+                      <p class="text-xs font-extrabold text-slate-800 leading-tight mt-0.5">Est. OTD <span data-card-otd-out="${v.id}">$${(vPrice + Math.round(vPrice * (stObj.salesTax || 0)) + Math.round((calcStateFees(stCode, vPrice, vType, yr).yr1Reg) || 0)).toLocaleString()}</span></p>
+                      ${cardMiLine}
+                    </div>
                   </div>
-                  <div class="text-right min-w-0">
-                    <p class="text-[11px] text-slate-500 leading-tight">${v.status === 'discontinued' ? 'Orig. MSRP' : 'MSRP'} <span class="line-through">${activeTrim.msrp.toLocaleString()}</span></p>
-                    <p class="text-[11px] font-bold text-slate-700 leading-tight mt-0.5">Est. OTD <span data-card-otd-out="${v.id}">${(vPrice + Math.round(vPrice * (stObj.salesTax || 0)) + Math.round((calcStateFees(stCode, vPrice, vType, yr).yr1Reg) || 0)).toLocaleString()}</span></p>
-                    ${cardMiLine}
-                  </div>
+                  ${(() => {
+                    const cardExt = getStatePriceExtremes(v, yr, activeTrimIdx);
+                    if (!cardExt || !cardExt.low) return '';
+                    const curOtd = vPrice + Math.round(vPrice * (stObj.salesTax || 0)) + Math.round((calcStateFees(stCode, vPrice, vType, yr).yr1Reg) || 0);
+                    const saveAmt = Math.max(0, curOtd - cardExt.low.otd);
+                    const sellDiff = Math.max(0, vPrice - cardExt.low.sellingPrice);
+                    const isLowest = saveAmt < 100;
+                    return `<div class="rounded-lg ${isLowest ? 'bg-blue-50 border border-blue-200' : 'bg-emerald-50 border border-emerald-200'} px-2.5 py-1.5 space-y-1 min-w-0">
+                      <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider ${isLowest ? 'text-blue-800' : 'text-emerald-800'}">Lowest State • ${cardExt.low.name}</span>
+                        ${isLowest
+                          ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold">Lowest in U.S.</span>'
+                          : `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">Save $${saveAmt.toLocaleString()} OTD</span>`}
+                      </div>
+                      <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-xs min-w-0">
+                        <span class="text-slate-700 font-semibold">Sell <strong class="text-emerald-800">$${cardExt.low.sellingPrice.toLocaleString()}</strong>${sellDiff >= 100 ? ` <span class="text-[10px] font-bold text-emerald-700">(-$${sellDiff.toLocaleString()})</span>` : ''}</span>
+                        <span class="font-extrabold text-emerald-900">OTD $${cardExt.low.otd.toLocaleString()}</span>
+                      </div>
+                    </div>`;
+                  })()}
                 </div>
               </div>
 
@@ -6213,10 +6603,18 @@
         if (trimPill) {
           state.selectedTrims[trimPill.dataset.trimCar] = Number(trimPill.dataset.trimIdx);
           renderVehicles();
-          if (state.activeTab === 'calculator') renderCalculator();
+          if (state.activeTab === 'buypath') renderBuyPath();
+      if (state.activeTab === 'calculator') renderCalculator();
           return;
         }
-        if (e.target.closest('.trim-select') || e.target.closest('.prev-year-select') || e.target.closest('.prev-mileage-input') || e.target.closest('.card-mileage-input')) return;
+        if (e.target.closest('.trim-select') || e.target.closest('.prev-year-select') || e.target.closest('.prev-mileage-input') || e.target.closest('.prev-mileage-slider') || e.target.closest('.card-mileage-input')) return;
+        const resetPrevMi = e.target.closest('.prev-mileage-reset');
+        if (resetPrevMi) {
+          const vid = resetPrevMi.dataset.prevMileageReset;
+          delete state.cardPrevMileage[vid];
+          renderVehicles();
+          return;
+        }
         const featToggle = e.target.closest('.feat-toggle');
         if (featToggle) {
           const id = featToggle.dataset.featToggle;
@@ -6386,20 +6784,53 @@
           return;
         }
         const mInp = e.target.closest('.prev-mileage-input');
-        if (!mInp) return;
-        const vid = mInp.dataset.prevMileageInput;
-        state.cardPrevMileage[vid] = mInp.value;
+        const mSld = e.target.closest('.prev-mileage-slider');
+        if (!mInp && !mSld) return;
+        const vid = mInp ? mInp.dataset.prevMileageInput : mSld.dataset.prevMileageSlider;
+        const rawVal = mInp ? mInp.value : mSld.value;
+        state.cardPrevMileage[vid] = rawVal;
+        if (mInp) {
+          const sldEl = document.querySelector(`[data-prev-mileage-slider="${vid}"]`);
+          if (sldEl && rawVal !== '' && !isNaN(Number(rawVal))) sldEl.value = Math.min(Number(sldEl.max), Math.max(0, Number(rawVal)));
+        } else {
+          const inpEl = document.querySelector(`[data-prev-mileage-input="${vid}"]`);
+          if (inpEl) inpEl.value = rawVal;
+        }
+        const resetBtn = document.querySelector(`[data-prev-mileage-reset="${vid}"]`);
+        if (resetBtn) resetBtn.classList.toggle('hidden', rawVal === '');
         const v = VEHICLES.find(x => x.id === vid);
         if (!v) return;
         const selPrevYr = state.cardPrevYear[vid] || Math.min(2026, Math.max(getVehicleDebutYear(v), state.filters.year < 2027 ? state.filters.year : 2023));
         const yr = state.filters.year || 2027;
         const vPrice = getVehicleLocalSellingPrice(v, yr);
         const basePrevPrice = getVehicleLocalSellingPrice(v, selPrevYr);
-        const mInfo = calcMileageAdjustment(basePrevPrice, selPrevYr, mInp.value);
+        const mInfo = calcMileageAdjustment(basePrevPrice, selPrevYr, rawVal);
         const prevSavings = Math.max(0, vPrice - mInfo.adjustedPrice);
         const priceOut = document.querySelector(`[data-prev-price-out="${vid}"]`);
         if (priceOut) {
-          priceOut.innerHTML = `$${mInfo.adjustedPrice.toLocaleString()} ${prevSavings > 0 ? `<span class="text-[10px] font-semibold text-emerald-700">(Save ~$${prevSavings.toLocaleString()})</span>` : ''}`;
+          priceOut.textContent = `$${mInfo.adjustedPrice.toLocaleString()}`;
+        }
+        const saveOut = document.querySelector(`[data-prev-save-out="${vid}"]`);
+        if (saveOut) {
+          if (prevSavings > 0) {
+            saveOut.classList.remove('hidden');
+            saveOut.textContent = `Save ~$${prevSavings.toLocaleString()} vs. ${yr}`;
+          } else {
+            saveOut.classList.add('hidden');
+            saveOut.textContent = '';
+          }
+        }
+        const _stNowP = getSelectedState();
+        const _stCodeP = (document.getElementById('calc-state') && document.getElementById('calc-state').value) || _stNowP.code || 'IN';
+        const _stObjP = STATE_PROFILES[_stCodeP] || STATE_PROFILES.IN;
+        const _vTypeP = v.isEV ? 'ev' : (v.hasHybrid ? 'hybrid' : 'gas');
+        const _prevOtdNow = mInfo.adjustedPrice + Math.round(mInfo.adjustedPrice * (_stObjP.salesTax || 0)) + Math.round((calcStateFees(_stCodeP, mInfo.adjustedPrice, _vTypeP, selPrevYr).yr1Reg) || 0);
+        const otdOutP = document.querySelector(`[data-prev-otd-out="${vid}"]`);
+        if (otdOutP) otdOutP.textContent = `$${_prevOtdNow.toLocaleString()}`;
+        const lowBoxP = document.querySelector(`[data-prev-low-box="${vid}"]`);
+        if (lowBoxP) {
+          const _trimIdxP = state.selectedTrims[vid] || 0;
+          lowBoxP.innerHTML = buildLowestStateBoxHtml(v, selPrevYr, _trimIdxP, mInfo.adjustedPrice, _prevOtdNow, rawVal);
         }
         const payOut = document.querySelector(`[data-prev-payment-out="${vid}"]`);
         if (payOut) {
@@ -6427,14 +6858,15 @@
         }
         const noteOut = document.querySelector(`[data-prev-mileage-note="${vid}"]`);
         if (noteOut) {
+          noteOut.classList.remove('hidden');
           if (mInfo.hasMileage) {
-            noteOut.classList.remove('hidden');
-            noteOut.textContent = mInfo.adjustment === 0
-              ? `Matches avg. ~${mInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.`
-              : `${mInfo.adjustment > 0 ? '+' : '-'}$${Math.abs(mInfo.adjustment).toLocaleString()} vs. avg. ~${mInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr}.`;
+            noteOut.innerHTML = mInfo.adjustment === 0
+              ? `<span class="font-bold text-slate-700">Avg. mileage ($0 impact)</span>`
+              : (mInfo.adjustment < 0
+                ? `<span class="font-extrabold text-emerald-700">-$${Math.abs(mInfo.adjustment).toLocaleString()}</span> <span class="text-slate-600">(higher mi vs. ~${mInfo.expectedMiles.toLocaleString()} avg)</span>`
+                : `<span class="font-extrabold text-blue-700">+$${Math.abs(mInfo.adjustment).toLocaleString()}</span> <span class="text-slate-600">(lower mi vs. ~${mInfo.expectedMiles.toLocaleString()} avg)</span>`);
           } else {
-            noteOut.classList.add('hidden');
-            noteOut.textContent = '';
+            noteOut.innerHTML = `<span class="text-slate-600">Using avg. ~${mInfo.expectedMiles.toLocaleString()} mi for a ${selPrevYr} ($0 impact)</span>`;
           }
         }
       });
@@ -7405,7 +7837,7 @@
         <a href="https://beesinthetrap534.github.io/autowise/common-obd2-codes-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Top 20 Codes</a>
         <a href="https://beesinthetrap534.github.io/autowise/buy-car-out-of-state-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Out-of-State Guide</a>
       </nav>
-      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v15.8 (2026-12-30)</span>
+      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v16.4 (2026-12-30)</span>
     </div>
   </footer>
 
