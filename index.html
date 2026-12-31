@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AutoWise v16.7 (2026-12-30) -->
+<!-- AutoWise v16.9 (2026-12-31) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
   <meta name="description" content="Free car-buying tool with no ads or login. Compare 920+ cars across 74 makes and all 50 U.S. states, calculate fair prices by mileage, spot dealer junk fees, inspect used cars, and diagnose symptoms &amp; check-engine codes." />
   <link rel="canonical" href="https://beesinthetrap534.github.io/autowise/" />
   <meta name="robots" content="index, follow" />
-  <meta name="app-version" content="v16.7 (2026-12-30)" />
+  <meta name="app-version" content="v16.9 (2026-12-31)" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Paste your Google Search Console verification meta tag right below this line -->
@@ -627,7 +627,7 @@
                 Choose Out-of-State Buying
               </button>
               <div class="flex flex-wrap gap-1.5">
-                <a href="buy-car-out-of-state-guide.html#oos-cost-calc" class="flex-1 text-center px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition">Out-of-State Calculator &rarr;</a>
+                <a href="buy-car-out-of-state-guide.html#oos-cost-calc" class="buypath-oos-link flex-1 text-center px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition">Out-of-State Calculator &rarr;</a>
                 <a href="buy-car-out-of-state-guide.html" class="flex-1 text-center px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 border border-amber-300 text-amber-950 text-[11px] font-bold transition">8-Step Guide &rarr;</a>
               </div>
             </div>
@@ -2731,7 +2731,21 @@
     }
 
     // Navigation Tabs
-    function getActiveJourneyContext() {
+    function getVehicleCleanLabel(v) {
+      if (!v) return '';
+      const raw = String(v.name || '').replace(/^\d{4}(?:[–-]\d{4})?\s+/, '').trim();
+      if (raw) return raw;
+      return String(v.make || '').trim();
+    }
+    function getVehicleModelOnly(v) {
+      const full = getVehicleCleanLabel(v);
+      const mk = String((v && v.make) || '').trim();
+      if (!mk) return full;
+      const esc = mk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return full.replace(new RegExp('^' + esc + '\\s+', 'i'), '').trim() || full;
+    }
+
+        function getActiveJourneyContext() {
       const fromTab = state.activeTab || 'finder';
       if (fromTab === 'calculator') {
         const presetSel = document.getElementById('calc-preset-car');
@@ -2798,6 +2812,7 @@
       const localOtd = localSell + Math.round(localSell * (stObj.salesTax || 0)) + Math.round((calcStateFees(stCode, localSell, vType, yr).yr1Reg) || 0);
 
       const ext = getStatePriceExtremes(v, yr, trimIdx);
+      let lowStateCode = (ext && ext.low) ? ext.low.code : stCode;
       let lowStateName = (ext && ext.low) ? ext.low.name : stObj.name;
       let lowSell = (ext && ext.low) ? ext.low.sellingPrice : localSell;
       let lowOtd = (ext && ext.low) ? ext.low.otd : localOtd;
@@ -2819,7 +2834,7 @@
       return {
         v, carId, yr, trimIdx, trimName: trimObj ? trimObj.name : '',
         mileage, stCode, stObj, localSell, localOtd,
-        lowStateName, lowSell, lowOtd, buyMode, logisticsCost, activeSell
+        lowStateCode, lowStateName, lowSell, lowOtd, buyMode, logisticsCost, activeSell
       };
     }
 
@@ -2838,18 +2853,31 @@
       }
 
       if (targetStep === 'calculator') {
-        if (!state.compareIds.includes(ctx.carId)) {
-          if (state.compareIds.length < 4) state.compareIds.unshift(ctx.carId);
-          else state.compareIds[0] = ctx.carId;
+        const existIdxC = state.compareIds.indexOf(ctx.carId);
+        if (existIdxC > 0) state.compareIds.splice(existIdxC, 1);
+        if (existIdxC !== 0) {
+          state.compareIds.unshift(ctx.carId);
+          if (state.compareIds.length > 4) state.compareIds.pop();
         }
         state.compareYears[ctx.carId] = ctx.yr;
         state.selectedTrims[ctx.carId] = ctx.trimIdx;
         if (!state.compareMileage) state.compareMileage = {};
-        if (ctx.mileage !== '') state.compareMileage[ctx.carId] = ctx.mileage;
+        if (ctx.mileage !== '') {
+          state.compareMileage[ctx.carId] = ctx.mileage;
+          state.usedMileage = ctx.mileage;
+        }
         const presetSel = document.getElementById('calc-preset-car');
-        if (presetSel && Array.from(presetSel.options).some(o => o.value === ctx.carId)) presetSel.value = ctx.carId;
+        if (presetSel) {
+          if (!Array.from(presetSel.options).some(o => o.value === ctx.carId)) {
+            const opt = document.createElement('option');
+            opt.value = ctx.carId;
+            opt.textContent = getVehicleCleanLabel(ctx.v);
+            presetSel.appendChild(opt);
+          }
+          presetSel.value = ctx.carId;
+        }
         const calcMi = document.getElementById('calc-used-mileage');
-        if (calcMi && ctx.mileage !== '') calcMi.value = ctx.mileage;
+        if (calcMi) calcMi.value = ctx.mileage !== '' ? String(ctx.mileage) : '';
         updateCompareBar();
         switchTab('calculator');
         const bEl = document.getElementById('journey-banner-calculator');
@@ -2863,7 +2891,13 @@
 
       if (targetStep === 'checklist') {
         const chkSel = document.getElementById('checklist-car-select');
-        if (chkSel && Array.from(chkSel.options).some(o => o.value === ctx.carId)) {
+        if (chkSel) {
+          if (!Array.from(chkSel.options).some(o => o.value === ctx.carId)) {
+            const opt = document.createElement('option');
+            opt.value = ctx.carId;
+            opt.textContent = getVehicleCleanLabel(ctx.v);
+            chkSel.appendChild(opt);
+          }
           chkSel.value = ctx.carId;
           state.checkCarId = ctx.carId;
           populateChecklistYears(ctx.v);
@@ -2887,7 +2921,13 @@
 
       if (targetStep === 'deal') {
         const dCar = document.getElementById('deal-ref-car');
-        if (dCar && Array.from(dCar.options).some(o => o.value === ctx.carId)) {
+        if (dCar) {
+          if (!Array.from(dCar.options).some(o => o.value === ctx.carId)) {
+            const opt = document.createElement('option');
+            opt.value = ctx.carId;
+            opt.textContent = getVehicleCleanLabel(ctx.v);
+            dCar.appendChild(opt);
+          }
           dCar.value = ctx.carId;
           populateDealYearAndTrim(ctx.v, false);
           const dYr = document.getElementById('deal-ref-year');
@@ -2909,6 +2949,18 @@
         return;
       }
 
+      if (targetStep === 'recalls') {
+        const yIn = document.getElementById('nhtsa-year-input');
+        const mkIn = document.getElementById('nhtsa-make-input');
+        const mdIn = document.getElementById('nhtsa-model-input');
+        if (yIn) yIn.value = String(ctx.yr);
+        if (mkIn) mkIn.value = ctx.v.make;
+        if (mdIn) mdIn.value = getVehicleModelOnly(ctx.v);
+        switchTab('recalls');
+        if (showBannerToast) showToast(`Recalls lookup auto-filled for ${getVehicleDisplayName(ctx.v, ctx.yr)}`);
+        return;
+      }
+
       switchTab(targetStep);
     }
 
@@ -2923,8 +2975,8 @@
       const ctxBp = getActiveJourneyContext();
       if (bpCarSel) {
         if (bpCarSel.options.length !== VEHICLES.length) {
-          const sortedV = [...VEHICLES].sort((a, b) => (a.make + ' ' + a.model).localeCompare(b.make + ' ' + b.model));
-          bpCarSel.innerHTML = sortedV.map(x => `<option value="${x.id}">${escapeHtml(x.make + ' ' + x.model)}</option>`).join('');
+          const sortedV = [...VEHICLES].sort((a, b) => getVehicleCleanLabel(a).localeCompare(getVehicleCleanLabel(b)));
+          bpCarSel.innerHTML = sortedV.map(x => `<option value="${x.id}">${escapeHtml(getVehicleCleanLabel(x))}</option>`).join('');
         }
         bpCarSel.value = ctxBp.carId;
       }
@@ -2999,7 +3051,7 @@
               <p class="text-xs text-slate-600 mt-0.5">Next: 1) Run the exact all-in travel/shipping math in the Out-of-State Cost Calculator, 2) Get a written OTD quote &amp; remote PPI before sending a deposit, and 3) Verify recalls by VIN.</p>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <a href="buy-car-out-of-state-guide.html#oos-cost-calc" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Open Out-of-State Calculator &rarr;</a>
+              <a href="buy-car-out-of-state-guide.html#oos-cost-calc" class="buypath-oos-link px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Open Out-of-State Calculator &rarr;</a>
               <button type="button" data-jump="recalls" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">Check Recalls &amp; VIN</button>
               <button type="button" data-jump="deal" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">Check OTD Quote</button>
             </div>
@@ -3065,6 +3117,9 @@
         </div>`;
       }).join('');
       bodyEl.innerHTML = cardsHtml;
+      const oosCarTitle = getVehicleDisplayName(ctxBp.v, ctxBp.yr) + (ctxBp.trimName ? ' ' + ctxBp.trimName : '');
+      const oosUrl = `buy-car-out-of-state-guide.html?home=${encodeURIComponent(ctxBp.stCode)}&dealer=${encodeURIComponent(ctxBp.lowStateCode)}&homeOtd=${ctxBp.localOtd}&oosOtd=${ctxBp.lowOtd}&car=${encodeURIComponent(oosCarTitle)}#oos-cost-calc`;
+      document.querySelectorAll('.buypath-oos-link').forEach(a => { a.href = oosUrl; });
     }
 
     function switchTab(tabId) {
@@ -6681,7 +6736,12 @@
         }
         const anyJump = e.target.closest('[data-jump]');
         if (anyJump && !anyJump.classList.contains('jump-btn')) {
-          switchTab(anyJump.dataset.jump);
+          const dest = anyJump.dataset.jump;
+          if (['buypath', 'calculator', 'checklist', 'deal', 'recalls'].includes(dest)) {
+            syncJourneyToStep(dest, true);
+          } else {
+            switchTab(dest);
+          }
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
@@ -6734,7 +6794,14 @@
         renderBuyPath();
       });
       document.querySelectorAll('.jump-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.jump));
+        btn.addEventListener('click', () => {
+          const dest = btn.dataset.jump;
+          if (['buypath', 'calculator', 'checklist', 'deal', 'recalls'].includes(dest)) {
+            syncJourneyToStep(dest, false);
+          } else {
+            switchTab(dest);
+          }
+        });
       });
 
       // Filters
@@ -8203,7 +8270,7 @@
         <a href="https://beesinthetrap534.github.io/autowise/common-obd2-codes-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Top 20 Codes</a>
         <a href="https://beesinthetrap534.github.io/autowise/buy-car-out-of-state-guide.html" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-800 text-slate-700 transition">Out-of-State Guide</a>
       </nav>
-      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v16.7 (2026-12-30)</span>
+      <span id="app-version-badge" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">AutoWise v16.9 (2026-12-31)</span>
     </div>
   </footer>
 
